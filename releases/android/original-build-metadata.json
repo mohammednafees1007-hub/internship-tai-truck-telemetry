@@ -1,0 +1,13 @@
+{
+  "application_id": "com.prototype.pigps",
+  "version": "1.0",
+  "min_sdk": 26,
+  "target_sdk": 35,
+  "sdk_platform": "android-35_r02",
+  "sdk_buildtools": "35.0.0",
+  "java": "Debian OpenJDK 21 ARM64",
+  "sha256": "2edf8e4b74f8d9cd63fa5cb6e90bbc82f10ab944a7b956ec26e56a71f05cf6c1",
+  "bytes": 20877,
+  "runtime_verification": "Not installed on a phone yet",
+  "packaging_framework_resources": "Official Android 33 ext3 r03 (compatible ARM aapt2 resource format); Java compilation API35"
+}

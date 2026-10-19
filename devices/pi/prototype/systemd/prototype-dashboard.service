@@ -1,0 +1,17 @@
+[Unit]
+Description=Truck telemetry dashboard with live Pi hardware
+After=network.target prototype-sensors.service
+Wants=prototype-sensors.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/nafees/system design/prototype
+ExecStart="/home/nafees/system design/.venv/bin/python" -m dashboard_service.app
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+UMask=0077
+
+[Install]
+WantedBy=default.target

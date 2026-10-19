@@ -1,0 +1,16 @@
+[Unit]
+Description=Authenticated shared-host GPS receiver for Pi
+After=network-online.target prototype-sensors.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/nafees/system design/prototype
+ExecStart="/home/nafees/system design/.venv/bin/python" -m gps_internet.relay_worker
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=10
+UMask=0077
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,552 @@
+{
+  "collection": "Read-only SSH export; installed code unchanged",
+  "fatigue_upstream_commit": "b5aa3f8d9ff275064745e7dd259864c9270d515b",
+  "files": [
+    {
+      "path": "devices/pi/prototype/pi_gateway/serial_reader.py",
+      "sha256": "5af89eddc6693398dc3e9ebf056fcfc5c0977e7ba30ace02034bf9b0bd1f1c7e",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/pi_gateway/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/pi_gateway/state.py",
+      "sha256": "154535ad205c52e2dbe92ebaf26d43e1784013b9fe0d5ed89bde7dec577039ac",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/pi_gateway/gps_ingest.py",
+      "sha256": "5711cfb9a98ee88416a6233ff5363923c061530770f02e39d45f4c2506396f02",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/pi_gateway/publisher.py",
+      "sha256": "4b304063eed8069c66ce9e26a8228a633e39e9ee87ef06b9719ea273977fc363",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/pi_gateway/app.py",
+      "sha256": "cee651cd0be76bed164eff165bb5d5908fad2885585ac5767622f2c95c54b676",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/camera_service/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/camera_service/demo.html",
+      "sha256": "00891b88e5d2ee91a04be55b866f3f2e71032d76423c784f578adfaefb23e18b",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/camera_service/app.py",
+      "sha256": "1bc304d8b06706a6c3d2e69d2f2a0406bbe9ec4bb29b752f0138ffe22aee9672",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/firmware/ultrasonic_probe/ultrasonic_probe.ino",
+      "sha256": "a6246d7a03e6e420f99426085bb9cf6ea23f64c3fa32a202722cfd94fc2aa9fb",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/firmware/esp32_sensor_hub/esp32_sensor_hub.ino",
+      "sha256": "63f7ca16456342e0119d846d3f447696651dd43d00fbfdd5f0f2bd9964d9df8c",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/firmware/esp32_sensor_hub/pins.h",
+      "sha256": "8e3e20a92961efe8f8e1326676d008a2d4b5d17d69d467668c5f55fcd9812386",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/scripts/install_services.py",
+      "sha256": "3682da3246bad970808d3840465222b2cbb5c7e0d25e3578fccfda2927e3104b",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/scripts/measure_stream.py",
+      "sha256": "965faf871a6e997b653bd2e1f09cdbba7ea5a5580ce3ee13063126c603b9a329",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/scripts/setup_esp32.sh",
+      "sha256": "8a7c0cf6bb4a40923c921d3e09c018df7429485b85336a649ddba53c846cdaf3",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/scripts/verify.sh",
+      "sha256": "520aa6abd12ae02f997693a81b59caf73dcc29bd6ed44e0a614e818fb9b5545d",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/scripts/flash_esp32.sh",
+      "sha256": "842cd847ad06c4ecafd7ae681b8d41aef981c40dd4228926459c40c676841eda",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/scripts/status.sh",
+      "sha256": "78db3c638a5f0eeb1b9b5a79eac0281b751e5340ba423bb476ce44decb1e9c3a",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/scripts/stop.sh",
+      "sha256": "03de17fa6a45f059ec9747cc76282ea3a9cba3fb8722c109104271b8d1982829",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/scripts/setup_pi.sh",
+      "sha256": "9d8510038add3f22ee52a4df7c8c14df322ed5c134af46c4a6654d5ce2b10e00",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/scripts/build_dashboard.sh",
+      "sha256": "61aa5a647f23ba2b412812c5a9c8150713e0d6163f6ce3585e684d9ca67fee4a",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/scripts/build_esp32.sh",
+      "sha256": "f6e688ca986541bdfdaf9afd8b95684e270a7ab6802f2b129f97285e86618e06",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/scripts/resume_toolchain_downloads.py",
+      "sha256": "4fedae4e4b950c68385086acc43b1a146cb88d5759aad954b1b998e594c519d4",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/scripts/activate_gps_relay.py",
+      "sha256": "85221bbe63a0b5cad4ae9e59b06a533d435ba6f946d1ef3c9e4e02d64a94ed56",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/scripts/check_hardware.py",
+      "sha256": "769a5c5f55523171e6f9886e48b92964f32cd3f5e0f7ae5f98ce366d8cb112f3",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/scripts/install_esp32_toolchain.py",
+      "sha256": "c79ad4eb042c8c2370cf9de3c29acfea83c0b357d5289883deb608921abbb558",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/scripts/start.sh",
+      "sha256": "77550a1dbea1342e8eef9c0501544af5791e2ce310fc2b99fa096cf535e3a77c",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/tests/test_gateway.py",
+      "sha256": "b0c796b7283760c95fd6d95d6619b0e7259e5ea0c175971b6b78f393ff2acaf4",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/tests/test_dashboard.py",
+      "sha256": "51b82e43e986893e5fc6a94ba29f458811a00b0c4b5a34044565bc291e28150f",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/tests/test_gps_relay.py",
+      "sha256": "38ef8721ebf305b324843c330bfcc1d15a8a9feb16117a6abedfdd60ea677f75",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/schemas/sensors-v1.json",
+      "sha256": "4c671b3fbef0419405ce4d221f50b4f9c4e3e87ecae0ec99494ba99d2aea55c2",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/schemas/gps-v1.json",
+      "sha256": "87dc655b453eba5249764ff8ed0572f636f74d3b7a7dbda8a91c1756a1407254",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/schemas/serial-v1.json",
+      "sha256": "9afb546d5947341047e63a72947c9622b239df61c4bb0c8d0ed0727656940e42",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/schemas/fatigue-v1.json",
+      "sha256": "53b1b0cf7b231cfabdce343067ae68b44f02b03d94cf6f7432a2622017fceefa",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/dashboard_service/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/dashboard_service/app.py",
+      "sha256": "5753e065d45d7fe02f7568a86df9125a0c866fbe3e7bb4e56d50cf9b407962a2",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/dashboard_adapter/telemetry-client.js",
+      "sha256": "4d3438533a912b989deba4ecf26b9b7085ad333edc30e85a398097a41edc40d1",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/dashboard_adapter/package.json",
+      "sha256": "3d5f8c6d731b39681182076fee4c294aed2a04e4f94071c954d7f6e3c83ac1b1",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/dashboard_adapter/telemetry-client.test.js",
+      "sha256": "3338d7df001d664d6387fd67391a5745a0a4105237333cf554cf97c13dc8ce5a",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/systemd/prototype-gps-relay.service",
+      "sha256": "3406b5be6494276aeb1e0e6aee41b58dfb4c746bea1057eadc0810d9d6fcdac3",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/systemd/prototype-camera.service",
+      "sha256": "08a63d7e5c7d38ee9dabd2003c8218ec8dee8ea8d2424e4b58d470b898ff1ed8",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/systemd/prototype-sensors.service",
+      "sha256": "8b48cf94e8b13cee09275cac30275b8cd96b312a88ed8a3c436a3545a92c47bd",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/systemd/prototype-dashboard.service",
+      "sha256": "93d0863c560d621d25b93b4bd5a984f3a0d74950fc5f2ea464503c6a0eac8fbf",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/examples/actual-serial-frame.json",
+      "sha256": "9a80b30ff4ae76b3944c71252374076c1cceebd390c331dc9bf1a2be1ddde2fc",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/examples/actual-esp32-connected.json",
+      "sha256": "4e285868331144e98899846cb4900f4eeeba30a7c2231ae516167f767afcac1e",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/examples/worst-case-serial-fixture.json",
+      "sha256": "d40f37627a8bd6345cd330089575a4d528d5b19396f433e075c645aed04af2ec",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/examples/actual-waiting-packet.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/config.example.yaml",
+      "sha256": "c9f3ff0107a04eafed0abc4b7d72e433ccdef2b70e842ca495afc20012e4775c",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/requirements-sensors.txt",
+      "sha256": "7786b9184df9ba1fc59fc99cc87ac532cd6eadfc87852aa22618ed0e231cb375",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/requirements-camera.txt",
+      "sha256": "29e8208524498989edfeb3f436443cd707c7772a5a42e76fd73c4d5af056dc47",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/requirements-dev.txt",
+      "sha256": "d5b65a6fc362f707f4eb2e2c695d2a4f17708757b2b23303f394257d60c48baf",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/requirements-lock.txt",
+      "sha256": "62a34460892408fcbc24bada22f12956dc23bd8726a459b54cd623705189daea",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/README.md",
+      "sha256": "42b6296619b726a31bb04e18e1a8b3eae33d2afa4d75d20895c50900637984d0",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/gps_internet/relay_worker.py",
+      "sha256": "98dff033c1b8be98af0e86b24698dae6c134fc643ebba09452cb81d48d9ca4c4",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/gps_internet/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/gps_internet/app.py",
+      "sha256": "3eab436e2f178159091ac7ba48e872b8ca6a5025f23b8f893f66d9b7f4acddd3",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/gps_internet/cloudflared-release.json",
+      "sha256": "7fe75ef873ee46a642815a54c83ffd1bbde2092c48a99a95cf4ca3d2174265b8",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/prototype/gps_internet/setup.html",
+      "sha256": "f4c3dcaa404a1efacca112f84e871a54cafe877134c1dc25a8263e55d4fa85ad",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "apps/android-gps/src/com/prototype/pigps/Settings.java",
+      "sha256": "525949023eb77e716e80b334f7021812dece563b1230696071a7a1cc2db8ab68",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "apps/android-gps/src/com/prototype/pigps/MainActivity.java",
+      "sha256": "5649aa2ee866ecc3e7ea60d4a98b2e5339a059152157ae5852c245e38ac027ea",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "apps/android-gps/src/com/prototype/pigps/GpsService.java",
+      "sha256": "27990f2bad4d6b57117b3fbf3e0a0987c6296c7b3c8d95ea6d9ac85a912cf501",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "apps/android-gps/build_apk.py",
+      "sha256": "c459b8ba989a7bf50749979a9139b0d248794d4b7d053e9b9a3e63972be79e5a",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "apps/android-gps/AndroidManifest.xml",
+      "sha256": "a798ad1a4c166807949198b6d211bdca5e1b43a37dd4fd4e542d93b8e2b0226f",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "releases/android/PiGPS.apk",
+      "sha256": "2edf8e4b74f8d9cd63fa5cb6e90bbc82f10ab944a7b956ec26e56a71f05cf6c1",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "releases/android/PiGPS.apk.sha256",
+      "sha256": "c5f36a4ee8fd6a3b35b497bb6dd9f3728d19c4a3492697d0b972d56b80692a2c",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "releases/android/original-build-metadata.json",
+      "sha256": "eaac1d8f15b5785da76d430eb4b78f96c0090ef760a85c1df5c691681761faec",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "docs/reference/pi-SYSTEM_DEFINITION.md",
+      "sha256": "32773cdd63ccdb94cba69505d6873de9b2df6bc9cbdec0b5ab89e90e1966a9f0",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/bridge/bridge.py",
+      "sha256": "f736d9b22c151ab0832a42d6a299495fddb8c15a1f2026c21ad6da68bd105d8f",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/bridge/install.sh",
+      "sha256": "54b77514f3cd5bfe3f4e7ee0656f8354788ca2d10f8ad2dd35844a516c5c7f83",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/bridge/status.sh",
+      "sha256": "b521fbdca16b33cde063f1f63295c953d25273ea5579785ccad51ae8881304bb",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/bridge/stop.sh",
+      "sha256": "58a3f34b4286f32fb3eac6568f6d01e6113813fffa56ea42b34a44f5286305ff",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/bridge/requirements.txt",
+      "sha256": "7648663f3f6ab22833c73c0bf33dff0c172c03bfe96c32eaa5a07bfd4c55185f",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/bridge/test_bridge.py",
+      "sha256": "8b782f6d5995979f252f62647116ecbb0911c3143e3bae2392e715d44dbc0bcf",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/bridge/uninstall.sh",
+      "sha256": "bdd3765ed4ba3493a1008b91af4d775f7a7e8e821eb38adeea6bc88d04611e25",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/bridge/start.sh",
+      "sha256": "09ac26d4b0877979304149d0efdcdc24dccb63e97ad06090044fc474aea74cc3",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "devices/pi/bridge/config.example.json",
+      "sha256": "9923336f7b6d9576b3ab016c2f4bde523fef3241f3ee45a82dbb9a625d7b29ba",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/systemd/truck-fatigue.service",
+      "sha256": "6959a540b1a10006f8347a577b125b805dc3f49e3e9d61b307c77dfbea8c1435",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/systemd/README.md",
+      "sha256": "61228bec714563f0f16a83617ab7bfd7c859fffba53186ebb4b2a4e6d941c86b",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/src/telemetry.py",
+      "sha256": "67f1bf2ef603805ca55f83d103049a7688629d36913b9352fbbf83568265df74",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/src/detector.py",
+      "sha256": "ca95d207a8a71457db462a1b1eeb1012dbe0732fc83e9b1b4ee9a3d36c3d1fcf",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/src/gpio_alert.py",
+      "sha256": "267056d4c6a88c052fcf0789afd975b660b279c02ad57b106e0bc287a6d196cb",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/src/database.py",
+      "sha256": "96f6a1046488b2049e0fec9b0d192bd8a9068047f2c067889d568c9ba59ecbf5",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/src/camera.py",
+      "sha256": "622c6fcb3ee6ba8fcdc0c560a519620ea326202962153989f240dcc9dc2477a2",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/src/__init__.py",
+      "sha256": "10b7d84f12eeb07a2fb57de0f724d7a67413e3676328e2af3ab3ffb111edfbdb",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/src/gps_receiver.py",
+      "sha256": "e15403e29076a296a5b7844fb9c2321693b9c665e5145fca574ca8f8b82b7a33",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/src/esp32_serial.py",
+      "sha256": "70c12a1ba2bb4bdf1a264d028512d75a00552b2aef23391b02e8e48cc317cda6",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/src/sensor_fusion.py",
+      "sha256": "1b335216b1e9a1464033d20e775a362c571cc53e77e70a4ec5afe2cd99b14fd3",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/src/utils.py",
+      "sha256": "0186ef8f7ab31a418d3a620e17d4ce590a533ae16f8fbee5daa3b5628ce91424",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/src/tracker.py",
+      "sha256": "fcefb55626630e7fa92aab70b1bd47f04b55391d6dc0ba87d547cdf18794b93f",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/src/imu_events.py",
+      "sha256": "9e7a6bc9225da54f413b637622f55d38070fea70e4172591ef1929436c633f09",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/docker/docker-compose.yml",
+      "sha256": "5c04d69a1e84f0c73cff578d3e9a95b6df14d06715992962e2c126f329f375db",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/docker/Dockerfile",
+      "sha256": "dd93ebd7daf37def89654e43d046f325d230f17d1b806e8430cf069f159326f2",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/firmware/esp32_sensor_hub.ino",
+      "sha256": "f3b9e9df0ab7c539b8f0015f32520da0054aeb1de7d0f36d0c0d61f054a5ce38",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/models/eye_model.onnx",
+      "sha256": "eea5135f672d6c119c90086135eac643615fbe2dabc384a38876d6c1294f853c",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/models/mouth_model.onnx",
+      "sha256": "8f7c0348d6a0cb3e46795e8e617a06e3ca2ef91f8f1f6ae22895413134c52293",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/models/version-slim-320.onnx",
+      "sha256": "18b6b4898d2b14a367d8c1ef62277276217c9582c72d95c1bc4ea3b3601a7355",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/models/README.md",
+      "sha256": "5df488f69be214874c0178639637c660b8197e4eaf8973d0b81e0bb3cc5f697d",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/models/PFLD_GhostOne_112_1_opt_sim.onnx",
+      "sha256": "74d1a83932af79c2689d9371b21f32d014552f089985f076e832e89cb18f41e8",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/LICENSE",
+      "sha256": "66bd1543610c106102c1199a94226b10ad2547e63561719ed737f352bee3dd78",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/scripts/test_inference.py",
+      "sha256": "098ca6e5c4f8221a7ace32c13523fcacfcf7fc189090b152256f16be2ebdb665",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/scripts/install.sh",
+      "sha256": "54b804a54eda34c9bb1b1e111e5c040ea00071ac541797a012a2f71e872b12c8",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/scripts/test_camera.py",
+      "sha256": "96d4e6fff49934540aace46162eee9d634ddf09bd1a9f21849ce601d68fd624d",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/scripts/test_fusion.py",
+      "sha256": "a12435e36c92be8e712517f4fa175bac6d30487b20c35fd72bf0b02c4ba721ca",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/edge_runner.py",
+      "sha256": "fda7782250ed2ed51928627f34b0499581904afc4f28b1277077ae581486b338",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/requirements.txt",
+      "sha256": "d9f4f017b5b50d287a7b4b53eababd297441551fbba19423d3608c381eced492",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/app.py",
+      "sha256": "f1622a39beb5839556fc11d99532508867d1655b717f8785f9054558e0dcabe1",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/README.md",
+      "sha256": "2cea737c30dc7152177fda8a3fe91959a4e2db2f340c84dbd923119b306f0db0",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/hub_server.py",
+      "sha256": "6dc6b3fe584a52f50e59e6a2557c3c26e992cb773a7333557f4eb91c20402d41",
+      "source": "Pi SSH source snapshot"
+    },
+    {
+      "path": "third_party/fatigue-engine/.gitignore",
+      "sha256": "ab362069cfc83046d6e5a47f7d7e981fe517664c65dec2c3f13a115f99c85eaf",
+      "source": "Pi SSH source snapshot"
+    }
+  ],
+  "private_runtime_files_excluded": true
+}

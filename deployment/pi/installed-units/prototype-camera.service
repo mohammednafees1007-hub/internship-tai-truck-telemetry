@@ -1,0 +1,18 @@
+[Unit]
+Description=Single vehicle prototype camera
+After=network.target
+[Service]
+Type=simple
+WorkingDirectory=/home/nafees/system design/prototype
+ExecStart="/home/nafees/system design/.venv/bin/python" -m camera_service.app
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=prototype-camera
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=30
+[Install]
+WantedBy=default.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=Outbound truck laptop bridge
+After=network-online.target
+[Service]
+WorkingDirectory=/home/nafees/truck-laptop-bridge
+ExecStart="/home/nafees/truck-laptop-bridge/.venv/bin/python" "/home/nafees/truck-laptop-bridge/bridge.py"
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+[Install]
+WantedBy=default.target

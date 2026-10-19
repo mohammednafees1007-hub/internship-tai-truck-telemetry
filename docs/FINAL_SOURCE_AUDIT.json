@@ -1,0 +1,1336 @@
+{
+  "purpose": "Full source audit after initial import",
+  "files": [
+    {
+      "path": "devices/pi/dashboard/DESIGN-ferrari.md",
+      "source": "/home/nafees/system design/dashboard/DESIGN-ferrari.md",
+      "sha256": "ecf0c0397505699ab8b7840d0afc1594b8ffac5d18e7aa7c1bd650b45787387a",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/css/styles.css",
+      "source": "/home/nafees/system design/dashboard/css/styles.css",
+      "sha256": "d75736da4ee67978ac4dbebd7beb8d57769a72ec16b7b2e065b0d95ce8b6e8d5",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/UPSTREAM_REVISION.txt",
+      "source": "/home/nafees/system design/dashboard/UPSTREAM_REVISION.txt",
+      "sha256": "3d0b7f2a1b172090fc5eb7a45286f1923a10eb66fc8f1c76cec82bcc473c54a3",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/index.html",
+      "source": "/home/nafees/system design/dashboard/index.html",
+      "sha256": "6e7029b9b1375c2992245d708b13d2d910ae8938fcc38fdd1b86e1e4bcec1f30",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/docs/ARCHITECTURE.md",
+      "source": "/home/nafees/system design/dashboard/docs/ARCHITECTURE.md",
+      "sha256": "1fa9c553217a25376810f0b931484bf0d802ebe1cc0fddaa4d715332f8e4add5",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/docs/AUDIT_AND_REUSE.md",
+      "source": "/home/nafees/system design/dashboard/docs/AUDIT_AND_REUSE.md",
+      "sha256": "635843f55cf73c3d5845d3b62555f1558f601c9cda2f51394116be0e0defbefa",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/docs/CODEX_BUILD_PROMPT.md",
+      "source": "/home/nafees/system design/dashboard/docs/CODEX_BUILD_PROMPT.md",
+      "sha256": "42dedca83c2df6a18342532a8f67c09a8a4045aaaec8a0afbbbcf530a011b8f3",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/assets/volvo_truck_top_view.png",
+      "source": "/home/nafees/system design/dashboard/assets/volvo_truck_top_view.png",
+      "sha256": "d4edec2a6dd61c86b75fc814e20277eb26b8b23f5f78f631eb7aa1b36ddc1be6",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/assets/volvo_fleet_logo.jpg",
+      "source": "/home/nafees/system design/dashboard/assets/volvo_fleet_logo.jpg",
+      "sha256": "eff35497f848a71f2d875f176f9c0dc4fbf09ca20fb5a992d9d828dd4b9e5fac",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/start_server.bat",
+      "source": "/home/nafees/system design/dashboard/start_server.bat",
+      "sha256": "7023cfa57da50637eacf5ec06ffbe27fc7e50ff81fdcf91a4c4ab2ab038bdbb5",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/vendor/three.js",
+      "source": "/home/nafees/system design/dashboard/vendor/three.js",
+      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/vendor/images/marker-icon.png",
+      "source": "/home/nafees/system design/dashboard/vendor/images/marker-icon.png",
+      "sha256": "574c3a5cca85f4114085b6841596d62f00d7c892c7b03f28cbfa301deb1dc437",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/vendor/images/marker-shadow.png",
+      "source": "/home/nafees/system design/dashboard/vendor/images/marker-shadow.png",
+      "sha256": "264f5c640339f042dd729062cfc04c17f8ea0f29882b538e3848ed8f10edb4da",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/vendor/images/marker-icon-2x.png",
+      "source": "/home/nafees/system design/dashboard/vendor/images/marker-icon-2x.png",
+      "sha256": "00179c4c1ee830d3a108412ae0d294f55776cfeb085c60129a39aa6fc4ae2528",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/vendor/leaflet.js",
+      "source": "/home/nafees/system design/dashboard/vendor/leaflet.js",
+      "sha256": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/vendor/chart.js",
+      "source": "/home/nafees/system design/dashboard/vendor/chart.js",
+      "sha256": "48444a82d4edcb5bec0f1965faacdde18d9c17db3063d042abada2f705c9f54a",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/vendor/leaflet.css",
+      "source": "/home/nafees/system design/dashboard/vendor/leaflet.css",
+      "sha256": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/DASHBOARD_AUDIT_AND_DATA_REQUIREMENTS.md",
+      "source": "/home/nafees/system design/dashboard/DASHBOARD_AUDIT_AND_DATA_REQUIREMENTS.md",
+      "sha256": "b356661950e8cc855d22f1037742cbe7e90b52b04c5d946a9ef9e145af1e7c9f",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/package.json",
+      "source": "/home/nafees/system design/dashboard/package.json",
+      "sha256": "2ed7f077eb837b78235b9f9541c4148ff1f62db769bb8a6d094ee426f4ba4b8c",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/config.js",
+      "source": "/home/nafees/system design/dashboard/config.js",
+      "sha256": "c4ba6a9cf28e50955292c0d22bd1b23cf97834d79ce79c29a5a45adf844c97a5",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/js/telemetry-client.js",
+      "source": "/home/nafees/system design/dashboard/js/telemetry-client.js",
+      "sha256": "4d3438533a912b989deba4ecf26b9b7085ad333edc30e85a398097a41edc40d1",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/js/components/battery.js",
+      "source": "/home/nafees/system design/dashboard/js/components/battery.js",
+      "sha256": "8233b5014f3259216f26c185cff2906ce93ec86ed5e49ed45e1526759ab9ee95",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/js/components/tilt.js",
+      "source": "/home/nafees/system design/dashboard/js/components/tilt.js",
+      "sha256": "302681765c2217e7aa69fb2d5d59f2f5c32d31a95254813a732a947f2199c8a0",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/js/components/alerts.js",
+      "source": "/home/nafees/system design/dashboard/js/components/alerts.js",
+      "sha256": "dbf4aae244ea1407abb111f842ecd027ec7ce4a3a0c9e4c5a3391237ac8b6f33",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/js/components/dynamics.js",
+      "source": "/home/nafees/system design/dashboard/js/components/dynamics.js",
+      "sha256": "d8a5e2ffe5cec7b14ceecbdf51254c35b3946e155df758ce6e33fadf36409159",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/js/components/cameras.js",
+      "source": "/home/nafees/system design/dashboard/js/components/cameras.js",
+      "sha256": "a61b46a422838dd843d25272c8cd8d74c5d3e256256f2630e7717048fee31023",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/js/components/maintenance.js",
+      "source": "/home/nafees/system design/dashboard/js/components/maintenance.js",
+      "sha256": "03de4bcd0c6d2a5da306b190a4319c4247763b30e7236e00ca0750809d3f9ff2",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/js/components/tracking.js",
+      "source": "/home/nafees/system design/dashboard/js/components/tracking.js",
+      "sha256": "6048d07d284f0568be97e25251a47ab822ca73cba817ef3481fc0f797888b00a",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/js/components/hardware.js",
+      "source": "/home/nafees/system design/dashboard/js/components/hardware.js",
+      "sha256": "dfaa599b0ca346111ee802f6fe7773acfc3e51f59ff5c10d7588f70ca9589d77",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/js/components/fuel.js",
+      "source": "/home/nafees/system design/dashboard/js/components/fuel.js",
+      "sha256": "efb6e55abf9338ca8e2a69a44a30157a27f14edec0d68af3caece1f06a2d867a",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/js/components/fleet.js",
+      "source": "/home/nafees/system design/dashboard/js/components/fleet.js",
+      "sha256": "aa6739446af8959ed5da5a06736efc40bb9c0db6a218cfd4ff590f20b7325607",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/js/components/tpms.js",
+      "source": "/home/nafees/system design/dashboard/js/components/tpms.js",
+      "sha256": "11bd385da0849689f46c1f15ae3a82103f2fef76f7754af003cb5dfc13279d2a",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/js/components/overview.js",
+      "source": "/home/nafees/system design/dashboard/js/components/overview.js",
+      "sha256": "384c9d9b102f65df58adf5dbb353d4aa0e3dd891ef451593a55365291ce159f0",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/js/live.js",
+      "source": "/home/nafees/system design/dashboard/js/live.js",
+      "sha256": "9bbb33705e8f86d5a51dab1539ad6e483ff428f37f7cee8dcc66d35ba822cec2",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/js/simulation.js",
+      "source": "/home/nafees/system design/dashboard/js/simulation.js",
+      "sha256": "69263e91234e4463dc4cc90038ad89f38814813c37b6f10c37da05e99b60a4df",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/js/app.js",
+      "source": "/home/nafees/system design/dashboard/js/app.js",
+      "sha256": "6773d53fb8af32368e4cc5a4e5233f7c52b333065505bce062c57369230cdec1",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/README.md",
+      "source": "/home/nafees/system design/dashboard/README.md",
+      "sha256": "9aaafa41a249729ef3d605943bcd47260c6af76457d3bb9e6052eb7505afd9a5",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/config.example.js",
+      "source": "/home/nafees/system design/dashboard/config.example.js",
+      "sha256": "112f91068dcf988c15f908dc028633458caa6082f73d778b0c39c66f94c0ecb5",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard/.gitignore",
+      "source": "/home/nafees/system design/dashboard/.gitignore",
+      "sha256": "84e1118925d3dba7af2f64057ca17bd6a640e3097f8f3d8ff96471cb36801a2a",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/train.py",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/train.py",
+      "sha256": "4f168b72154dd688fdfd456c4044a260f23a8d64c042700ef68b5ab9c8ecad9c",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/images/shell_with_hardware.jpg",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/images/shell_with_hardware.jpg",
+      "sha256": "4933bf1bd605ebdce9e009fe9e22f893a559b0901daa3032586da2e9cc6f4017",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/images/browser_main.jpg",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/images/browser_main.jpg",
+      "sha256": "9c572e1a7f891b674d11cc0ae5206384f8de93bb45548ccd9f8fc73b2f036044",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/images/architecture.png",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/images/architecture.png",
+      "sha256": "e61dc21a8b139c89a7fa2e6eccb4560e128f3971dd45979b4b4ca9c87a84ddfc",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/images/model_arts.png",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/images/model_arts.png",
+      "sha256": "6d948d8c5a74108e98e3134aac698a2fa010431f90d8e29ec12bb05730ba08c6",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/images/browser_detect.jpg",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/images/browser_detect.jpg",
+      "sha256": "420e3fc25147419d12e36060afd27356c06a6d70ab5470e2ad1d1d7688b29384",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/models/classify_model.py",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/models/classify_model.py",
+      "sha256": "86160902f8d05ecb2ae3f0fa234fe29959bee8efb7d1bb1e580840e816e3db86",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/models/model_utils.py",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/models/model_utils.py",
+      "sha256": "24f98a3b8130f3465e6663699c6c9cbe178880cfbbb545775e2140d0fa35e513",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/LICENSE",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/LICENSE",
+      "sha256": "13c4a383850eefd979adc0b7d47823b2404366ec73fb02bac2d915cf2b28bad6",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/templates/real_time_detect.html",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/templates/real_time_detect.html",
+      "sha256": "17791583833706be8b39ff40d89f4eda6cac8a0e79ed3ae3ca44272a33167a26",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/templates/index.html",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/templates/index.html",
+      "sha256": "7e8033dd9e1e44e3c85301485432ce4ab512b9f51f9bc1cdf450a1a7a86847c6",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/templates/user_data_sample.html",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/templates/user_data_sample.html",
+      "sha256": "4f1e7315f5b2be0b0f53dcd575da4b0997d649992af8f9b823f85c1ada113f17",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/templates/user_video_sample.html",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/templates/user_video_sample.html",
+      "sha256": "1f02c67bdffa9d6e135465ec52a731ed46ca9302b6db7ca8a6381fa9de059b4b",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/refer/refer_image.py",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/refer/refer_image.py",
+      "sha256": "6a1a3116800679d340ba76cc0ad90c9939b92af5d1c686ab1c7e2dce586c0767",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/refer/refer_models/rknn_models/version-slim-320.rknn",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/refer/refer_models/rknn_models/version-slim-320.rknn",
+      "sha256": "d5439ce4c44ebf4a17d7a2b55e3989081f793d56308c151136864cb84c24e94f",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/refer/refer_models/rknn_models/PFLD_GhostOne_112_1_opt_sim.rknn",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/refer/refer_models/rknn_models/PFLD_GhostOne_112_1_opt_sim.rknn",
+      "sha256": "4f399900518b03fea191f968fa36daf7a2b78c2cfc2bc685973a29276e8526f1",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/refer/refer_models/rknn_models/eye_model.rknn",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/refer/refer_models/rknn_models/eye_model.rknn",
+      "sha256": "f997489b7f2ec8e603fb87340a1e65a8fb99f999f22f975e825c691c118dfbdc",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/refer/refer_models/rknn_models/mouth_model_sim.rknn",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/refer/refer_models/rknn_models/mouth_model_sim.rknn",
+      "sha256": "27985170b840e798a4c03c8ac083a0d182316fc50f0114fecae00ebc3388869d",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/refer/refer_models/rknn_models/mouth_model.rknn",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/refer/refer_models/rknn_models/mouth_model.rknn",
+      "sha256": "27985170b840e798a4c03c8ac083a0d182316fc50f0114fecae00ebc3388869d",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/refer/refer_models/onnx_models/eye_model.onnx",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/refer/refer_models/onnx_models/eye_model.onnx",
+      "sha256": "eea5135f672d6c119c90086135eac643615fbe2dabc384a38876d6c1294f853c",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/refer/refer_models/onnx_models/mouth_model.onnx",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/refer/refer_models/onnx_models/mouth_model.onnx",
+      "sha256": "8f7c0348d6a0cb3e46795e8e617a06e3ca2ef91f8f1f6ae22895413134c52293",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/refer/refer_models/onnx_models/version-slim-320.onnx",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/refer/refer_models/onnx_models/version-slim-320.onnx",
+      "sha256": "18b6b4898d2b14a367d8c1ef62277276217c9582c72d95c1bc4ea3b3601a7355",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/refer/refer_models/onnx_models/remove.py",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/refer/refer_models/onnx_models/remove.py",
+      "sha256": "d003eac1d2a910bca946a42c09357fd44ce72494835cb910da0c7c79fdf5b42d",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/refer/refer_models/onnx_models/PFLD_GhostOne_112_1_opt_sim.onnx",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/refer/refer_models/onnx_models/PFLD_GhostOne_112_1_opt_sim.onnx",
+      "sha256": "74d1a83932af79c2689d9371b21f32d014552f089985f076e832e89cb18f41e8",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/refer/refer_models/torch_models/eye_model.pth",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/refer/refer_models/torch_models/eye_model.pth",
+      "sha256": "e65bd4bec55f62fc7d4f01681dd3aa80a2c4b4220f72bb3d71b01d3d0619a360",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/refer/refer_models/torch_models/mouth_model.pth",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/refer/refer_models/torch_models/mouth_model.pth",
+      "sha256": "00c6140afcc22740456677175ce9d17622e553dc1b4e016951469bc571c336c7",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/refer/refer_utils.py",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/refer/refer_utils.py",
+      "sha256": "78c8901c4571c853688e1f4bf76981e33bb5c91a023fbb73ec7504a2afeaf1f4",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/refer/session/session_torch.py",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/refer/session/session_torch.py",
+      "sha256": "adffa6dd1e47465768ab04be8cba01bf559e8dea75a11b6893116a9484cd9906",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/refer/session/session_rknn.py",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/refer/session/session_rknn.py",
+      "sha256": "c5d89c7d93e715386c34eb1fd367df4f6e48488c2e5b27d51f6e2a9c5fd43e61",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/refer/session/session_com.py",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/refer/session/session_com.py",
+      "sha256": "9be4bdfd11188888ac3c7a753f9ccdafe6deb1b39a0eb46ceb7362ad91c01c28",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/shell/\u96f6\u4ef6-\u677f\u5361\u76d6\u5b50-\u6709\u98ce\u6247.STL",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/shell/\u96f6\u4ef6-\u677f\u5361\u76d6\u5b50-\u6709\u98ce\u6247.STL",
+      "sha256": "3cf9f728338db9d961d5e3db744e67d0acacf76489107691b10e14f87850819a",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/shell/\u96f6\u4ef6-\u677f\u5361\u76d6\u5b50-\u65e0\u98ce\u6247.STL",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/shell/\u96f6\u4ef6-\u677f\u5361\u76d6\u5b50-\u65e0\u98ce\u6247.STL",
+      "sha256": "30db4f1dedf425dd5a8f69b591b9984606426d99315658cac90c54807c532f23",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/shell/\u96f6\u4ef6-\u677f\u5361\u5916\u58f3-\u65e0\u5b57.STL",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/shell/\u96f6\u4ef6-\u677f\u5361\u5916\u58f3-\u65e0\u5b57.STL",
+      "sha256": "90b3440eecaa3f8f4318d2db512b23df5e4b29bfc6aaaf57215bc1d559829181",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/shell/\u96f6\u4ef6-\u677f\u5361\u5916\u58f3.STL",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/shell/\u96f6\u4ef6-\u677f\u5361\u5916\u58f3.STL",
+      "sha256": "c9499d045126a59c59e06abc2af5e13ece22fc4ad16dbb591597ad28e81e68eb",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/app.py",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/app.py",
+      "sha256": "7ad883cf0d55884ecfe5d8130602c138acb617e767f1c7ec4660ccfbff56fd01",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/README.md",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/README.md",
+      "sha256": "a77a2fc488389e7ebe88fc2c307d0ac566cc1e58f0b9e962fef2db9ca092e893",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/static/default_bg.png",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/static/default_bg.png",
+      "sha256": "e367307da210c5cab81258a704356f7584321c2085bd356dbb7a6781c8a8d300",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/gpio/gpio.py",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/gpio/gpio.py",
+      "sha256": "081da4e68a2ee1404e30f6347c57da631cb380df3c1caf405b30becc0d1050aa",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/utils/HarmonyOS_Sans_SC_Regular.ttf",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/utils/HarmonyOS_Sans_SC_Regular.ttf",
+      "sha256": "297b088424be212207df2ce8b98e335468b782aa6b96832af0b8b773d711e2b1",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/utils/utils_log.py",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/utils/utils_log.py",
+      "sha256": "916b45f3f881443a86ea4003b5976cd7e3f69e4555eb7d432b824c93179ef9ea",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/utils/config.py",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/utils/config.py",
+      "sha256": "db1c38ffcae18a3759eeb2f3b11a05c098bf222d5c3b1e53b3a2b5c9d25c8ab2",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/dataset/sample_data.py",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/dataset/sample_data.py",
+      "sha256": "623af2d3865c212accf2f65b854fcf779ea195b5e5c76ec2c2523e4aa0d3f29e",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/dataset/datasets.py",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/dataset/datasets.py",
+      "sha256": "42206215bd8d845773386fff199a18cea447729be0d0f3138b506a44180df775",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/.gitignore",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/.gitignore",
+      "sha256": "9a4621620c18590825a2c056d19559ecfc84fac6ac8ea84a8577aa11bd6b9408",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/api/inference/frame.ts",
+      "source": "/home/nafees/system design/dashboard-new/api/inference/frame.ts",
+      "sha256": "c9422c4e31135c966478f6434d4c2762eadb82992565ae9422575957d43da3ca",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/api/index.ts",
+      "source": "/home/nafees/system design/dashboard-new/api/index.ts",
+      "sha256": "7f748b0e0a54c4e48ffdb4485e8d0484b7b179c786f4e96f04f951417d7aafe6",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/api/health.ts",
+      "source": "/home/nafees/system design/dashboard-new/api/health.ts",
+      "sha256": "6a6a788587a27170bb8feaf8f6875e0a8dbf2690b2efed72a0e9392b681a6377",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/api/model/toggle.ts",
+      "source": "/home/nafees/system design/dashboard-new/api/model/toggle.ts",
+      "sha256": "0d4840c132f0bb2dc0f606c71bd1ba6c3b5d0092ac168e60fe0dae387f432ad3",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/api/model/status.ts",
+      "source": "/home/nafees/system design/dashboard-new/api/model/status.ts",
+      "sha256": "0f9ac7b7e4577d9f6b4f89724d165da5a541fbd3840a9e1960a1f374339a4735",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/types.ts",
+      "source": "/home/nafees/system design/dashboard-new/src/types.ts",
+      "sha256": "67ab7ce00f098db2656ca2456a098640bd7988a86a990425ee1b9602d8030442",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/components/Sidebar.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/components/Sidebar.tsx",
+      "sha256": "5764c67c72835331ca9fac71c0951600a1182223c9fcef927a14f4596b55f427",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/components/ErrorBoundary.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/components/ErrorBoundary.tsx",
+      "sha256": "fed72ad1be976318efd80292fda23a2c0d33e0d7857f327d345e9b357af22b66",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/components/SpduinoImuToolbar.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/components/SpduinoImuToolbar.tsx",
+      "sha256": "4693412a903c4dd73819e34a9866135badced726cb0035fa8f5fd24ff4de6a2a",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/components/SpduinoFirmwareModal.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/components/SpduinoFirmwareModal.tsx",
+      "sha256": "cd18b544b657bc9429ffc1ac547960cef1f6a72b8a8f2064874bdcc154bdfd80",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/components/VehicleDynamicsSection.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/components/VehicleDynamicsSection.tsx",
+      "sha256": "000f63e7ee33375dd4b25e42f43361686ab0d781954a2c4e293acaead5572844",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/components/VehicleDetailModal.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/components/VehicleDetailModal.tsx",
+      "sha256": "32f7eeae41f42444d884beae49b561ff2d222465a3a7ba9935e92e9d4bd9806c",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/components/LeafletMap.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/components/LeafletMap.tsx",
+      "sha256": "93c20ad6e57eecebb9fa25f9e5e8793deb2867142e6db8cd886222dd476c85c9",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/components/RfidHardwareTestSection.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/components/RfidHardwareTestSection.tsx",
+      "sha256": "2fc6156ef3c0801da4bedfe0371f39ac7e5d88b35217d0118c304bee479966d7",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/components/Header.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/components/Header.tsx",
+      "sha256": "9e2db47729264573430bc164d259020bd896eb0ede036616439f189f88788355",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/components/monitoring/SafetyEventsTable.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/components/monitoring/SafetyEventsTable.tsx",
+      "sha256": "c996d7618082da5dd25c7d6dab8e7a2faf0866de396f8a297cb815c378e6b9f0",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/components/monitoring/CompactSafetyCard.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/components/monitoring/CompactSafetyCard.tsx",
+      "sha256": "9f02d5e4f65a99f5e39966b886e9e2304fb730ed93e67e5b059ab35716d65977",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/components/monitoring/LiveCameraFeed.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/components/monitoring/LiveCameraFeed.tsx",
+      "sha256": "106fd483f14790f3f0bcfd8136f062773853396c9514e14a6a1d3958509e25c8",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/components/monitoring/MonitoringMetricsCard.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/components/monitoring/MonitoringMetricsCard.tsx",
+      "sha256": "1faf715685b102396c19cd894c47ec4cc79722d44fe01d636cb5ad0a33b19a35",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/components/monitoring/FatigueTrendChart.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/components/monitoring/FatigueTrendChart.tsx",
+      "sha256": "5ca4e0b2cf3ec2011274ffa20f1fc6c0d9e071e25777fb6bff3c4e0195db0149",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/components/monitoring/FatigueStatusCard.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/components/monitoring/FatigueStatusCard.tsx",
+      "sha256": "9010cf1cf3e9e1b9dcc98266bebd854fa2c6f9bb2b0ec88b1a0abc3c87e5769c",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/views/LiveVehicleIntelligenceView.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/views/LiveVehicleIntelligenceView.tsx",
+      "sha256": "ab6bf8f82ad8e6e7e111b15a5d9e46f6e50db01315798093e42908f9c893f5e5",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/views/FuelView.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/views/FuelView.tsx",
+      "sha256": "9fa4c08b342bea59515752a542b9ab74d00240065692941309d6661477eb56b1",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/views/VehicleSensorsView.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/views/VehicleSensorsView.tsx",
+      "sha256": "093449fd6c4101719c04fb853ab73f3f52ca1e0c98cf04c46663a3fddb91e168",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/views/DriverMonitoringView.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/views/DriverMonitoringView.tsx",
+      "sha256": "56dc305cdc51da5945ea0bfffb3ce6fb3e78036525b3cf9dd88a0cff3736fa23",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/views/SettingsView.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/views/SettingsView.tsx",
+      "sha256": "4e7865f67abb960a8a4090df0a3eca1dab3f262cdbf1daf2ecd372b84b83a7ba",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/views/FleetView.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/views/FleetView.tsx",
+      "sha256": "33910a4c250ff8f47589d2242c580797b024b674e33669c4e777096e1b8eb2e5",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/views/DriversView.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/views/DriversView.tsx",
+      "sha256": "f06408b990e5ed9d7072ff0e3cd34fb73ffd85125263026d297d8e96c93dfa95",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/views/RefuelView.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/views/RefuelView.tsx",
+      "sha256": "74d5cf20dd3b4aead2fea765d817c2c8b5786565f211cd0eb645941df8e97a99",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/views/NotificationsView.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/views/NotificationsView.tsx",
+      "sha256": "b310b4e08b4510cbf6dcf53664148caedefebfc8016518afa625f072facd96f0",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/views/GeofencingView.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/views/GeofencingView.tsx",
+      "sha256": "2ccd0145084847ef21e3c70a227ea417a86f88bb2621dad899a2ceb199488a4b",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/views/OverviewDashboard.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/views/OverviewDashboard.tsx",
+      "sha256": "7b6aecd86560c92687cbd8a2d72a487a8fa6549a12072b81ddd6bd0ef0cd858e",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/main.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/main.tsx",
+      "sha256": "27557cc3dee668623b18bb736ca9cf7daacf82c6d575542faf68313de7683efd",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/mockData.ts",
+      "source": "/home/nafees/system design/dashboard-new/src/mockData.ts",
+      "sha256": "0235ea9798230ffedf26823bd2d09c7b04848372914344cc9c2c679c530b682e",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/App.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/App.tsx",
+      "sha256": "dc2b2720afc9d959548267a016bfe0ed823b297de08fb81716ac0ce3dd3ea989",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/index.css",
+      "source": "/home/nafees/system design/dashboard-new/src/index.css",
+      "sha256": "d2ac5d736654c9a500af2ee2ff50eaf9e7b2406737f95a1167126af7efac5299",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/PiDashboard.tsx",
+      "source": "/home/nafees/system design/dashboard-new/src/PiDashboard.tsx",
+      "sha256": "69bc1a091218ed0424afb23dc6eaa14361f90894373c8c0f8bbb31eb35a2f8dd",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/services/visionInference.ts",
+      "source": "/home/nafees/system design/dashboard-new/src/services/visionInference.ts",
+      "sha256": "0432d26241288afe32f10f620d9cf1f116845ba04e3e7caf175063a88c1e330f",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/services/imuSpeedController.ts",
+      "source": "/home/nafees/system design/dashboard-new/src/services/imuSpeedController.ts",
+      "sha256": "bdb4b7013dd65026993de01c6168fa0e9b7bd079adaf0674ab6911a0c3a0df24",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/services/esp32SensorService.ts",
+      "source": "/home/nafees/system design/dashboard-new/src/services/esp32SensorService.ts",
+      "sha256": "738a433b7f93ad7c60ff693ffef2dc4fc97623390239c451e04783a65f3fe049",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/services/rfidSerial.ts",
+      "source": "/home/nafees/system design/dashboard-new/src/services/rfidSerial.ts",
+      "sha256": "ba1ebec3ab908a520d6ec4c6d475484005eee9301596ecf6058b6ab129fb2e54",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/services/driverMonitoring.ts",
+      "source": "/home/nafees/system design/dashboard-new/src/services/driverMonitoring.ts",
+      "sha256": "2a15f0063a9e059f936887e38286db360033761422dd1ebc908951352e07d022",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/src/services/clientVisionEngine.ts",
+      "source": "/home/nafees/system design/dashboard-new/src/services/clientVisionEngine.ts",
+      "sha256": "c207d12ed298e2b25aeedfc02576fce0f2732838080d06619b3e8249e9ebe757",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/tsconfig.json",
+      "source": "/home/nafees/system design/dashboard-new/tsconfig.json",
+      "sha256": "e93e15c3794e43a117964ea191ae985cbedea70c41d3d82b2e20aa8d07374fe4",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/vercel.json",
+      "source": "/home/nafees/system design/dashboard-new/vercel.json",
+      "sha256": "21a3f5e8e988c75b7aff8cc4e39e07036746171fd41102a3e559b1b2084d4d0e",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ESP32_SENSOR_SETUP.md",
+      "source": "/home/nafees/system design/dashboard-new/ESP32_SENSOR_SETUP.md",
+      "sha256": "05ee5de69161657382b64f3b1e0410d45d6994d5834cd306339b91e2ee4b702c",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/bun.lock",
+      "source": "/home/nafees/system design/dashboard-new/bun.lock",
+      "sha256": "d236c84cee6f1c2f937daaa6401e0166df404a88448fab61a0817db981b2e782",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/.env.example",
+      "source": "/home/nafees/system design/dashboard-new/.env.example",
+      "sha256": "b6d12c728de0aac8b0bc6239e53aa8088c1431bcb4f9a3d61e5e8a2df1c7c400",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/index.html",
+      "source": "/home/nafees/system design/dashboard-new/index.html",
+      "sha256": "74aa3df88a62c87efc7bbfadf3a397368612d7491c9c8fedc34353ce786a97c0",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/vite.config.ts",
+      "source": "/home/nafees/system design/dashboard-new/vite.config.ts",
+      "sha256": "c7b7cc4b3a6b6a08f0a4fb916bb4d4e41804d5767611bce43d4c1ad53a198192",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/DEPLOY_TO_VERCEL.md",
+      "source": "/home/nafees/system design/dashboard-new/DEPLOY_TO_VERCEL.md",
+      "sha256": "b7e684cb29fdf46732bd52d49449aa3414520d849b5704047ba758f083b312ca",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/PI_SETUP.md",
+      "source": "/home/nafees/system design/dashboard-new/PI_SETUP.md",
+      "sha256": "de3ff3b4d9ed8df997b14c8c320a3d221772d402c149f50b5c1d5b5551c8f216",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/hardware/spduino_fleet_firmware.ino",
+      "source": "/home/nafees/system design/dashboard-new/hardware/spduino_fleet_firmware.ino",
+      "sha256": "151e6cad73cbe82b09e5e27c8dfc4a463414b43ee42d12bbc9253b7bffab3630",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/package.json",
+      "source": "/home/nafees/system design/dashboard-new/package.json",
+      "sha256": "2ac449175680fd627e2459a3f4419f122472bcc22c04186e30df846da1f7d331",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/public/models/eye_model.onnx",
+      "source": "/home/nafees/system design/dashboard-new/public/models/eye_model.onnx",
+      "sha256": "eea5135f672d6c119c90086135eac643615fbe2dabc384a38876d6c1294f853c",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/public/models/mouth_model.onnx",
+      "source": "/home/nafees/system design/dashboard-new/public/models/mouth_model.onnx",
+      "sha256": "8f7c0348d6a0cb3e46795e8e617a06e3ca2ef91f8f1f6ae22895413134c52293",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/public/models/version-slim-320.onnx",
+      "source": "/home/nafees/system design/dashboard-new/public/models/version-slim-320.onnx",
+      "sha256": "18b6b4898d2b14a367d8c1ef62277276217c9582c72d95c1bc4ea3b3601a7355",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/public/models/PFLD_GhostOne_112_1_opt_sim.onnx",
+      "source": "/home/nafees/system design/dashboard-new/public/models/PFLD_GhostOne_112_1_opt_sim.onnx",
+      "sha256": "74d1a83932af79c2689d9371b21f32d014552f089985f076e832e89cb18f41e8",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/public/assets/aistudio/.gitignore",
+      "source": "/home/nafees/system design/dashboard-new/public/assets/aistudio/.gitignore",
+      "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/package-lock.json",
+      "source": "/home/nafees/system design/dashboard-new/package-lock.json",
+      "sha256": "929c9258e6366b7a8f0fa0640f2e5ab187728ad86b39dc485ba3b1bdea70f14b",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/server.ts",
+      "source": "/home/nafees/system design/dashboard-new/server.ts",
+      "sha256": "55f8ef0be433d35e2081855226637708c446e9843dbdc5d299fe03388a81ee1c",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/metadata.json",
+      "source": "/home/nafees/system design/dashboard-new/metadata.json",
+      "sha256": "2f288895e810b654e3f8b0692ac3aa33cec18f6ebbda41102771accbf3aa6fef",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/.vercelignore",
+      "source": "/home/nafees/system design/dashboard-new/.vercelignore",
+      "sha256": "517d61b4d3c28b6c4193233116bc4cd4cf0c6398e80bc263b8ef4671ae818f1a",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/.gitignore",
+      "source": "/home/nafees/system design/dashboard-new/.gitignore",
+      "sha256": "461b118e58ace290ee89ef518089ec080295c7e625a424409d1f0a72b0fa06e7",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/tsconfig.pi.json",
+      "source": "/home/nafees/system design/dashboard-new/tsconfig.pi.json",
+      "sha256": "e726af937f706a775afe31f167add8c6e3696ce100910fe8e58125c9d10ade0a",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/esp32_firmware/esp32_bno085_ultrasonic/config.example.h",
+      "source": "/home/nafees/system design/dashboard-new/esp32_firmware/esp32_bno085_ultrasonic/config.example.h",
+      "sha256": "35f15aebae12151924317740f01682e9284c3d92eb384269b57965dc72ac7122",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/esp32_firmware/esp32_bno085_ultrasonic/esp32_bno085_ultrasonic.ino",
+      "source": "/home/nafees/system design/dashboard-new/esp32_firmware/esp32_bno085_ultrasonic/esp32_bno085_ultrasonic.ino",
+      "sha256": "b5e422f1c0d3d701b71f0aff23ff7c7368565ec3674231beabb791cc8d5af99a",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/DESIGN-ferrari.md",
+      "source": "/home/nafees/system design/dashboard.upstream/DESIGN-ferrari.md",
+      "sha256": "ecf0c0397505699ab8b7840d0afc1594b8ffac5d18e7aa7c1bd650b45787387a",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/css/styles.css",
+      "source": "/home/nafees/system design/dashboard.upstream/css/styles.css",
+      "sha256": "d75736da4ee67978ac4dbebd7beb8d57769a72ec16b7b2e065b0d95ce8b6e8d5",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/index.html",
+      "source": "/home/nafees/system design/dashboard.upstream/index.html",
+      "sha256": "9342b0d64c1cb1ab9afeb37a51b7320ed54d5ebe899cb2e37849bb8a32a29eb7",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/docs/ARCHITECTURE.md",
+      "source": "/home/nafees/system design/dashboard.upstream/docs/ARCHITECTURE.md",
+      "sha256": "1fa9c553217a25376810f0b931484bf0d802ebe1cc0fddaa4d715332f8e4add5",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/docs/AUDIT_AND_REUSE.md",
+      "source": "/home/nafees/system design/dashboard.upstream/docs/AUDIT_AND_REUSE.md",
+      "sha256": "635843f55cf73c3d5845d3b62555f1558f601c9cda2f51394116be0e0defbefa",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/docs/CODEX_BUILD_PROMPT.md",
+      "source": "/home/nafees/system design/dashboard.upstream/docs/CODEX_BUILD_PROMPT.md",
+      "sha256": "42dedca83c2df6a18342532a8f67c09a8a4045aaaec8a0afbbbcf530a011b8f3",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/assets/volvo_truck_top_view.png",
+      "source": "/home/nafees/system design/dashboard.upstream/assets/volvo_truck_top_view.png",
+      "sha256": "d4edec2a6dd61c86b75fc814e20277eb26b8b23f5f78f631eb7aa1b36ddc1be6",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/assets/volvo_fleet_logo.jpg",
+      "source": "/home/nafees/system design/dashboard.upstream/assets/volvo_fleet_logo.jpg",
+      "sha256": "eff35497f848a71f2d875f176f9c0dc4fbf09ca20fb5a992d9d828dd4b9e5fac",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/start_server.bat",
+      "source": "/home/nafees/system design/dashboard.upstream/start_server.bat",
+      "sha256": "7023cfa57da50637eacf5ec06ffbe27fc7e50ff81fdcf91a4c4ab2ab038bdbb5",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/DASHBOARD_AUDIT_AND_DATA_REQUIREMENTS.md",
+      "source": "/home/nafees/system design/dashboard.upstream/DASHBOARD_AUDIT_AND_DATA_REQUIREMENTS.md",
+      "sha256": "b356661950e8cc855d22f1037742cbe7e90b52b04c5d946a9ef9e145af1e7c9f",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/package.json",
+      "source": "/home/nafees/system design/dashboard.upstream/package.json",
+      "sha256": "2ed7f077eb837b78235b9f9541c4148ff1f62db769bb8a6d094ee426f4ba4b8c",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/js/components/battery.js",
+      "source": "/home/nafees/system design/dashboard.upstream/js/components/battery.js",
+      "sha256": "8233b5014f3259216f26c185cff2906ce93ec86ed5e49ed45e1526759ab9ee95",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/js/components/tilt.js",
+      "source": "/home/nafees/system design/dashboard.upstream/js/components/tilt.js",
+      "sha256": "c59b38c642d328b8a34cb8134289e0e4e835542d184603824d2ae793139dd7c6",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/js/components/alerts.js",
+      "source": "/home/nafees/system design/dashboard.upstream/js/components/alerts.js",
+      "sha256": "dbf4aae244ea1407abb111f842ecd027ec7ce4a3a0c9e4c5a3391237ac8b6f33",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/js/components/dynamics.js",
+      "source": "/home/nafees/system design/dashboard.upstream/js/components/dynamics.js",
+      "sha256": "4e222301ce990238e11ad71d58029faec98781c9ebbf3235604d28f8fa0d8540",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/js/components/cameras.js",
+      "source": "/home/nafees/system design/dashboard.upstream/js/components/cameras.js",
+      "sha256": "3e65f47b116cbbbac14bc24ae92508c2e392d326b6d6c45a662331f0e90673be",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/js/components/maintenance.js",
+      "source": "/home/nafees/system design/dashboard.upstream/js/components/maintenance.js",
+      "sha256": "03de4bcd0c6d2a5da306b190a4319c4247763b30e7236e00ca0750809d3f9ff2",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/js/components/tracking.js",
+      "source": "/home/nafees/system design/dashboard.upstream/js/components/tracking.js",
+      "sha256": "08fd4b8f25b2879b88a20e0e80728750ee8e7ca716ab5c3ed5331a013208df52",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/js/components/hardware.js",
+      "source": "/home/nafees/system design/dashboard.upstream/js/components/hardware.js",
+      "sha256": "dfaa599b0ca346111ee802f6fe7773acfc3e51f59ff5c10d7588f70ca9589d77",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/js/components/fuel.js",
+      "source": "/home/nafees/system design/dashboard.upstream/js/components/fuel.js",
+      "sha256": "6f77a6e97834a8028c1db4025884841e719843fc1b1952b2cedb0b2bc73fdc0e",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/js/components/fleet.js",
+      "source": "/home/nafees/system design/dashboard.upstream/js/components/fleet.js",
+      "sha256": "aa6739446af8959ed5da5a06736efc40bb9c0db6a218cfd4ff590f20b7325607",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/js/components/tpms.js",
+      "source": "/home/nafees/system design/dashboard.upstream/js/components/tpms.js",
+      "sha256": "11bd385da0849689f46c1f15ae3a82103f2fef76f7754af003cb5dfc13279d2a",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/js/components/overview.js",
+      "source": "/home/nafees/system design/dashboard.upstream/js/components/overview.js",
+      "sha256": "1bf2c2a655843afb857495c3935fea03a4c413641a70bbcf6348cf6acfa26828",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/js/simulation.js",
+      "source": "/home/nafees/system design/dashboard.upstream/js/simulation.js",
+      "sha256": "77797396cf6657d0b89e5006a7534572d7d3bb801276f72c6a7d1bd775ce495c",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/js/app.js",
+      "source": "/home/nafees/system design/dashboard.upstream/js/app.js",
+      "sha256": "85d86020693c52b05620f0355c4d4ca8d1788c084678deeebc723d2081b65b1c",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/README.md",
+      "source": "/home/nafees/system design/dashboard.upstream/README.md",
+      "sha256": "9aaafa41a249729ef3d605943bcd47260c6af76457d3bb9e6052eb7505afd9a5",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/config.example.js",
+      "source": "/home/nafees/system design/dashboard.upstream/config.example.js",
+      "sha256": "112f91068dcf988c15f908dc028633458caa6082f73d778b0c39c66f94c0ecb5",
+      "private_values_replaced": false
+    },
+    {
+      "path": "legacy/pi-dashboard-upstream/.gitignore",
+      "source": "/home/nafees/system design/dashboard.upstream/.gitignore",
+      "sha256": "84e1118925d3dba7af2f64057ca17bd6a640e3097f8f3d8ff96471cb36801a2a",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/docs/DASHBOARD_INTEGRATION.md",
+      "source": "/home/nafees/system design/prototype/docs/DASHBOARD_INTEGRATION.md",
+      "sha256": "6df4b25c556a978af8b9c56dded454299988230271fc05e1ce998bd7221e780e",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/docs/NEW_DASHBOARD.md",
+      "source": "/home/nafees/system design/prototype/docs/NEW_DASHBOARD.md",
+      "sha256": "0b3757306e80ecf144543af977f7d43b05c2e86cf71e413757230cc60a36ef8b",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/docs/WIRING.md",
+      "source": "/home/nafees/system design/prototype/docs/WIRING.md",
+      "sha256": "6e777b65bc2d7098add0711b4568a57a5abe2a9e49aaea2994551a2553559fae",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/docs/ANDROID_GPS_SETUP.md",
+      "source": "/home/nafees/system design/prototype/docs/ANDROID_GPS_SETUP.md",
+      "sha256": "f897f45223a6b3dc96ae248ab8e6787406276de3d0af898a739c2b71502c37da",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/docs/VERIFICATION.md",
+      "source": "/home/nafees/system design/prototype/docs/VERIFICATION.md",
+      "sha256": "0bcd7a2edec6727e1eb9427e28934dfff473983224e1daaaecfbff44f9c5dec0",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/docs/LAPTOP_CODEX_HANDOFF.md",
+      "source": "/home/nafees/system design/prototype/docs/LAPTOP_CODEX_HANDOFF.md",
+      "sha256": "9624e08c410e5eff4ff7e68d882ebf98fdc194adab54f6b30e883632e7a67c61",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/SETUP.md",
+      "source": "/home/nafees/system design/prototype/gps_relay/SETUP.md",
+      "sha256": "99dee2921473a5c65f883bd2277ffefc8e9c434dab7ef6e9f5a42648862f58cf",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/upload/pi-gps/health.php",
+      "source": "/home/nafees/system design/prototype/gps_relay/upload/pi-gps/health.php",
+      "sha256": "1cada7c5134d3b904ce136cc3cf971314a38730bb5bbef0dfcccc72a15042f98",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/upload/pi-gps/ack.php",
+      "source": "/home/nafees/system design/prototype/gps_relay/upload/pi-gps/ack.php",
+      "sha256": "edbd75ec718e8323e79027e93f94515fea13106551bad4ba096cf67da0c28e8d",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/upload/pi-gps/index.html",
+      "source": "/home/nafees/system design/prototype/gps_relay/upload/pi-gps/index.html",
+      "sha256": "08f9993d3cc92f2ac02a6d2da3167379d627efabac850b943f639fbc762eb8db",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/upload/pi-gps/ingest.php",
+      "source": "/home/nafees/system design/prototype/gps_relay/upload/pi-gps/ingest.php",
+      "sha256": "16e974512369254b4c5408752d1cc75829390b4ae19526cfb9f4844e71f1caea",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/upload/pi-gps/latest.php",
+      "source": "/home/nafees/system design/prototype/gps_relay/upload/pi-gps/latest.php",
+      "sha256": "9790a1ab942b70c67c3258a6bf400c17a72889b7a1c0ad0e479e7fc0a5e2842f",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/upload/pi-gps/PiGPS.apk",
+      "source": "/home/nafees/system design/prototype/gps_relay/upload/pi-gps/PiGPS.apk",
+      "sha256": "2edf8e4b74f8d9cd63fa5cb6e90bbc82f10ab944a7b956ec26e56a71f05cf6c1",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/upload/pi-gps/config.php",
+      "source": "/home/nafees/system design/prototype/gps_relay/upload/pi-gps/config.php",
+      "sha256": "bc578438e774f38bd37aa736b8992738cd54b7175e04fe1f0476595a9fb2631d",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/upload/pi-gps/PiGPS.apk.sha256",
+      "source": "/home/nafees/system design/prototype/gps_relay/upload/pi-gps/PiGPS.apk.sha256",
+      "sha256": "c5f36a4ee8fd6a3b35b497bb6dd9f3728d19c4a3492697d0b972d56b80692a2c",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/upload/pi-gps/common.php",
+      "source": "/home/nafees/system design/prototype/gps_relay/upload/pi-gps/common.php",
+      "sha256": "68afe90c7786ded67398bda62bee38c4153505384db080228e0a1418f44aab72",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/upload/pi-gps/status.php",
+      "source": "/home/nafees/system design/prototype/gps_relay/upload/pi-gps/status.php",
+      "sha256": "19d56b78771f12720b96bf606e9c94487a0c040838b90c562cef92cfac12c299",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/arduino-cli.yaml",
+      "source": "/home/nafees/system design/prototype/arduino-cli.yaml",
+      "sha256": "6aee22a3c304acfeeefc0c7d532010d9c7b29c58e11a42d31387e742cc789fe2",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/.gitignore",
+      "source": "/home/nafees/system design/prototype/.gitignore",
+      "sha256": "958c192f31316608d684d7592359b13fd376281f611009b4ef909efdc4e05ea8",
+      "private_values_replaced": false
+    },
+    {
+      "path": "deployment/pi/installed-units/prototype-sensors.service",
+      "source": "/home/nafees/.config/systemd/user/prototype-sensors.service",
+      "sha256": "8b48cf94e8b13cee09275cac30275b8cd96b312a88ed8a3c436a3545a92c47bd",
+      "private_values_replaced": false
+    },
+    {
+      "path": "deployment/pi/installed-units/prototype-camera.service",
+      "source": "/home/nafees/.config/systemd/user/prototype-camera.service",
+      "sha256": "08a63d7e5c7d38ee9dabd2003c8218ec8dee8ea8d2424e4b58d470b898ff1ed8",
+      "private_values_replaced": false
+    },
+    {
+      "path": "deployment/pi/installed-units/prototype-dashboard.service",
+      "source": "/home/nafees/.config/systemd/user/prototype-dashboard.service",
+      "sha256": "93d0863c560d621d25b93b4bd5a984f3a0d74950fc5f2ea464503c6a0eac8fbf",
+      "private_values_replaced": false
+    },
+    {
+      "path": "deployment/pi/installed-units/truck-laptop-bridge.service",
+      "source": "/home/nafees/.config/systemd/user/truck-laptop-bridge.service",
+      "sha256": "5a91abdc84fbd5e4c11dc06ec8a62eab3d97c8382b8f645743448a86485fb988",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/tools/board_tools/fix_net.sh",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/tools/board_tools/fix_net.sh",
+      "sha256": "e0129e632ad25c1d16bcefa9d8d1f92c6530ec15154dafdfc9d597b7b41b5736",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/tools/board_tools/fix_camera.sh",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/tools/board_tools/fix_camera.sh",
+      "sha256": "fa7db12d52efcc5e660ad5974e85b015d24ca844a5ff4ba08218924163a0f190",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/tools/envs_tools/requirements.txt",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/tools/envs_tools/requirements.txt",
+      "sha256": "d5943ab1119455b66cca8746941c0ce5691ca199bff67518314c4113ef0643fc",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/tools/envs_tools/auto_env.sh",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/tools/envs_tools/auto_env.sh",
+      "sha256": "421d43e5a206e3d5857bf8e030113b67332a3fcd53883a763c34696accdeed60",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/tools/project_tools/record_video.py",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/tools/project_tools/record_video.py",
+      "sha256": "7cbdb54c9f316010d59df06ec163a8d692b232028b2cd83d05cfa602c219c6bb",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/tools/model_tools/docker/Dockerfile_ubuntu_18_04_for_cp36",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/tools/model_tools/docker/Dockerfile_ubuntu_18_04_for_cp36",
+      "sha256": "d66a50d5071a066a33368ed3ca120fc0176fe46bb171885db23dbd0745d7baaf",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/tools/model_tools/docker/sources_bionic.list",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/tools/model_tools/docker/sources_bionic.list",
+      "sha256": "e07ffec6719a076dd97e72d9e9e73627a9c2e5e258f1b5439a94ce6e55008aa6",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/tools/model_tools/docker/entry_point.sh",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/tools/model_tools/docker/entry_point.sh",
+      "sha256": "e04834f3b218d2c0d19df7f1cb064d7710a6153945d0343f1aa914b01bc4dde1",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/dashboard-new/ai_model/tools/model_tools/model_trans.py",
+      "source": "/home/nafees/system design/dashboard-new/ai_model/tools/model_tools/model_trans.py",
+      "sha256": "50854cc850742291a7da4928122e26bd35b5f34b0601f10416932c085d7f96e5",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/php-source/pi-gps/ack.php",
+      "source": "/home/nafees/system design/prototype/gps_relay/dist/pi-gps-upload.zip:pi-gps/ack.php",
+      "sha256": "edbd75ec718e8323e79027e93f94515fea13106551bad4ba096cf67da0c28e8d",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/php-source/pi-gps/common.php",
+      "source": "/home/nafees/system design/prototype/gps_relay/dist/pi-gps-upload.zip:pi-gps/common.php",
+      "sha256": "68afe90c7786ded67398bda62bee38c4153505384db080228e0a1418f44aab72",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/php-source/pi-gps/config.example.php",
+      "source": "/home/nafees/system design/prototype/gps_relay/dist/pi-gps-upload.zip:pi-gps/config.php",
+      "sha256": "e786a210c1ac27637108370997eb75464d707ec8fd2e6f8e07075e77a67878c6",
+      "private_values_replaced": true
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/php-source/pi-gps/health.php",
+      "source": "/home/nafees/system design/prototype/gps_relay/dist/pi-gps-upload.zip:pi-gps/health.php",
+      "sha256": "1cada7c5134d3b904ce136cc3cf971314a38730bb5bbef0dfcccc72a15042f98",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/php-source/pi-gps/index.html",
+      "source": "/home/nafees/system design/prototype/gps_relay/dist/pi-gps-upload.zip:pi-gps/index.html",
+      "sha256": "08f9993d3cc92f2ac02a6d2da3167379d627efabac850b943f639fbc762eb8db",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/php-source/pi-gps/ingest.php",
+      "source": "/home/nafees/system design/prototype/gps_relay/dist/pi-gps-upload.zip:pi-gps/ingest.php",
+      "sha256": "16e974512369254b4c5408752d1cc75829390b4ae19526cfb9f4844e71f1caea",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/php-source/pi-gps/latest.php",
+      "source": "/home/nafees/system design/prototype/gps_relay/dist/pi-gps-upload.zip:pi-gps/latest.php",
+      "sha256": "9790a1ab942b70c67c3258a6bf400c17a72889b7a1c0ad0e479e7fc0a5e2842f",
+      "private_values_replaced": false
+    },
+    {
+      "path": "devices/pi/prototype/gps_relay/php-source/pi-gps/status.php",
+      "source": "/home/nafees/system design/prototype/gps_relay/dist/pi-gps-upload.zip:pi-gps/status.php",
+      "sha256": "19d56b78771f12720b96bf606e9c94487a0c040838b90c562cef92cfac12c299",
+      "private_values_replaced": false
+    }
+  ],
+  "excluded_runtime_dependency_or_private_paths": [
+    "/home/nafees/system design/dashboard-new/ai_model/tools",
+    "/home/nafees/system design/dashboard-new/dist",
+    "/home/nafees/system design/dashboard-new/.git",
+    "/home/nafees/system design/dashboard-new/node_modules",
+    "/home/nafees/system design/dashboard-new/data",
+    "/home/nafees/system design/prototype/docs/dashboard-new-live.png",
+    "/home/nafees/system design/prototype/docs/rate-no-firmware.json",
+    "/home/nafees/system design/prototype/docs/ultrasonic-first-check.json",
+    "/home/nafees/system design/prototype/docs/rate-final.json",
+    "/home/nafees/system design/prototype/docs/rate-camera-unavailable.json",
+    "/home/nafees/system design/prototype/docs/ultrasonic-dashboard-verification.json",
+    "/home/nafees/system design/prototype/docs/dashboard-live-verification.json",
+    "/home/nafees/system design/prototype/docs/fatigue-camera-live-check.json",
+    "/home/nafees/system design/prototype/docs/dashboard-live.png",
+    "/home/nafees/system design/prototype/docs/ultrasonic-dashboard.png",
+    "/home/nafees/system design/prototype/docs/dashboard-final-status.json",
+    "/home/nafees/system design/prototype/docs/dashboard-new-driver.png",
+    "/home/nafees/system design/prototype/docs/fatigue-model-check.json",
+    "/home/nafees/system design/prototype/docs/hardware-connected-check.json",
+    "/home/nafees/system design/prototype/gps_relay/dist",
+    "/home/nafees/system design/prototype/gps_relay/private"
+  ]
+}

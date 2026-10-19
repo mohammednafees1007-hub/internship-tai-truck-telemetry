@@ -1,0 +1,884 @@
+/* ==========================================================================
+   Ferrari Luxury-Automotive Design System for Volvo Truck Fleet Telematics
+   Specification: DESIGN-ferrari.md
+   --------------------------------------------------------------------------
+   - Base Canvas: Near-black (#181818) with pure white (#ffffff) display typography
+   - Brand Accent Voltage: Rosso Corsa (#da291c) iconic racing red
+   - Surfaces & Elevation: Elevated near-black cards (#222222) with #303030 hairlines
+   - Shapes & Corners: Sharp 0px corners (rounded.none) on CTAs, cards, and containers
+   - Typography: Uppercase tracked buttons (1.4px) & nav links (0.65px)
+   ========================================================================== */
+
+:root {
+  --bg-dark: #181818;
+  --bg-card: #222222;
+  --bg-card-hover: #282828;
+  --bg-sidebar: #121212;
+  --bg-header: #181818;
+  
+  --border-color: #303030;
+  --border-glow: rgba(218, 41, 28, 0.4);
+  
+  --primary: #da291c;                /* Rosso Corsa Iconic Racing Red */
+  --primary-active: #b01e0a;
+  --primary-hover: #9d2211;
+  --primary-glow: rgba(218, 41, 28, 0.35);
+  
+  --accent: #da291c;
+  --success: #03904a;                /* Formula Green */
+  --success-glow: rgba(3, 144, 74, 0.2);
+  --warning: #f13a2c;
+  --warning-glow: rgba(241, 58, 44, 0.2);
+  --danger: #da291c;
+  --danger-glow: rgba(218, 41, 28, 0.3);
+  --info: #4c98b9;
+  
+  --text-main: #ffffff;              /* Ink Pure White */
+  --text-muted: #969696;             /* Ferrari Body Gray */
+  --text-dim: #666666;               /* Ferrari Muted Gray */
+  
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --transition-speed: 0.2s;
+  
+  /* Sharp Corners (rounded.none: 0px) per Ferrari Specification */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.5;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Custom Ferrari Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: #303030;
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Layout Grid Container */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Sidebar Navigation (Dark Editorial #121212) */
+.sidebar {
+  width: 260px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  transition: width var(--transition-speed);
+}
+
+.sidebar-header {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--primary);
+  border-radius: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 18px;
+  box-shadow: 0 0 12px var(--primary-glow);
+}
+
+.brand-text h1 {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.brand-text span {
+  font-size: 10px;
+  color: var(--primary);
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.sidebar-menu {
+  flex: 1;
+  padding: 16px 0;
+  overflow-y: auto;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.65px;
+  text-transform: uppercase;
+  border-left: 3px solid transparent;
+  transition: all var(--transition-speed);
+  cursor: pointer;
+  border-radius: 0px;
+}
+
+.nav-item:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nav-item.active {
+  color: #ffffff;
+  background: rgba(218, 41, 28, 0.12);
+  border-left-color: var(--primary);
+}
+
+.nav-item i {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.nav-item.active i {
+  color: var(--primary);
+}
+
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.hardware-pill {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  padding: 10px 12px;
+  border-radius: 0px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--success);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--success-glow);
+}
+
+.hardware-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.hardware-info .title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.hardware-info .sub {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* Main Wrapper & Top Header */
+.main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-dark);
+}
+
+.header-bar {
+  height: 64px;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-left, .header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.vehicle-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.vehicle-selector select {
+  background: #121212;
+  color: #ffffff;
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: 0px;
+  font-size: 12px;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.status-badge.running {
+  background: rgba(3, 144, 74, 0.15);
+  color: var(--success);
+  border: 1px solid rgba(3, 144, 74, 0.4);
+}
+
+.status-badge.offline {
+  background: rgba(218, 41, 28, 0.15);
+  color: var(--danger);
+  border: 1px solid rgba(218, 41, 28, 0.4);
+}
+
+.top-clock {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+.icon-btn {
+  background: #121212;
+  border: 1px solid var(--border-color);
+  color: #ffffff;
+  width: 36px;
+  height: 36px;
+  border-radius: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-speed);
+}
+
+.icon-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.icon-btn .dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+
+/* Content Area */
+.content-area {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.page-view {
+  display: none;
+}
+
+.page-view.active {
+  display: block;
+}
+
+/* Ferrari Luxury-Automotive Cards (Sharp 0px Corners, Near-Black #222222 Surface) */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 0px;
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition-speed);
+}
+
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #303030;
+  color: #ffffff;
+}
+
+.card-tag.sensor {
+  background: rgba(218, 41, 28, 0.15);
+  color: var(--primary);
+  border: 1px solid rgba(218, 41, 28, 0.3);
+}
+
+.card-tag.ai {
+  background: rgba(76, 152, 185, 0.15);
+  color: var(--info);
+  border: 1px solid rgba(76, 152, 185, 0.3);
+}
+
+/* Metric Display Boxes */
+.metric-box .metric-val {
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  margin: 6px 0;
+}
+
+.metric-box .metric-unit {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.metric-box .metric-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.metric-box .metric-trend {
+  font-size: 11px;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+}
+
+.metric-trend.up {
+  color: var(--success);
+}
+
+.metric-trend.down {
+  color: var(--danger);
+}
+
+/* Ferrari Signature CTAs (Rosso Corsa #da291c, Uppercase 1.4px Tracking, Sharp 0px Corners) */
+.sim-btn {
+  background: #282828;
+  color: #ffffff;
+  border: 1px solid var(--border-color);
+  padding: 10px 20px;
+  border-radius: 0px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all var(--transition-speed);
+}
+
+.sim-btn:hover {
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.sim-btn.active, .sim-btn.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.sim-btn.active:hover, .sim-btn.primary:hover {
+  background: var(--primary-hover);
+}
+
+/* Grid Layout Utilities */
+.grid-container {
+  display: grid;
+  gap: 20px;
+}
+
+.grid-cols-12 { grid-template-columns: repeat(12, 1fr); }
+.grid-cols-4  { grid-template-columns: repeat(4, 1fr); }
+.grid-cols-3  { grid-template-columns: repeat(3, 1fr); }
+.grid-cols-2  { grid-template-columns: repeat(2, 1fr); }
+
+.span-12 { grid-column: span 12; }
+.span-9  { grid-column: span 9; }
+.span-8  { grid-column: span 8; }
+.span-7  { grid-column: span 7; }
+.span-6  { grid-column: span 6; }
+.span-5  { grid-column: span 5; }
+.span-4  { grid-column: span 4; }
+.span-3  { grid-column: span 3; }
+
+/* Custom Form Fields */
+.edit-input-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.edit-input-field {
+  width: 100%;
+  background: #121212;
+  border: 1px solid var(--border-color);
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 0px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color var(--transition-speed);
+}
+
+.edit-input-field:focus {
+  border-color: var(--primary);
+}
+
+/* Custom Table Style */
+.custom-table-container {
+  overflow-x: auto;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.custom-table th {
+  background: #181818;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.custom-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+  color: #ffffff;
+}
+
+.custom-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: #181818;
+  border: 1px solid var(--border-color);
+  border-radius: 0px;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-body {
+  padding: 24px;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.alert-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 20px;
+  cursor: pointer;
+}
+.alert-close:hover {
+  color: #ffffff;
+}
+
+/* Event & Alert Banners */
+.alert-banner {
+  background: rgba(218, 41, 28, 0.12);
+  border: 1px solid var(--primary);
+  padding: 16px 20px;
+  border-radius: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.alert-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #ffffff;
+}
+
+.alert-banner-content i {
+  font-size: 24px;
+  color: var(--primary);
+}
+
+.alert-banner-text h3 {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.alert-banner-text p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Camera Grid & Boxes */
+.camera-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.camera-box {
+  background: #121212;
+  border: 1px solid var(--border-color);
+  border-radius: 0px;
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+}
+
+.camera-overlay-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid var(--border-color);
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rec-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--primary);
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+.ai-detect-box {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: 0px;
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+/* TPMS Tyre Cards */
+.tyre-card {
+  background: #181818;
+  border: 1px solid var(--border-color);
+  border-radius: 0px;
+  padding: 14px;
+  transition: all var(--transition-speed);
+}
+
+.tyre-card.normal {
+  border-color: rgba(3, 144, 74, 0.4);
+}
+
+.tyre-card.critical {
+  border-color: var(--primary);
+  background: rgba(218, 41, 28, 0.08);
+}
+
+.tyre-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Page Title Row & Subtitles */
+.page-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.page-title-row h2 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+/* Event Pill Badges */
+.event-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  border-radius: 0px;
+  color: var(--text-muted);
+}
+
+.event-pill.ok {
+  background: rgba(3, 144, 74, 0.12);
+  color: var(--success);
+  border-color: rgba(3, 144, 74, 0.3);
+}
+
+.event-pill.alert {
+  background: rgba(218, 41, 28, 0.15);
+  color: var(--danger);
+  border-color: rgba(218, 41, 28, 0.4);
+}
+
+/* Circular Gauge Visualizer Container */
+.gauge-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gauge-score {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+  pointer-events: none;
+}
+
+.gauge-score .num {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.gauge-score .label {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* AI Recommendation Cards (Predictive Maintenance) */
+.ai-recom-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #121212;
+  border: 1px solid var(--border-color);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border-radius: 0px;
+}
+
+.ai-recom-card:last-child {
+  margin-bottom: 0;
+}
+
+.ai-recom-card i {
+  font-size: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.ai-recom-text h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.ai-recom-text p {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Camera canvas styling */
+.camera-box canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* Custom Table vertical alignment & select option dark mode fix */
+.custom-table th,
+.custom-table td {
+  vertical-align: middle;
+}
+
+select.edit-input-field option {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+

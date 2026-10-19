@@ -1,0 +1,52 @@
+name: Source checks
+on: [push, pull_request]
+jobs:
+  dashboard:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/dashboard/package-lock.json
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
+      - run: mkdir -p .private
+      - run: npx tsx --test php_backend/tests/*.test.ts
+  bridge:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: devices/pi/bridge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v test_bridge
+      - run: python ../../../scripts/verify-package.py
+  pi-dashboard:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: devices/pi/dashboard-new
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: devices/pi/dashboard-new/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build

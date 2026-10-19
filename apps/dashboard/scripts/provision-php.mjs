@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import QRCode from 'qrcode';
+const destination=path.resolve(process.argv[2]||'.private/cpanel-config'),origin=process.argv[3]||'https://navionrobotics.com',base='/truck-tracking';
+if(!/^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(origin))throw Error('Use an HTTPS origin without a path');
+fs.mkdirSync(destination,{recursive:true});if(fs.existsSync(path.join(destination,'config.php')))throw Error('Existing private configuration preserved; choose a new output directory');
+const keys=Object.fromEntries(['PHONE_WRITE_KEY','PI_READER_KEY','PI_DEVICE_KEY','BROWSER_PASSWORD','SESSION_SECRET'].map(k=>[k,crypto.randomBytes(32).toString('base64url')]));
+const cfg={APP_BASE_PATH:base,PUBLIC_ORIGIN:origin,...keys};
+fs.writeFileSync(path.join(destination,'config.php'),"<?php\nreturn [\n"+Object.entries(cfg).map(([k,v])=>` '${k}'=>'${v}'`).join(',\n')+",\n 'DATA_DIR'=>__DIR__.'/data',\n];\n",{mode:0o600});
+const link=origin+base+'/pi-gps/pair.html#token='+keys.PHONE_WRITE_KEY;
+await QRCode.toFile(path.join(destination,'phone-pairing.png'),link,{width:420,margin:2});
+fs.writeFileSync(path.join(destination,'pairing.sha256'),crypto.createHash('sha256').update(link).digest('hex'),{mode:0o600});
+fs.writeFileSync(path.join(destination,'pi-bridge-config.json'),JSON.stringify({public_origin:origin,base_path:base,device_key:keys.PI_DEVICE_KEY,reader_key:keys.PI_READER_KEY},null,2),{mode:0o600});
+fs.writeFileSync(path.join(destination,'ACCESS.md'),`# Private hosted dashboard login\n\nURL: ${origin}${base}/\n\nPassword: ${keys.BROWSER_PASSWORD}\n\nDo not commit this folder or upload ACCESS.md or pi-bridge-config.json under public_html. Upload config.php, phone-pairing.png and pairing.sha256 to the private configuration folder outside public_html. The Pi config is installed on the Pi only after hosting verification. Production credentials differ from the laptop test credentials.\n`,{mode:0o600});
+console.log('New production configuration and pairing QR prepared privately. No live device or domain configuration changed.');

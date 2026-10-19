@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/main.tsx",
+    "src/PiDashboard.tsx",
+    "src/components/Sidebar.tsx",
+    "src/components/ErrorBoundary.tsx",
+    "src/types.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

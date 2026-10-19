@@ -1,0 +1,40 @@
+{
+  "v": 1,
+  "boot": "595bc4c517e581d9",
+  "seq": 9529,
+  "t_us": 190661324,
+  "imu": {
+    "a": null,
+    "g": null,
+    "q": null,
+    "n": [
+      null,
+      null,
+      null
+    ],
+    "us": [
+      null,
+      null,
+      null
+    ],
+    "s": [
+      null,
+      null,
+      null
+    ],
+    "state": "disconnected"
+  },
+  "us": {
+    "mm": null,
+    "echo_us": null,
+    "n": null,
+    "t_us": null,
+    "state": "unconfigured"
+  },
+  "rfid": {
+    "uid": null,
+    "event": null,
+    "t_us": null,
+    "state": "disconnected"
+  }
+}

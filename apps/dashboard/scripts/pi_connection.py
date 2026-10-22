@@ -28,7 +28,7 @@ def connect(host=None):
         except paramiko.BadHostKeyException:raise
         except paramiko.AuthenticationException:auth_host=address
         except (OSError,paramiko.SSHException):pass
-    if not sys.stdin.isatty():raise RuntimeError('Pi offline or authentication unavailable. Power it on, join the same network and run the launcher interactively.')
+    if sys.stdin is None or not sys.stdin.isatty():raise RuntimeError('Pi offline or authentication unavailable. Check power, network and the Pi address. The controller needs the configured private SSH key.')
     if not auth_host:
         auth_host=input('Pi not found. Enter address from hotspot Connected devices (blank to cancel): ').strip()
         if not auth_host:raise RuntimeError('Pi connection cancelled; laptop server remains running.')

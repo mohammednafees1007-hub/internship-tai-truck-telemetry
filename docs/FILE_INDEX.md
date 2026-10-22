@@ -18,6 +18,7 @@ Every included source, guide and release artifact is linked below. See the root 
 | [apps/android-gps/src/com/prototype/pigps/Settings.java](../apps/android-gps/src/com/prototype/pigps/Settings.java) | apps/android-gps |
 | [apps/dashboard/.env.example](../apps/dashboard/.env.example) | apps/dashboard |
 | [apps/dashboard/LAPTOP_README.md](../apps/dashboard/LAPTOP_README.md) | apps/dashboard |
+| [apps/dashboard/Project-Control.vbs](../apps/dashboard/Project-Control.vbs) | apps/dashboard |
 | [apps/dashboard/Setup-Laptop.cmd](../apps/dashboard/Setup-Laptop.cmd) | apps/dashboard |
 | [apps/dashboard/Start-College-Demo.cmd](../apps/dashboard/Start-College-Demo.cmd) | apps/dashboard |
 | [apps/dashboard/Start-Laptop.cmd](../apps/dashboard/Start-Laptop.cmd) | apps/dashboard |
@@ -43,8 +44,11 @@ Every included source, guide and release artifact is linked below. See the root 
 | [apps/dashboard/scripts/check-demo.py](../apps/dashboard/scripts/check-demo.py) | apps/dashboard |
 | [apps/dashboard/scripts/college-demo.ps1](../apps/dashboard/scripts/college-demo.ps1) | apps/dashboard |
 | [apps/dashboard/scripts/demo-requirements.txt](../apps/dashboard/scripts/demo-requirements.txt) | apps/dashboard |
+| [apps/dashboard/scripts/install-controller-poweroff.py](../apps/dashboard/scripts/install-controller-poweroff.py) | apps/dashboard |
 | [apps/dashboard/scripts/origin.cjs](../apps/dashboard/scripts/origin.cjs) | apps/dashboard |
 | [apps/dashboard/scripts/pi_connection.py](../apps/dashboard/scripts/pi_connection.py) | apps/dashboard |
+| [apps/dashboard/scripts/project-control.py](../apps/dashboard/scripts/project-control.py) | apps/dashboard |
+| [apps/dashboard/scripts/project_actions.py](../apps/dashboard/scripts/project_actions.py) | apps/dashboard |
 | [apps/dashboard/scripts/provision-php.mjs](../apps/dashboard/scripts/provision-php.mjs) | apps/dashboard |
 | [apps/dashboard/scripts/restart-server.ps1](../apps/dashboard/scripts/restart-server.ps1) | apps/dashboard |
 | [apps/dashboard/scripts/run.ps1](../apps/dashboard/scripts/run.ps1) | apps/dashboard |
@@ -53,6 +57,7 @@ Every included source, guide and release artifact is linked below. See the root 
 | [apps/dashboard/scripts/setup.ps1](../apps/dashboard/scripts/setup.ps1) | apps/dashboard |
 | [apps/dashboard/scripts/stop.ps1](../apps/dashboard/scripts/stop.ps1) | apps/dashboard |
 | [apps/dashboard/scripts/sync-pi-demo.py](../apps/dashboard/scripts/sync-pi-demo.py) | apps/dashboard |
+| [apps/dashboard/scripts/test_project_control.py](../apps/dashboard/scripts/test_project_control.py) | apps/dashboard |
 | [apps/dashboard/server.ts](../apps/dashboard/server.ts) | apps/dashboard |
 | [apps/dashboard/src/App.tsx](../apps/dashboard/src/App.tsx) | apps/dashboard |
 | [apps/dashboard/src/components/ErrorBoundary.tsx](../apps/dashboard/src/components/ErrorBoundary.tsx) | apps/dashboard |
@@ -379,6 +384,7 @@ Every included source, guide and release artifact is linked below. See the root 
 | [docs/PI_AGENT_HANDOFF.md](../docs/PI_AGENT_HANDOFF.md) | docs/PI_AGENT_HANDOFF.md |
 | [docs/PI_CHATGPT_UPDATE_PROMPT.md](../docs/PI_CHATGPT_UPDATE_PROMPT.md) | docs/PI_CHATGPT_UPDATE_PROMPT.md |
 | [docs/PI_SOURCE_MANIFEST.json](../docs/PI_SOURCE_MANIFEST.json) | docs/PI_SOURCE_MANIFEST.json |
+| [docs/PROJECT_CONTROL.md](../docs/PROJECT_CONTROL.md) | docs/PROJECT_CONTROL.md |
 | [docs/REPOSITORY_LAYOUT.md](../docs/REPOSITORY_LAYOUT.md) | docs/REPOSITORY_LAYOUT.md |
 | [docs/START_HERE_DEMO.md](../docs/START_HERE_DEMO.md) | docs/START_HERE_DEMO.md |
 | [docs/VERIFICATION.md](../docs/VERIFICATION.md) | docs/VERIFICATION.md |

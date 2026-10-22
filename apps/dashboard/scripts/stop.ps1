@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
-if (-not (Test-Path .private/processes.json)) { Write-Host 'No recorded processes'; exit }
+if (-not (Test-Path .private/processes.json)) { Write-Host 'No recorded processes'; return }
 $state = Get-Content .private/processes.json -Raw | ConvertFrom-Json
 foreach ($kind in @('tunnel','server')) {
   $processId = $state."${kind}Pid"

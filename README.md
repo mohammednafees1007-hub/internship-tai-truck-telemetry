@@ -8,7 +8,7 @@ This repository brings the actual laptop and Pi source together. It includes the
 
 ## Start here
 
-On the configured laptop, double-click **Start-Truck-Tracking.bat on the Desktop** (or **Truck Tracking.vbs**) and use **Project On / Project Off**. [Controller behavior and source](docs/PROJECT_CONTROL.md). The complete launcher source is [here](apps/dashboard/Start-Truck-Tracking.bat); follow [next-demo instructions](docs/START_HERE_DEMO.md). The Pi reboot/autostart and real IMU/ultrasonic updates were verified; phone GPS still needs current pairing and Start. See the [final completeness and hardware check](docs/FINAL_CHECK.md).
+On the configured laptop, use **Start-Truck-Tracking.bat** and **Stop-Truck-Tracking.bat** on the Desktop. The On/Off GUI has been removed. [Batch behavior and source](docs/BATCH_LAUNCHERS.md). The complete launcher source is [here](apps/dashboard/Start-Truck-Tracking.bat); follow [next-demo instructions](docs/START_HERE_DEMO.md). The Pi reboot/autostart and real IMU/ultrasonic updates were verified; phone GPS still needs current pairing and Start. See the [final completeness and hardware check](docs/FINAL_CHECK.md).
 
 All Pi dashboard implementations are physically included: [standalone HTML/JS dashboard](devices/pi/dashboard/), [complete Pi React dashboard](devices/pi/dashboard-new/), and [original static snapshot](legacy/pi-dashboard-upstream/). The current laptop operational dashboard remains [apps/dashboard](apps/dashboard/). These are full source directories, not links to upstream code.
 

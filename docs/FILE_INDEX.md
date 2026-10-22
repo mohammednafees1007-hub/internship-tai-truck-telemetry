@@ -52,6 +52,7 @@ Every included source, guide and release artifact is linked below. See the root 
 | [apps/dashboard/scripts/runtime.ps1](../apps/dashboard/scripts/runtime.ps1) | apps/dashboard |
 | [apps/dashboard/scripts/secrets.cjs](../apps/dashboard/scripts/secrets.cjs) | apps/dashboard |
 | [apps/dashboard/scripts/setup.ps1](../apps/dashboard/scripts/setup.ps1) | apps/dashboard |
+| [apps/dashboard/scripts/start-hosted.py](../apps/dashboard/scripts/start-hosted.py) | apps/dashboard |
 | [apps/dashboard/scripts/stop-pi-services.py](../apps/dashboard/scripts/stop-pi-services.py) | apps/dashboard |
 | [apps/dashboard/scripts/stop-system.ps1](../apps/dashboard/scripts/stop-system.ps1) | apps/dashboard |
 | [apps/dashboard/scripts/stop.ps1](../apps/dashboard/scripts/stop.ps1) | apps/dashboard |

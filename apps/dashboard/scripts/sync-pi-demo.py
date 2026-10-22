@@ -17,7 +17,13 @@ client=connect(sys.argv[1] if len(sys.argv)>1 and sys.argv[1] else None)
 try:
  sftp=client.open_sftp();remote='/home/nafees/truck-laptop-bridge/config.json'
  with sftp.file(remote,'rb') as f:previous=f.read()
- installed=json.loads(previous);installed.update(value)
+ installed=json.loads(previous)
+ if installed.get('receiver_mode')=='hosted':
+  url=installed['public_origin'].rstrip('/')+installed['base_path']
+  (ROOT/'.private/receiver-mode.json').write_text(json.dumps({'mode':'hosted','url':url}),encoding='utf-8')
+  sftp.close()
+  raise SystemExit('Pi uses the hosted receiver. Its keys were preserved. Run Start-Truck-Tracking.bat again to use hosted mode.')
+ installed.update(value)
  with sftp.file(remote+'.before-college','wb') as f:f.write(previous)
  sftp.chmod(remote+'.before-college',0o600)
  with sftp.file(remote+'.tmp','wb') as f:f.write(json.dumps(installed).encode('utf-8'))

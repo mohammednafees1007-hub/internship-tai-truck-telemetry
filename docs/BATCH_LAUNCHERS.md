@@ -12,3 +12,9 @@ Power/connect the Pi and ESP32 and join a reachable network before starting. GPS
 Stop attempts laptop cleanup even when Pi connection fails and reports that the Pi stop could not be confirmed. It only stops recorded laptop processes whose IDs and start times match. Pi service units remain enabled for the next boot. This operation does not power off the Pi; shut it down separately before physically disconnecting power.
 
 Implementation: `scripts/college-demo.ps1`, `scripts/stop-system.ps1`, `scripts/stop-pi-services.py`, `scripts/stop.ps1`, and the pinned SSH helper `scripts/pi_connection.py`. No new GUI or automatic power-off permission is required.
+
+## Hosted receiver cutover
+
+The configured Pi now uses `https://navionrobotics.com/trk-tracking` with `receiver_mode: hosted` in its private bridge config. Local `.private/receiver-mode.json` contains only the public URL and mode. Start uses `scripts/start-hosted.py` to start/check the Pi services and open the hosted dashboard/phone setup, without creating a new laptop tunnel. The legacy sync refuses to overwrite a Pi marked for hosted operation. Production machine keys stay on the Pi and are excluded from Git. Stop still stops Pi project services and any recorded laptop server/tunnel while leaving Pi power on.
+
+The authenticated website API was observed receiving advancing real Pi telemetry after cutover. The camera image endpoint returned HTTP 200 and the Pi authenticated to the hosted GPS reader endpoint. A fresh phone GPS fix and visual map/browser checks remain separate acceptance checks.

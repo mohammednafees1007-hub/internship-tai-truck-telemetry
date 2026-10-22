@@ -2,6 +2,23 @@ param([string]$PiHost='nafees.local',[switch]$NoBrowser)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'runtime.ps1')
 Set-Location (Split-Path $PSScriptRoot -Parent)
+$receiverStateFile=Join-Path (Get-Location) '.private/receiver-mode.json'
+if (Test-Path $receiverStateFile) {
+ $receiverState=Get-Content $receiverStateFile -Raw | ConvertFrom-Json
+ if ($receiverState.mode -eq 'hosted') {
+  $hostedPython=Join-Path (Get-Location) '.tools/bridge-test-venv/Scripts/python.exe'
+  if (-not (Test-Path $hostedPython)) {$hostedPython=Join-Path (Get-Location) '.tools/demo-venv/Scripts/python.exe'}
+  if (-not (Test-Path $hostedPython)) {throw 'Python connection helper is missing. Prepare it before starting hosted services.'}
+  & $hostedPython scripts/start-hosted.py $PiHost
+  if ($LASTEXITCODE -ne 0) {throw 'Hosted startup incomplete. Pi receiver configuration was not replaced.'}
+  $receiverState=Get-Content $receiverStateFile -Raw | ConvertFrom-Json
+  if (-not $NoBrowser) {
+   Start-Process ($receiverState.url+'/')
+   Start-Process ($receiverState.url+'/pi-gps/')
+  }
+  return
+ }
+}
 if (-not (Test-Path .env) -or -not (Test-Path dist/server.cjs) -or -not (Test-Path .tools/cloudflared.exe)) {
  Write-Host 'Preparing laptop dependencies and dashboard...'
  & (Join-Path $PSScriptRoot 'setup.ps1')

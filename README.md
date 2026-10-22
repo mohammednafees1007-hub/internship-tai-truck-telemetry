@@ -4,7 +4,7 @@ A single-truck telemetry prototype connecting **ESP32 sensors → Raspberry Pi �
 
 This repository brings the actual laptop and Pi source together. It includes the installable APK, Android Java source, ESP32 firmware, Pi services and camera models, the complete React dashboard, its PHP hosting backend, and the original system definition. **Private keys/passwords, signing files, runtime telemetry and recordings are excluded.**
 
-> **Current status:** locally verified prototype. PHP-only cPanel is the selected hosting target; domain deployment is still pending. The IMU has intermittently needed a full power cycle, phone GPS can go stale, and tank volume is not calibrated. See [current system](docs/CURRENT_SYSTEM.md) and [verification evidence](docs/VERIFICATION.md) before presenting this as production-ready.
+> **Current status:** prototype deployed at **https://navionrobotics.com/trk-tracking/**. On 22 October, authenticated checks confirmed advancing Pi telemetry and camera frames on that website. Hosted GPS reader authentication passed; the phone still needs fresh sharing/pairing verification. The IMU has intermittently needed a full power cycle and tank volume is not calibrated. See [current system](docs/CURRENT_SYSTEM.md) and [verification evidence](docs/VERIFICATION.md) before presenting this as production-ready.
 
 ## Start here
 
@@ -49,7 +49,7 @@ The Pi keeps hardware acquisition and camera processing. The dashboard uses sour
 | Raspberry Pi | USB gateway, independent camera AI, internet bridge | [Pi components](devices/pi/README.md) |
 | GPS phone | Foreground GPS sender and notification Stop | [Android source](apps/android-gps/) · [installable APK](releases/android/PiGPS.apk) |
 | Laptop now | Dashboard build, local receiving server, temporary HTTPS tunnel | [dashboard app](apps/dashboard/) |
-| PHP-only cPanel later | React static assets + PHP receiving API | [PHP backend](apps/dashboard/php_backend/) · [upload guide](docs/PHP_CPANEL_INSTALL.md) |
+| PHP-only cPanel now | React static assets + PHP receiving API at `/trk-tracking` | [PHP backend](apps/dashboard/php_backend/) · [original upload guide](docs/PHP_CPANEL_INSTALL.md) |
 | GitHub | Source, models, APK and version history | Does not itself run the receiving API |
 
 The ESP32 source/build tools can be kept on the Pi, but the compiled firmware runs **on the ESP32**. Wi-Fi is saved by the Pi/laptop operating systems; ESP32 uses USB and has no Wi-Fi credentials in this project.
@@ -195,7 +195,7 @@ node scripts/provision-php.mjs PRIVATE_OUTPUT_FOLDER https://navionrobotics.com
 
 Provisioning generates NEW scoped keys and private pairing QR and refuses to overwrite an existing config. Upload public files under `public_html/truck-tracking/`; put config/core/state **outside** public_html. Update Pi origin/keys and re-pair the phone only after hosted acceptance checks. These production secrets are not in this repository. Existing private driver/settings records need a separate authorized transfer.
 
-Local API tests and real-data PHP preview passed. Actual cPanel permissions, rewrite rules, HTTPS, account quotas and sustained load remain to be verified. The current domain has not been deployed by this repository import.
+Local API tests and real-data PHP preview passed. The website was subsequently deployed separately at `/trk-tracking`; login, assets, protected APIs, advancing Pi telemetry and camera image delivery were checked. Hosting account quotas, sustained load and a fresh hosted phone-GPS test remain to be verified. Earlier upload examples use `/truck-tracking`; the commissioned hosted path is now `/trk-tracking`.
 
 ## Tests and evidence
 
@@ -215,7 +215,7 @@ The [GitHub checks](.github/workflows/checks.yml) test supported source componen
 ## Remaining work / boundaries
 
 - Resolve recurring BNO085 initialization/communication failure; a full power cycle restored it, but long-run reliability is not established.
-- Deploy and verify the PHP package on the actual cPanel account; then switch Pi/phone to the stable domain.
+- Complete phone pairing/fresh GPS confirmation and visual map checks on the deployed domain; regenerate its private pairing QR for the current keys/path if it still returns 503.
 - Verify Galaxy hotspot connection/reconnection in person.
 - Calibrate tank geometry/volume before litres, percentage, tilt correction or consumption/theft analysis.
 - Position/validate the camera; model outputs are prototype observations, not validated safety decisions.

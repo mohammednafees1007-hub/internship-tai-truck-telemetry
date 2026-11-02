@@ -1,10 +1,12 @@
-# Nafees Truck Tracking
+# System Design — Truck Tracking System
 
 A single-truck telemetry prototype connecting **ESP32 sensors → Raspberry Pi → authenticated dashboard**, with an Android GPS sender, Pi camera inference, and a 3D Truck Dynamics view.
 
 This repository brings the actual laptop and Pi source together. It includes the installable APK, Android Java source, ESP32 firmware, Pi services and camera models, the complete React dashboard, its PHP hosting backend, and the original system definition. **Private keys/passwords, signing files, runtime telemetry and recordings are excluded.**
 
-> **Current status:** prototype deployed at **https://navionrobotics.com/trk-tracking/**. On 22 October, authenticated checks confirmed advancing Pi telemetry and camera frames on that website. Hosted GPS reader authentication passed; the phone still needs fresh sharing/pairing verification. The IMU has intermittently needed a full power cycle and tank volume is not calibrated. See [current system](docs/CURRENT_SYSTEM.md) and [verification evidence](docs/VERIFICATION.md) before presenting this as production-ready.
+> **Documentation refreshed 2 November 2026:** The Pi was unreachable during this refresh, so its included source is the previously collected snapshot, not a new live export. See [repository completeness](docs/REPOSITORY_COMPLETENESS.md). Automatic website deployment is prepared but requires Jameel’s hosting setup.
+
+> **Historical status:** prototype deployed at **https://navionrobotics.com/trk-tracking/**. On 22 October, authenticated checks confirmed advancing Pi telemetry and camera frames on that website. Hosted GPS reader authentication passed; the phone still needs fresh sharing/pairing verification. The IMU has intermittently needed a full power cycle and tank volume is not calibrated. See [current system](docs/CURRENT_SYSTEM.md) and [verification evidence](docs/VERIFICATION.md) before presenting this as production-ready.
 
 ## Start here
 
@@ -57,7 +59,7 @@ The ESP32 source/build tools can be kept on the Pi, but the compiled firmware ru
 ## Repository map
 
 ```text
-nafees-truck-tracking/
+system-design-truck-tracking-system/
 ├── SYSTEM_DEFINITION.md         Original confirmed system-definition handoff
 ├── apps/
 │   ├── dashboard/               Complete React UI + PHP and Node receiving APIs
@@ -232,3 +234,9 @@ Do not commit real Wi-Fi passwords, SSH credentials, `.env`, `config.yaml`, brid
 Run `python scripts/verify-package.py` from the repository root to check the included files and APK. `docs/SOURCE_MANIFEST.json` hashes source text with CRLF normalized to LF so the check works across Windows/Linux; binary files retain exact byte hashes. The manifest excludes itself. `docs/PI_SOURCE_MANIFEST.json` separately preserves the original Pi export hashes before the documented portability edits. Regenerate the package manifest when intentionally editing source.
 
 Additional preserved original laptop API/firmware support is under [legacy/laptop-original-support](legacy/laptop-original-support/). Its old payload-derived/sample vision routes are reference source and are not used for live telemetry or real camera inference. The complete Pi React checkout includes its own original AI tools/source and models. Installed SDKs and dependency environments are restored separately.
+
+## GitHub → cPanel updates
+
+[Jameel: setup and automatic deployment](docs/CPANEL_GITHUB_DEPLOYMENT.md) · [local-to-hosted changes](docs/CPANEL_CHANGELOG.md) · [Pi refresh prompt](docs/PI_REFRESH_PROMPT.md).
+
+The workflow builds for `/trk-tracking` and publishes a downloadable website artifact. When hosting SSH secrets and the enable variable are configured, main-branch pushes deploy frontend assets and private PHP core without overwriting the website config, data, PHP router or CSP.

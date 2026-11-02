@@ -10,12 +10,23 @@ export const FatigueStatusCard: React.FC<FatigueStatusCardProps> = ({ data }) =>
   const getStatusConfig = () => {
     if (!data.isModelOnline) {
       return {
-        label: 'MODEL OFFLINE',
+        label: data.inferenceMode === 'RASPBERRY_PI_LIVE' ? 'RESULTS UNAVAILABLE' : 'MODEL OFFLINE',
         color: 'text-slate-400',
         bg: 'bg-slate-800/40',
         border: 'border-slate-700/60',
         icon: Power,
-        description: 'Neural model inference is paused in standby. Start prototype-camera.service on the Pi to resume monitoring.'
+        description: 'Fresh camera inference results are unavailable. Check the Pi camera service and internet connection; this status does not prove the model was switched off.'
+      };
+    }
+
+    if (!data.faceDetected) {
+      return {
+        label: 'NO FACE',
+        color: 'text-amber-400',
+        bg: 'bg-amber-500/20',
+        border: 'border-amber-500/30',
+        icon: Activity,
+        description: 'Camera and inference are running. Position a face in view to obtain fatigue readings.'
       };
     }
 
@@ -88,7 +99,7 @@ export const FatigueStatusCard: React.FC<FatigueStatusCardProps> = ({ data }) =>
         <div className="flex-1">
           <p className="text-[10px] text-slate-400 font-bold uppercase mb-1">Fatigue Score</p>
           <div className="text-2xl font-mono font-bold text-white">
-            {data.fatigueScore} <span className="text-xs text-slate-500 font-normal">/ 100</span>
+            {data.fatigueScore ?? '—'} <span className="text-xs text-slate-500 font-normal">/ 100</span>
           </div>
         </div>
         <div className="flex-1">

@@ -1,9 +1,8 @@
 import type {AreaGeofence,RouteGeofence,Vehicle} from '../types';
+import {piFreshness} from './piFreshness';
 const number=(x:unknown):x is number=>typeof x==='number' && Number.isFinite(x);
 export function processPi(p:any,now=Date.now()) {
-  const transportAge=p?.received_at && Number.isFinite(Date.parse(p.received_at))?Math.max(0,now-Date.parse(p.received_at)):Infinity;
-  const online=p?.transport_status==='connected' && transportAge<3000;
-  const age=(key:string)=>p?.source_age_at_receipt_ms?.[key]==null?null:p.source_age_at_receipt_ms[key]+transportAge;
+  const {transportAge,online,sourceAge:age}=piFreshness(p,now);
   const raw=p?.canonical;
   const imuReady=online && p?.imu?.status==='connected' && (age('imu')??Infinity)<2000;
   const distanceReady=online && p?.fuel?.status==='connected' && (age('ultrasonic')??Infinity)<3000;

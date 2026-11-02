@@ -149,6 +149,7 @@ export const DriverMonitoringView: React.FC<DriverMonitoringViewProps> = ({
   };
 
   const handleToggleModel = async () => {
+    if (PI_LIVE) return;
     setIsTogglingModel(true);
     const newState = await driverMonitoringService.toggleModel();
     setIsTogglingModel(false);
@@ -244,16 +245,16 @@ export const DriverMonitoringView: React.FC<DriverMonitoringViewProps> = ({
 
           {/* Model Toggle Switch / Button */}
           <div className="flex flex-col items-end gap-1">
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Model Power</span>
+            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{PI_LIVE ? 'Pi camera status' : 'Model Power'}</span>
             <button
               onClick={handleToggleModel}
-              disabled={isTogglingModel}
+              disabled={PI_LIVE || isTogglingModel}
               className={`flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl border text-xs font-bold transition-all shadow-md group ${
                 isModelOnline
                   ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 shadow-emerald-950/30'
                   : 'bg-rose-500/15 border-rose-500/40 text-rose-300 hover:bg-rose-500/25 shadow-rose-950/30 ring-2 ring-rose-500/20'
               }`}
-              title={isModelOnline ? 'Click to Turn Model OFF (Standby)' : 'Pi camera is controlled locally on the Raspberry Pi'}
+              title={PI_LIVE ? 'Read-only Pi inference status; this button does not control the camera' : isModelOnline ? 'Click to Turn Model OFF (Standby)' : 'Click to turn model on'}
             >
               <div className="flex items-center gap-1.5">
                 <Power className={`w-3.5 h-3.5 ${isModelOnline ? 'text-emerald-400' : 'text-rose-400 animate-pulse'}`} />
@@ -281,13 +282,13 @@ export const DriverMonitoringView: React.FC<DriverMonitoringViewProps> = ({
               <Power className="w-4 h-4 text-rose-400 animate-pulse" />
             </div>
             <div>
-              <p className="text-xs font-bold text-white">AI Model is currently OFFLINE</p>
-              <p className="text-[11px] text-rose-300/80">Camera results are unavailable. Start the camera service locally on the Raspberry Pi; this laptop does not control that service.</p>
+              <p className="text-xs font-bold text-white">{PI_LIVE ? 'Waiting for fresh Pi camera results' : 'AI Model is currently OFFLINE'}</p>
+              <p className="text-[11px] text-rose-300/80">Camera results are unavailable. Check the Pi camera service and internet connection; this status does not mean the model was switched off.</p>
             </div>
           </div>
           <button
             onClick={handleToggleModel}
-            disabled={isTogglingModel}
+            disabled={PI_LIVE || isTogglingModel}
             className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-emerald-600/30 shrink-0"
           >
             <Power className="w-3.5 h-3.5" />

@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const root=path.resolve(import.meta.dirname,'../..');
+const app=path.join(root,'apps/dashboard');
+const out=path.join(root,'output/cpanel-release');
+const builtHtml=fs.readFileSync(path.join(app,'dist/index.html'),'utf8');
+if(!builtHtml.includes('/trk-tracking/assets/'))throw Error('Build with APP_BASE_PATH=/trk-tracking');
+if(fs.existsSync(out)) throw Error('Use a fresh output/cpanel-release directory');
+fs.mkdirSync(path.join(out,'public'),{recursive:true});
+fs.mkdirSync(path.join(out,'private'),{recursive:true});
+for(const name of ['index.html','assets']) fs.cpSync(path.join(app,'dist',name),path.join(out,'public',name),{recursive:true});
+const html=fs.readFileSync(path.join(out,'public/index.html'),'utf8');
+if(!html.includes('/trk-tracking/assets/'))throw Error('Build with APP_BASE_PATH=/trk-tracking');
+fs.copyFileSync(path.join(app,'php_backend/private/core.php'),path.join(out,'private/core.php'));
+fs.copyFileSync(path.join(root,'releases/android/PiGPS.apk'),path.join(out,'public/PiGPS.apk'));
+console.log('Website update built: frontend, APK, private core. Existing config/router/CSP/data must be preserved.');

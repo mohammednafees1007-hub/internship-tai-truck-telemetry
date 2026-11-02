@@ -53,7 +53,9 @@ export function adaptPi(envelope: any, received: string|null, drivers: any[], no
   const c=cameraFresh && camera.face_detected ? camera.results : null;
   const sourceState=(section:any,ok:boolean)=>ok?'connected':!transport || section.status==='disconnected' || section.status==='waiting'?'disconnected':'stale';
   const health=envelope.gateway_health?{...envelope.gateway_health,source_rates_hz:{...envelope.gateway_health.source_rates_hz,...(!imuOk?{linear:null,gyro:null,rotation:null}:{}),...(!uOk?{ultrasonic:null}:{}),...(!gpsOk?{gps:null}:{})}}:null;
+  const responseSourceAges=Object.fromEntries(Object.entries({imu:sourceAge(i.received_at),ultrasonic:sourceAge(u.received_at),gps:sourceAge(s.gps.timestamp),camera:sourceAge(camera?.captured_at)}).map(([key,value])=>[key,value===null||!Number.isFinite(transportAge)?null:value+transportAge]));
   return {
+    transport_age_at_response_ms:Number.isFinite(transportAge)?transportAge:null,source_age_at_response_ms:responseSourceAges,
     device_id:s.device_id, vehicle_id:s.vehicle_id,timestamp:s.timestamp,received_at:received,sequence_id:envelope.bridge_seq,is_simulated:false,
     transport_status:transport?'connected':'disconnected',canonical:s,gateway_health:health,source_age_at_receipt_ms:{imu:sourceAge(i.received_at),ultrasonic:sourceAge(u.received_at),gps:sourceAge(s.gps.timestamp),camera:sourceAge(camera?.captured_at)},camera:cameraFresh?camera:{...camera,status:'unavailable',results:null,face_detected:false},gps_receipt:envelope.gps_receipt || null,
     imu:{accel_x:null,accel_y:null,accel_z:null,lin_accel_x:imuOk?i.lin_accel_x:null,lin_accel_y:imuOk?i.lin_accel_y:null,lin_accel_z:imuOk?i.lin_accel_z:null,

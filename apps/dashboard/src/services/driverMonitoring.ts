@@ -3,6 +3,7 @@ import { esp32SensorService } from './esp32SensorService';
 import { apiUrl } from './api';
 import { DriverMonitoringData, DriverMonitoringSettings } from '../types';
 import { clientVisionEngine } from './clientVisionEngine';
+import { piFreshness } from './piFreshness';
 
 class DriverMonitoringService {
   private data: DriverMonitoringData;
@@ -194,7 +195,7 @@ class DriverMonitoringService {
 
   private syncPi() {
     const p=esp32SensorService.piPacket,c=p?.camera;
-    const active=p?.transport_status==='connected' && Date.now()-Date.parse(p.received_at)<3000 && ['ok','no_face'].includes(c?.status) && ((p.source_age_at_receipt_ms?.camera ?? Infinity)+(Date.now()-Date.parse(p.received_at)))<2000;
+    const active=piFreshness(p).cameraReady;
     const v=active && c.face_detected?c.results:null;
     Object.assign(this.data,{driverId:p?.rfid?.driver_id??'',vehicleId:p?.vehicle_id??'',inferenceMode:'RASPBERRY_PI_LIVE',faceDetected:!!v,isModelOnline:active,aiBackendStatus:active?'CONNECTED':'DISCONNECTED',cameraStatus:active?'CONNECTED':'DISCONNECTED',modelEngine:c?.status==='no_face'?'PI · NO FACE':'RASPBERRY_PI_ONNX',fatigueState:v?.fatigue_state??'UNAVAILABLE',fatigueScore:v?.fatigue_score??null,leftEye:v?.left_eye_status??'unknown',rightEye:v?.right_eye_status??'unknown',mouthState:v?.mouth_status??'unknown',blinkRate:v?.blink_rate_bpm??null,yawnCount:v?.total_yawns??null,yawnDuration:null,perclos:null,headPose:v?.head_pose??{yaw:null,pitch:null,roll:null},yawnDetected:v?.mouth_status==='yawn',lookingAway:false,timestamp:c?.captured_at??null});
     this.notify();

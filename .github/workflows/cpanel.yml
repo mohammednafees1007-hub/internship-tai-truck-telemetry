@@ -1,0 +1,51 @@
+name: Build and deploy cPanel website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cpanel-production
+  cancel-in-progress: false
+jobs:
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/dashboard/package-lock.json
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - run: npm ci
+        working-directory: apps/dashboard
+      - run: npm test && npm run lint
+        working-directory: apps/dashboard
+      - run: mkdir -p .private && npx tsx --test php_backend/tests/*.test.ts
+        working-directory: apps/dashboard
+      - run: npm run build
+        working-directory: apps/dashboard
+        env:
+          APP_BASE_PATH: /trk-tracking
+      - run: node deployment/cpanel/build-release.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cpanel-website-update
+          path: output/cpanel-release/
+          if-no-files-found: error
+      - name: Deploy through hosting SSH (requires one-time setup)
+        if: vars.CPANEL_DEPLOY_ENABLED == 'true'
+        env:
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
+          CPANEL_PORT: ${{ secrets.CPANEL_PORT }}
+          CPANEL_SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+          CPANEL_KNOWN_HOSTS: ${{ secrets.CPANEL_KNOWN_HOSTS }}
+          CPANEL_WEB_ROOT: ${{ vars.CPANEL_WEB_ROOT }}
+          CPANEL_PRIVATE_ROOT: ${{ vars.CPANEL_PRIVATE_ROOT }}
+        run: bash deployment/cpanel/deploy.sh

@@ -1,13 +1,13 @@
 import { StandardTelemetryPayload } from '../types';
+import { piFreshness } from './piFreshness';
 const age=(t:any)=>t && Number.isFinite(Date.parse(t))?Math.max(0,Date.now()-Date.parse(t)):null;
 export function piStandard(p:any): StandardTelemetryPayload {
   const s=p?.canonical, i=p?.imu||{}, f=p?.fuel||{}, g=p?.gps||{}, r=p?.rfid||{}, c=p?.camera, v=c?.status==='ok'?c.results:null;
-  const fresh=p?.transport_status==='connected' && (age(p?.received_at)??Infinity)<3000;
-  const transportAge=age(p?.received_at)??Infinity;
-  const sourceAge=(key:string,t:any)=>p?.source_age_at_receipt_ms ? (p.source_age_at_receipt_ms[key]==null?null:p.source_age_at_receipt_ms[key]+transportAge) : age(t);
+  const clock=piFreshness(p),fresh=clock.online;
+  const sourceAge=(key:string,t:any)=>p?.source_age_at_receipt_ms ? clock.sourceAge(key) : age(t);
   const imuAge=sourceAge('imu',s?.imu?.received_at), gpsAge=sourceAge('gps',s?.gps?.timestamp), fuelAge=sourceAge('ultrasonic',s?.ultrasonic?.received_at);
   const imuFresh=fresh && i.status==='connected' && (imuAge??Infinity)<2000, gpsFresh=fresh && g.status==='ok' && (gpsAge??Infinity)<10000;
-  const camFresh=fresh && (sourceAge('camera',c?.captured_at)??Infinity)<2000 && !!v;
+  const camFresh=clock.cameraReady && !!v;
   const cv=camFresh?v:null;
   return {
     timestamp:p?.timestamp??null,device_id:p?.device_id??'Awaiting Pi',vehicle_id:p?.vehicle_id??'prototype',

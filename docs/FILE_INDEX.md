@@ -6,6 +6,7 @@ Every included source, guide and release artifact is linked below. See the root 
 |---|---|
 | [.gitattributes](../.gitattributes) | Repository documentation/configuration |
 | [.github/workflows/checks.yml](../.github/workflows/checks.yml) | .github/workflows |
+| [.github/workflows/cpanel.yml](../.github/workflows/cpanel.yml) | .github/workflows |
 | [.gitignore](../.gitignore) | Repository documentation/configuration |
 | [README.md](../README.md) | Repository documentation/configuration |
 | [SYSTEM_DEFINITION.md](../SYSTEM_DEFINITION.md) | Repository documentation/configuration |
@@ -57,6 +58,7 @@ Every included source, guide and release artifact is linked below. See the root 
 | [apps/dashboard/scripts/stop-system.ps1](../apps/dashboard/scripts/stop-system.ps1) | apps/dashboard |
 | [apps/dashboard/scripts/stop.ps1](../apps/dashboard/scripts/stop.ps1) | apps/dashboard |
 | [apps/dashboard/scripts/sync-pi-demo.py](../apps/dashboard/scripts/sync-pi-demo.py) | apps/dashboard |
+| [apps/dashboard/scripts/use-local-receiver.py](../apps/dashboard/scripts/use-local-receiver.py) | apps/dashboard |
 | [apps/dashboard/server.ts](../apps/dashboard/server.ts) | apps/dashboard |
 | [apps/dashboard/src/App.tsx](../apps/dashboard/src/App.tsx) | apps/dashboard |
 | [apps/dashboard/src/components/ErrorBoundary.tsx](../apps/dashboard/src/components/ErrorBoundary.tsx) | apps/dashboard |
@@ -85,6 +87,7 @@ Every included source, guide and release artifact is linked below. See the root 
 | [apps/dashboard/src/services/esp32SensorService.ts](../apps/dashboard/src/services/esp32SensorService.ts) | apps/dashboard |
 | [apps/dashboard/src/services/imuSpeedController.ts](../apps/dashboard/src/services/imuSpeedController.ts) | apps/dashboard |
 | [apps/dashboard/src/services/liveProcessing.ts](../apps/dashboard/src/services/liveProcessing.ts) | apps/dashboard |
+| [apps/dashboard/src/services/piFreshness.ts](../apps/dashboard/src/services/piFreshness.ts) | apps/dashboard |
 | [apps/dashboard/src/services/piTelemetry.ts](../apps/dashboard/src/services/piTelemetry.ts) | apps/dashboard |
 | [apps/dashboard/src/services/rfidSerial.ts](../apps/dashboard/src/services/rfidSerial.ts) | apps/dashboard |
 | [apps/dashboard/src/services/truckOrientation.ts](../apps/dashboard/src/services/truckOrientation.ts) | apps/dashboard |
@@ -108,12 +111,15 @@ Every included source, guide and release artifact is linked below. See the root 
 | [apps/dashboard/src/vite-env.d.ts](../apps/dashboard/src/vite-env.d.ts) | apps/dashboard |
 | [apps/dashboard/tests/fixtures.ts](../apps/dashboard/tests/fixtures.ts) | apps/dashboard |
 | [apps/dashboard/tests/orientation.test.ts](../apps/dashboard/tests/orientation.test.ts) | apps/dashboard |
+| [apps/dashboard/tests/piFreshness.test.ts](../apps/dashboard/tests/piFreshness.test.ts) | apps/dashboard |
 | [apps/dashboard/tests/processing.test.ts](../apps/dashboard/tests/processing.test.ts) | apps/dashboard |
 | [apps/dashboard/tests/relay.test.ts](../apps/dashboard/tests/relay.test.ts) | apps/dashboard |
 | [apps/dashboard/tests/server.test.ts](../apps/dashboard/tests/server.test.ts) | apps/dashboard |
 | [apps/dashboard/tsconfig.json](../apps/dashboard/tsconfig.json) | apps/dashboard |
 | [apps/dashboard/vite.config.ts](../apps/dashboard/vite.config.ts) | apps/dashboard |
 | [deployment/cpanel/app.cjs](../deployment/cpanel/app.cjs) | deployment/cpanel |
+| [deployment/cpanel/build-release.mjs](../deployment/cpanel/build-release.mjs) | deployment/cpanel |
+| [deployment/cpanel/deploy.sh](../deployment/cpanel/deploy.sh) | deployment/cpanel |
 | [deployment/pi/installed-units/prototype-camera.service](../deployment/pi/installed-units/prototype-camera.service) | deployment/pi |
 | [deployment/pi/installed-units/prototype-dashboard.service](../deployment/pi/installed-units/prototype-dashboard.service) | deployment/pi |
 | [deployment/pi/installed-units/prototype-sensors.service](../deployment/pi/installed-units/prototype-sensors.service) | deployment/pi |
@@ -372,6 +378,8 @@ Every included source, guide and release artifact is linked below. See the root 
 | [devices/pi/prototype/tests/test_gps_relay.py](../devices/pi/prototype/tests/test_gps_relay.py) | devices/pi |
 | [docs/BATCH_LAUNCHERS.md](../docs/BATCH_LAUNCHERS.md) | docs/BATCH_LAUNCHERS.md |
 | [docs/COLLEGE_DEMO.md](../docs/COLLEGE_DEMO.md) | docs/COLLEGE_DEMO.md |
+| [docs/CPANEL_CHANGELOG.md](../docs/CPANEL_CHANGELOG.md) | docs/CPANEL_CHANGELOG.md |
+| [docs/CPANEL_GITHUB_DEPLOYMENT.md](../docs/CPANEL_GITHUB_DEPLOYMENT.md) | docs/CPANEL_GITHUB_DEPLOYMENT.md |
 | [docs/CURRENT_SYSTEM.md](../docs/CURRENT_SYSTEM.md) | docs/CURRENT_SYSTEM.md |
 | [docs/DEPENDENCIES.md](../docs/DEPENDENCIES.md) | docs/DEPENDENCIES.md |
 | [docs/DOMAIN_MIGRATION.md](../docs/DOMAIN_MIGRATION.md) | docs/DOMAIN_MIGRATION.md |
@@ -383,7 +391,9 @@ Every included source, guide and release artifact is linked below. See the root 
 | [docs/PHP_ONLY_HOSTING.md](../docs/PHP_ONLY_HOSTING.md) | docs/PHP_ONLY_HOSTING.md |
 | [docs/PI_AGENT_HANDOFF.md](../docs/PI_AGENT_HANDOFF.md) | docs/PI_AGENT_HANDOFF.md |
 | [docs/PI_CHATGPT_UPDATE_PROMPT.md](../docs/PI_CHATGPT_UPDATE_PROMPT.md) | docs/PI_CHATGPT_UPDATE_PROMPT.md |
+| [docs/PI_REFRESH_PROMPT.md](../docs/PI_REFRESH_PROMPT.md) | docs/PI_REFRESH_PROMPT.md |
 | [docs/PI_SOURCE_MANIFEST.json](../docs/PI_SOURCE_MANIFEST.json) | docs/PI_SOURCE_MANIFEST.json |
+| [docs/REPOSITORY_COMPLETENESS.md](../docs/REPOSITORY_COMPLETENESS.md) | docs/REPOSITORY_COMPLETENESS.md |
 | [docs/REPOSITORY_LAYOUT.md](../docs/REPOSITORY_LAYOUT.md) | docs/REPOSITORY_LAYOUT.md |
 | [docs/START_HERE_DEMO.md](../docs/START_HERE_DEMO.md) | docs/START_HERE_DEMO.md |
 | [docs/VERIFICATION.md](../docs/VERIFICATION.md) | docs/VERIFICATION.md |

@@ -1,5 +1,6 @@
 import { PI_LIVE } from './api';
 import { piStandard } from './piTelemetry';
+import { observePiSnapshot } from './piFreshness';
 import { apiUrl } from './api';
 import {
   AxisMappingOption,
@@ -407,6 +408,7 @@ class Esp32SensorService {
 
   private async fetchLatestFromBackend() {
     if(this.pollBusy) return; this.pollBusy=true;
+    const requestStarted = performance.now();
     try {
       const res = await fetch(apiUrl('/api/sensors/latest'), {signal: AbortSignal.timeout(4000)});
       if (!res.ok) return;
@@ -414,7 +416,7 @@ class Esp32SensorService {
       if (!contentType.includes('application/json')) return;
       const json = await res.json();
       if(PI_LIVE) {
-        this.piPacket=json.latest; this.piRelay=json.relay; this.piAck=json.ack;
+        this.piPacket=observePiSnapshot(json.latest, performance.now()-requestStarted); this.piRelay=json.relay; this.piAck=json.ack;
         if(json.latest) {
           const p=json.latest; this.state.latestPayload=p;
           this.state.connectionState=p.transport_status;

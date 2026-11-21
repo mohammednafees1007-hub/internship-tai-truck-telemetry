@@ -1,6 +1,6 @@
 # Complete file index
 
-Every included source, guide and release artifact is linked below. See the root README key-file table for detailed roles; folder labels identify each file’s component. Private configs, recordings and installed dependencies are excluded.
+Every included source, guide and release artifact is linked below. See the root README key-file table for detailed roles; folder labels identify each fileâ€™s component. Private configs, recordings and installed dependencies are excluded.
 
 | File | Component |
 |---|---|
@@ -9,7 +9,10 @@ Every included source, guide and release artifact is linked below. See the root 
 | [.gitignore](../.gitignore) | Repository documentation/configuration |
 | [README.md](../README.md) | Repository documentation/configuration |
 | [SYSTEM_DEFINITION.md](../SYSTEM_DEFINITION.md) | Repository documentation/configuration |
+| [Start-Integrated-Truck-Telemetry.bat](../Start-Integrated-Truck-Telemetry.bat) | Repository documentation/configuration |
+| [Stop-Integrated-Truck-Telemetry.bat](../Stop-Integrated-Truck-Telemetry.bat) | Repository documentation/configuration |
 | [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) | Repository documentation/configuration |
+| [apps/README.md](../apps/README.md) | apps/README.md |
 | [apps/android-gps/AndroidManifest.xml](../apps/android-gps/AndroidManifest.xml) | apps/android-gps |
 | [apps/android-gps/README.md](../apps/android-gps/README.md) | apps/android-gps |
 | [apps/android-gps/build_apk.py](../apps/android-gps/build_apk.py) | apps/android-gps |
@@ -120,10 +123,12 @@ Every included source, guide and release artifact is linked below. See the root 
 | [apps/dashboard/tests/test_startup_status.py](../apps/dashboard/tests/test_startup_status.py) | apps/dashboard |
 | [apps/dashboard/tsconfig.json](../apps/dashboard/tsconfig.json) | apps/dashboard |
 | [apps/dashboard/vite.config.ts](../apps/dashboard/vite.config.ts) | apps/dashboard |
+| [deployment/README.md](../deployment/README.md) | deployment/README.md |
 | [deployment/pi/installed-units/prototype-camera.service](../deployment/pi/installed-units/prototype-camera.service) | deployment/pi |
 | [deployment/pi/installed-units/prototype-dashboard.service](../deployment/pi/installed-units/prototype-dashboard.service) | deployment/pi |
 | [deployment/pi/installed-units/prototype-sensors.service](../deployment/pi/installed-units/prototype-sensors.service) | deployment/pi |
 | [deployment/pi/installed-units/truck-laptop-bridge.service](../deployment/pi/installed-units/truck-laptop-bridge.service) | deployment/pi |
+| [devices/README.md](../devices/README.md) | devices/README.md |
 | [devices/pi/README.md](../devices/pi/README.md) | devices/pi |
 | [devices/pi/bridge/bridge.py](../devices/pi/bridge/bridge.py) | devices/pi |
 | [devices/pi/bridge/config.example.json](../devices/pi/bridge/config.example.json) | devices/pi |
@@ -389,15 +394,35 @@ Every included source, guide and release artifact is linked below. See the root 
 | [docs/PI_SOURCE_MANIFEST.json](../docs/PI_SOURCE_MANIFEST.json) | docs/PI_SOURCE_MANIFEST.json |
 | [docs/PPT_COVERAGE_CHECKLIST.md](../docs/PPT_COVERAGE_CHECKLIST.md) | docs/PPT_COVERAGE_CHECKLIST.md |
 | [docs/PROJECT_DETAILS_MASTER.md](../docs/PROJECT_DETAILS_MASTER.md) | docs/PROJECT_DETAILS_MASTER.md |
+| [docs/README.md](../docs/README.md) | docs/README.md |
 | [docs/REPOSITORY_COMPLETENESS.md](../docs/REPOSITORY_COMPLETENESS.md) | docs/REPOSITORY_COMPLETENESS.md |
 | [docs/REPOSITORY_LAYOUT.md](../docs/REPOSITORY_LAYOUT.md) | docs/REPOSITORY_LAYOUT.md |
+| [docs/REPRODUCING_THE_PROJECT.md](../docs/REPRODUCING_THE_PROJECT.md) | docs/REPRODUCING_THE_PROJECT.md |
+| [docs/SCREENSHOTS.md](../docs/SCREENSHOTS.md) | docs/SCREENSHOTS.md |
 | [docs/START_HERE_DEMO.md](../docs/START_HERE_DEMO.md) | docs/START_HERE_DEMO.md |
 | [docs/VERIFICATION.md](../docs/VERIFICATION.md) | docs/VERIFICATION.md |
 | [docs/architecture/API_CONTRACT.md](../docs/architecture/API_CONTRACT.md) | docs/architecture |
 | [docs/architecture/SOURCE_IMPORT.md](../docs/architecture/SOURCE_IMPORT.md) | docs/architecture |
+| [docs/assets/portfolio/advanced-settings.png](../docs/assets/portfolio/advanced-settings.png) | docs/assets |
+| [docs/assets/portfolio/dashboard.png](../docs/assets/portfolio/dashboard.png) | docs/assets |
+| [docs/assets/portfolio/driver-monitoring.png](../docs/assets/portfolio/driver-monitoring.png) | docs/assets |
+| [docs/assets/portfolio/drivers.png](../docs/assets/portfolio/drivers.png) | docs/assets |
+| [docs/assets/portfolio/fleet-management.png](../docs/assets/portfolio/fleet-management.png) | docs/assets |
+| [docs/assets/portfolio/fuel-analysis.png](../docs/assets/portfolio/fuel-analysis.png) | docs/assets |
+| [docs/assets/portfolio/geofencing.png](../docs/assets/portfolio/geofencing.png) | docs/assets |
+| [docs/assets/portfolio/notifications.png](../docs/assets/portfolio/notifications.png) | docs/assets |
+| [docs/assets/portfolio/truck-dynamics.png](../docs/assets/portfolio/truck-dynamics.png) | docs/assets |
 | [docs/assets/truck-dynamics.png](../docs/assets/truck-dynamics.png) | docs/assets |
+| [docs/portfolio/Integrated_Truck_Telemetry_Presentation.pdf](../docs/portfolio/Integrated_Truck_Telemetry_Presentation.pdf) | docs/portfolio |
+| [docs/portfolio/Integrated_Truck_Telemetry_Presentation.pptx](../docs/portfolio/Integrated_Truck_Telemetry_Presentation.pptx) | docs/portfolio |
+| [docs/portfolio/Integrated_Truck_Telemetry_Report.docx](../docs/portfolio/Integrated_Truck_Telemetry_Report.docx) | docs/portfolio |
+| [docs/portfolio/Integrated_Truck_Telemetry_Report.pdf](../docs/portfolio/Integrated_Truck_Telemetry_Report.pdf) | docs/portfolio |
+| [docs/portfolio/LEARNING_OUTCOMES.md](../docs/portfolio/LEARNING_OUTCOMES.md) | docs/portfolio |
+| [docs/portfolio/README.md](../docs/portfolio/README.md) | docs/portfolio |
+| [docs/portfolio/SHA256SUMS](../docs/portfolio/SHA256SUMS) | docs/portfolio |
 | [docs/reference/LAPTOP_CODEX_HANDOFF.md](../docs/reference/LAPTOP_CODEX_HANDOFF.md) | docs/reference |
 | [docs/reference/pi-SYSTEM_DEFINITION.md](../docs/reference/pi-SYSTEM_DEFINITION.md) | docs/reference |
+| [hardware/README.md](../hardware/README.md) | hardware/README.md |
 | [hardware/fuel-calibration/Fuel_Calibration_Tank_A1.3mf](../hardware/fuel-calibration/Fuel_Calibration_Tank_A1.3mf) | hardware/fuel-calibration |
 | [hardware/fuel-calibration/README.md](../hardware/fuel-calibration/README.md) | hardware/fuel-calibration |
 | [hardware/fuel-calibration/build_simple_tank.py](../hardware/fuel-calibration/build_simple_tank.py) | hardware/fuel-calibration |
@@ -407,6 +432,7 @@ Every included source, guide and release artifact is linked below. See the root 
 | [hardware/fuel-calibration/print/Optional_Pressfit_Test.stl](../hardware/fuel-calibration/print/Optional_Pressfit_Test.stl) | hardware/fuel-calibration |
 | [hardware/fuel-calibration/requirements.txt](../hardware/fuel-calibration/requirements.txt) | hardware/fuel-calibration |
 | [hardware/fuel-calibration/validation.json](../hardware/fuel-calibration/validation.json) | hardware/fuel-calibration |
+| [legacy/README.md](../legacy/README.md) | legacy/README.md |
 | [legacy/dashboard-ai/.gitignore](../legacy/dashboard-ai/.gitignore) | legacy/dashboard-ai |
 | [legacy/dashboard-ai/LICENSE](../legacy/dashboard-ai/LICENSE) | legacy/dashboard-ai |
 | [legacy/dashboard-ai/README.md](../legacy/dashboard-ai/README.md) | legacy/dashboard-ai |
@@ -503,6 +529,7 @@ Every included source, guide and release artifact is linked below. See the root 
 | [legacy/pi-dashboard-upstream/js/simulation.js](../legacy/pi-dashboard-upstream/js/simulation.js) | legacy/pi-dashboard-upstream |
 | [legacy/pi-dashboard-upstream/package.json](../legacy/pi-dashboard-upstream/package.json) | legacy/pi-dashboard-upstream |
 | [legacy/pi-dashboard-upstream/start_server.bat](../legacy/pi-dashboard-upstream/start_server.bat) | legacy/pi-dashboard-upstream |
+| [releases/README.md](../releases/README.md) | releases/README.md |
 | [releases/android/PiGPS.apk](../releases/android/PiGPS.apk) | releases/android |
 | [releases/android/PiGPS.apk.sha256](../releases/android/PiGPS.apk.sha256) | releases/android |
 | [releases/android/original-build-metadata.json](../releases/android/original-build-metadata.json) | releases/android |

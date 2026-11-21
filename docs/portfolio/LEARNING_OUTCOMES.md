@@ -1,0 +1,17 @@
+# Learning outcomes
+
+Our main learning outcome was understanding how to turn a wide range of ideas into a system that could actually be integrated. Each new idea required us to review the capabilities of the hardware, software and communication links before deciding whether it would work. We learned to divide the project into modules, define their responsibilities and interfaces, and revise the design when practical constraints appeared.
+
+We brought experience from earlier projects in which hardware and software were often developed separately. This project became a bridge between those areas. Connecting ESP32 acquisition, Raspberry Pi processing, the phone application and the dashboard showed us that working components do not automatically form a working system. Their data formats, connections and operating sequences also have to agree.
+
+Debugging was one of the most demanding and useful parts of the work. At different stages, the board did not respond as expected or the Pi did not connect reliably. Finding the cause required us to inspect individual modules and then trace the complete data path. These difficulties improved our patience, troubleshooting discipline and confidence in working across hardware and software boundaries.
+
+Designing the website and deciding how to serve the processed data introduced us to different hosting services and local hosting. We also explored questions about protecting data, managing access, and encryption and decryption. Public hosting was only partially achieved and was not completed as a dependable final deployment. The working local laptop server helped us understand the difference between acquiring data, processing it and making it available through a usable interface.
+
+Working with the truck dynamics display taught us to consider where an IMU should be mounted, how its axes relate to the truck, and how a tilted sensor should affect the displayed orientation. Processing raw sensor data was another challenge. We had to understand timestamps, intervals, the order and sequence of readings, and how measurements could be arranged over time without confusing a repeated message with a new observation.
+
+The APK-based phone GPS workflow introduced us to another part of application integration. Using existing app components and ready-made resources helped us focus on how location data reached the rest of the system. We learned that even a small application requires attention to connection settings, permissions, data delivery and the behaviour of the receiving modules.
+
+Working with the existing driver-monitoring pipeline required us to study the formulas, measurements and calculations behind its outputs. We learned more about error conditions, time intervals and the mathematical steps used to interpret eye, mouth and head cues. Understanding these calculations was important when bringing the camera results into the dashboard. The model remained imperfect, so this experience also taught us to recognise its limitations rather than treat every output as a reliable conclusion.
+
+Finally, the demonstration involved some 3D design to create an arrangement for presenting the sensing work. Combining this with the electronics, application and dashboard gave us experience in developing a complete prototype. Although the project was relatively expensive and integration was demanding, it was a valuable upgrade of our earlier project knowledge and an opportunity to combine hardware and software in a different way.

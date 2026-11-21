@@ -4,7 +4,7 @@ import hashlib,json
 root=Path(__file__).resolve().parents[1]
 def canonical(path):
     data=path.read_bytes()
-    return data if path.suffix.lower() in {'.apk','.onnx','.pth','.rknn','.png','.jpg','.jpeg','.ttf','.stl','.zip','.gif','.ico','.pdf','.webm','.step','.stp','.3mf'} else data.replace(b'\r\n',b'\n')
+    return data if path.suffix.lower() in {'.docx','.pptx','.apk','.onnx','.pth','.rknn','.png','.jpg','.jpeg','.ttf','.stl','.zip','.gif','.ico','.pdf','.webm','.step','.stp','.3mf'} else data.replace(b'\r\n',b'\n')
 manifest=json.loads((root/'docs/SOURCE_MANIFEST.json').read_text(encoding='utf-8'))
 for name,expected in manifest.items():
     path=root/name

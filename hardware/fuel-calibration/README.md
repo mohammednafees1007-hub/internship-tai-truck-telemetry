@@ -1,37 +1,40 @@
-# 500 mL water calibration tank for Bambu A1
+# Approved cuboid water-demo tank
 
-Print `01_Tank_500mL.stl` for the open box. Its inside is 100 × 80 × 62.5 mm: 500 mL to the brim. The body is 108 × 88 × 67.5 mm, with 4 mm walls, a 5 mm floor and a rear external mast socket. Recommended working fill is 400 mL, leaving 12.5 mm freeboard. Add/remove water through the large open top; there is no drain penetration to seal.
+This is the current approved **simple open-top cuboid tank** for showing the ultrasonic water-level demonstration. It replaces the earlier tall two-piece mast design.
 
-## Printed pieces
+![Approved cuboid tank and removable probe holder](preview.png)
 
-| File | Quantity | Role |
-|---|---:|---|
-| 01 Tank | 1 | Open water container and rear socket |
-| 02 Lower Mast | 1 | Inserts into socket |
-| 03 Upper Mast | 1 | Bolted half-lap connection to lower mast |
-| 04 Adjustable Probe Holder | 1 | Open V-notch and two cable-tie slots |
-| 05 Socket Fit Test | Optional 1 | Small socket tolerance coupon |
-| 06 Mast Fit Test | Optional 1 | Small post tolerance coupon |
+## Print files
 
-Print the fit coupons first if uncertain about printer tolerances. All parts are independently checked against the A1's 256 mm cubic build envelope. The mast prints flat in two pieces (210 and 220 mm long); do not print the whole reference assembly as one tall object. STL units are millimetres. The STEP assembly is a positioning reference.
+- [Download the 3MF](Fuel_Calibration_Tank_A1.3mf): tank, removable holder and optional fit-test ring arranged within one A1 bed. This is an unsliced geometry file; select material and print settings in the slicer.
+- [Tank STL](print/Open_Tank_500mL_MAX.stl)
+- [Probe-holder STL](print/23.22mm_Probe_Clip_Holder.stl)
+- [Optional press-fit test STL](print/Optional_Pressfit_Test.stl)
+- [Parametric CAD source](build_simple_tank.py) and [digital checks](validation.json)
 
-## Assembly
+## Dimensions and demonstration
 
-1. Print the tank upright, open side up. The mast STLs lie flat. The holder STL stands on its broad rear mounting face so its forks grow upward and its bolt holes print vertically; inspect the slicer before printing.
-2. Fit the lower mast in the rear socket. It has 0.3 mm nominal clearance per side; printed fit depends on material/printer.
-3. Overlap the two half-lap ends by 35 mm. Join using two M4 × 16 or 20 mm bolts, washers and nuts, selected to fit your hardware.
-4. Bolt the holder plate to the front of the upper mast with two M4 × 25 mm bolts, washers and nuts. Hole diameter is 4.4 mm.
-5. Put the ultrasonic probe vertically into the V-notch and retain it with two cable ties through the slots. The illustrative diameter range is 15–30 mm; actual fit is not verified. Do not squeeze the cable or sensor face.
-6. Aim the acoustic face straight down at the water. Keep electronics dry. The nominal face height is about 389 mm above the base, giving about 321.5 mm clearance above brim-full water; measure your installed probe position.
+| Item | Dimension |
+|---|---|
+| Internal box | 100 × 80 × 70 mm |
+| External box | 106 × 86 × 74 mm |
+| Walls / floor | 3 mm / 4 mm |
+| Working fill limit | **500 mL MAX** at the exterior horizontal groove |
+| Water depth at 500 mL | 62.5 mm above the inside floor |
+| Headroom above MAX | 7.5 mm (geometric brim volume is 560 mL) |
+| User-measured probe outer ring | **23.22 mm**, single probe |
+| Split press-fit bore | 23.10 mm, nominal 0.12 mm diametral interference |
+| Holder lower face above rim | 30 mm |
+| Holder lower face above MAX water | 37.5 mm |
 
-The high removable holder is intentional: placing a long-blind-zone ultrasonic probe directly on a shallow 500 mL tank can make the whole liquid range unreadable. The exact SR04M-2 blind zone/beam pattern is not verified. The raised holder does not guarantee freedom from wall echoes in a small tank. Confirm readings against a ruler and known water additions before calling the setup calibrated.
+Slide the holder's U clip onto the rear rim. The short clip stays above the MAX water volume. Press the single probe into the circular split ring only after checking the optional fit-test ring. The top remains open for filling and pouring out water. Add measured water increments and compare sensor readings with the actual level; this file does not change the dashboard calibration.
 
-## Printing and calibration
+The stated clearance is to the holder plane. The acoustic face-to-water distance depends on probe insertion depth. **This compact arrangement may be inside the probe's minimum measuring distance; readings and wall echoes require a physical test.** No real calibration performance is claimed.
 
-PETG is a practical candidate for a water demonstration; PLA may be used for a short room-temperature bench trial if compatible with your settings. Start around 0.2 mm layers, at least 5–6 perimeters and sufficient bottom layers; inspect slicer wall fill and seams. These are starting settings, not a guaranteed leak-proof recipe. A digitally watertight mesh does not prove a printed vessel holds water. First test over a tray, away from powered electronics. Use water only; this is not an automotive fuel container.
+## Printing and verification
 
-Nominal height above the inner floor: 100 mL = 12.5 mm, 200 = 25 mm, 300 = 37.5 mm, 400 = 50 mm, brim 500 = 62.5 mm. Graduations are external visual guides, not a volumetric certification. Add known volumes using a measured syringe/jug, let the surface settle, and record real source distance. Print shrinkage, surface tension, probe offset and wall reflections need measurement. No dashboard calibration is silently applied by supplying this STL.
+All three meshes are closed, consistently wound, positive-volume single solids and fit the nominal 256 mm A1 envelope. The tank/holder do not intersect and neither intrudes into the nominal 500 mL water volume. Physical press-fit, leakage and sensor operation are untested.
 
-`validation.json` reports CAD/mesh validity, one solid per part, manifold/winding checks, positive volume and part bounds. Physical mount fit, rigidity, leakage and sensor performance remain untested until printed and assembled.
+Print the optional fit ring first. Never force the probe into an overly tight ring; printer/material tolerances may require bore adjustment. Tank prints upright; holder is oriented on its rear face, with any clip overhang support to be inspected in the slicer. Starting settings: 0.2 mm layers and 5–6 walls, adjusted for material. Leak-test with water over a tray away from electronics. Use water only, not automotive fuel.
 
-Source: [Bambu A1 official quick start specifications](https://cdn1.bambulab.com/documentation/quick-start-a75adcb1d5d5e/Quick%20Start%20Guide%20for%20A1.pdf). The design uses the project-recorded trigger/echo SR04M-2 interface; it does not assume a different ultrasonic model's dimensions.
+The earlier mast design remains recoverable through Git history; this is the design to use for the cuboid tank demonstration and report illustration.

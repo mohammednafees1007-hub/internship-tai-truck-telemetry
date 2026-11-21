@@ -58,7 +58,11 @@ Camera → UltraFace face detector → PFLD 98 landmarks → EAR/MAR and approxi
 
 ## Water calibration tank
 
-A 100 × 80 × 62.5 mm inner cavity holds **500 mL to the brim**, with a recommended 400 mL working fill. The open tank has a removable raised probe holder, exterior graduations and a two-piece mast that fits the A1's print envelope. Download [the print package](hardware/fuel-calibration/Fuel_Calibration_Tank_A1.zip). Digital mesh checks passed; fit, leakage, probe blind zone/wall echoes and actual volume accuracy require a printed bench test.
+The approved demo uses a **fully open cuboid tank**, 100 x 80 x 70 mm internally, with a **500 mL MAX line** and 7.5 mm headroom. Its removable split-ring holder is based on the user-measured **23.22 mm single-probe outer ring**. The holder sits 30 mm above the rim. This replaces the earlier tall mast design.
+
+![Approved cuboid demo tank](hardware/fuel-calibration/preview.png)
+
+[Download the 3MF](hardware/fuel-calibration/Fuel_Calibration_Tank_A1.3mf) | [Dimensions, STL files and printing instructions](hardware/fuel-calibration/README.md). Digital mesh checks passed; printed fit, leakage and ultrasonic minimum-distance performance require a bench test.
 
 ## Current scope and checks
 

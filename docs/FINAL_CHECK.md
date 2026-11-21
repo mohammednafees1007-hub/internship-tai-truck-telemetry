@@ -7,3 +7,7 @@ The 500 mL tank package includes six individually valid single-solid STL meshes,
 Generic synthetic video and both dashboard/recording implementations are included. The personal Pi-camera clip remains locally available and is excluded from GitHub. Current source/build and checksum results are recorded with the final commit; CI validates supported source, not live hardware or a printed tank.
 
 Hosting workflow/PHP deployment files and old Desktop entry points were removed. The existing hosted website was not deleted or redeployed. See CURRENT_SYSTEM.md and PPT_COVERAGE_CHECKLIST.md before presenting claims.
+
+## Approved tank revision
+
+The compact open cuboid with 70 mm internal height and a 500 mL MAX line supersedes the earlier mast design. See [current CAD files and preview](../hardware/fuel-calibration/README.md). The measured probe ring is 23.22 mm; press-fit bore is 23.10 mm. Physical fit, leakage and ultrasonic range remain unverified.

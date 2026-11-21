@@ -14,3 +14,5 @@
 *.webm binary
 *.step binary
 *.stp binary
+
+*.3mf binary

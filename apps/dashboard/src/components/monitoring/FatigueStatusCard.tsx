@@ -38,7 +38,7 @@ export const FatigueStatusCard: React.FC<FatigueStatusCardProps> = ({ data }) =>
           bg: 'bg-emerald-500/20',
           border: 'border-emerald-500/30',
           icon: ShieldCheck,
-          description: 'Driver is alert and focused. All vital signs within safety parameters.'
+          description: 'Eye, mouth and head cues are within the prototype normal range. This is not a medical or safety guarantee.'
         };
       case 'ATTENTION':
         return {
@@ -56,7 +56,7 @@ export const FatigueStatusCard: React.FC<FatigueStatusCardProps> = ({ data }) =>
           bg: 'bg-orange-500/20',
           border: 'border-orange-500/30',
           icon: ShieldAlert,
-          description: 'Moderate fatigue detected. High PERCLOS score recorded.'
+          description: 'The prototype score indicates sustained fatigue cues. PERCLOS may be unavailable.'
         };
       case 'CRITICAL':
         return {

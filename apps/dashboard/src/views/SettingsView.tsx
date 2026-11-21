@@ -123,7 +123,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onResetData }) => {
               <input
                 type="text"
                 disabled
-                value="MQTT / WebSockets TLS (Port 8883)"
+                value={PI_LIVE ? "Pi outbound HTTPS / browser polling" : "Synthetic browser fixtures — no hardware"}
                 className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-lg text-slate-400 font-mono"
               />
             </div>

@@ -7,7 +7,11 @@ foreach ($kind in @('tunnel','server')) {
   $expectedStart = $state."${kind}Start"
   if ($processId) {
     $process = Get-Process -Id $processId -ErrorAction SilentlyContinue
-    if ($process -and $process.StartTime.ToUniversalTime().ToString('o') -eq $expectedStart) { Stop-Process -Id $processId }
+    if ($process) {
+      if ($process.StartTime.ToUniversalTime().Ticks -ne ([DateTimeOffset]$expectedStart).UtcDateTime.Ticks) { throw 'Recorded process identity changed; no unrelated process was stopped.' }
+      Stop-Process -Id $processId
+      $process.WaitForExit(5000) | Out-Null
+    }
   }
 }
 Remove-Item -LiteralPath .private/processes.json

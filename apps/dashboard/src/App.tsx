@@ -1,5 +1,10 @@
 import {TruckDynamicsView} from './views/TruckDynamicsView';
-import { PI_LIVE, apiUrl } from './services/api';
+import { PI_LIVE, PRESENTATION_DEMO, apiUrl } from './services/api';
+import {PresentationGuide} from './components/PresentationGuide';
+import {DemoSessionPlayer} from './components/DemoSessionPlayer';
+import {RecordedFatigueDemo} from './components/RecordedFatigueDemo';
+import {recordDemoEvent,getPlayerState,exitPlayback,DemoSession,DemoEvent} from './services/demoRecording';
+import {DemoScenario,getDemoScenario} from './services/presentationDemo';
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
   CheckCircle2,
@@ -50,11 +55,14 @@ import { driverMonitoringService } from './services/driverMonitoring';
 import { esp32SensorService } from './services/esp32SensorService';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<ActiveNavTab>('dashboard');
+  const [activeTab, setActiveTabState] = useState<ActiveNavTab>('dashboard');
+  const setActiveTab=(tab:ActiveNavTab)=>{if(PRESENTATION_DEMO&&['playing','paused','ended'].includes(getPlayerState().status))exitPlayback();setActiveTabState(tab);if(PRESENTATION_DEMO)recordDemoEvent(tab,getDemoScenario());};
   const [fuelSubTab, setFuelSubTab] = useState<'telemetry' | 'refuels'>('telemetry');
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [isSimulating, setIsSimulating] = useState(false);
+  const [demoPlaybackActive,setDemoPlaybackActive]=useState(false);
+  useEffect(()=>{document.title=PRESENTATION_DEMO?'Truck Tracking Demo and Replay':'Truck Tracking Real Hardware';},[]);
 
   // Core Data States
   const [vehicles, setVehicles] = useState<Vehicle[]>(PI_LIVE ? [] : INITIAL_VEHICLES);
@@ -67,6 +75,18 @@ export default function App() {
   const [drainEvents, setDrainEvents] = useState<FuelDrainEvent[]>(PI_LIVE ? [] : INITIAL_DRAIN_EVENTS);
 
   const [liveStatus, setLiveStatus] = useState('Waiting for Pi bridge');
+  useEffect(()=>{
+    if(!PRESENTATION_DEMO)return;
+    driverMonitoringService.start();
+    return ()=>driverMonitoringService.stop();
+  },[]);
+  const handleDemoScenario=(scenario:DemoScenario)=>{
+    if(!PRESENTATION_DEMO)return;
+    if(['playing','paused','ended'].includes(getPlayerState().status))exitPlayback();
+    recordDemoEvent(activeTab,scenario);
+    setVehicles(prev=>prev.map((v,index)=>index===0?{...v,currentSpeed:scenario==='offline'?0:scenario==='critical'?0:62,status:scenario==='offline'?'No Signal':scenario==='critical'?'Idling':'Moving'}:v));
+    if(scenario==='critical'||scenario==='offline')setAlertHistory(prev=>[{id:`synthetic-${scenario}-${Date.now()}`,timestamp:new Date().toISOString(),vehicleId:'veh-1',vehiclePlate:'DEMO TRUCK',alertType:scenario==='critical'?'Drowsiness Detected':'Source Health',message:`SYNTHETIC EXAMPLE: ${scenario==='critical'?'critical fatigue cues — operator should respond':'link lost — measurements unavailable'}`,severity:'high',status:'New'},...prev].slice(0,200));
+  };
   const [driversLoaded, setDriversLoaded] = useState(false);
   useEffect(() => {
     if(!PI_LIVE) return;
@@ -401,6 +421,7 @@ export default function App() {
   }, []);
 
   const handleToggleHardware = useCallback(async () => {
+    if(PRESENTATION_DEMO) {handleNotifyToast('warning','Synthetic mode','No physical hardware is accessed. Use the scenario controls.');return;}
     if(PI_LIVE) { handleNotifyToast('warning','Pi gateway','Start the bridge on the Raspberry Pi; acquisition stays there.'); return; }
     if (rfidGlobalState.spduinoConnected) {
       await handleDisconnectHardware();
@@ -414,7 +435,7 @@ export default function App() {
 
   // Manual or automatic IoT telemetry simulation ping
   const handleSimulatePing = useCallback(() => {
-    if(PI_LIVE) { handleNotifyToast('warning','Live mode','Open ?mode=demo for explicitly simulated records.'); return; }
+    if(PI_LIVE) { handleNotifyToast('warning','Live mode','Open the synthetic demonstration on localhost:3001.'); return; }
     setIsSimulating(true);
     setVehicles((prevVehicles) => {
       const updated = simulateTelemetryTick(prevVehicles, activeImuVehicleId);
@@ -474,6 +495,7 @@ export default function App() {
   useEffect(() => {
     if(PI_LIVE) return;
     const timer = setInterval(() => {
+      if(PRESENTATION_DEMO && (getDemoScenario()!=='normal'||getPlayerState().status!=='idle'))return;
       setVehicles((prev) => simulateTelemetryTick(prev, activeImuVehicleId));
     }, 12000);
     return () => clearInterval(timer);
@@ -698,7 +720,17 @@ export default function App() {
         />
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
-          <div className="mb-4 text-xs text-slate-400 flex flex-wrap gap-3" role="status">{PI_LIVE ? `LIVE PROTOTYPE · ${liveStatus}` : 'DEMO · simulated sample fleet'}<a className="text-cyan-400" href={PI_LIVE?'?mode=demo':'?'}>{PI_LIVE?'View demo':'Return to live'}</a><a className="text-cyan-400" href={apiUrl('/pi-gps/')}>Phone setup</a></div>
+          <div className="mb-4 text-xs text-slate-400 flex flex-wrap gap-3" role="status">{PI_LIVE ? `REAL HARDWARE · ${liveStatus}` : 'SYNTHETIC DEMONSTRATION · fictional readings and illustrations'}<a className="text-cyan-400" href={PRESENTATION_DEMO?'http://localhost:3000/truck-tracking/':'http://localhost:3001/truck-tracking/'}>{PRESENTATION_DEMO?'Open real hardware dashboard':'Open synthetic demonstration'}</a>{PI_LIVE&&<a className="text-cyan-400" href={apiUrl('/pi-gps/')}>Phone setup</a>}</div>
+          {PRESENTATION_DEMO&&<RecordedFatigueDemo/>}
+          {PRESENTATION_DEMO&&<DemoSessionPlayer tab={activeTab} onPlaybackChange={setDemoPlaybackActive} onReset={()=>{
+            setVehicles(INITIAL_VEHICLES);setDrivers(INITIAL_DRIVERS);setAlertHistory(INITIAL_ALERT_EVENTS);setSelectedVehicle(null);
+          }} onFrame={(event:DemoEvent,session:DemoSession,position:number)=>{
+            setActiveTabState(event.tab);
+            setVehicles(INITIAL_VEHICLES.map((v,index)=>index===0?{...v,currentSpeed:event.scenario==='offline'||event.scenario==='critical'?0:62,status:event.scenario==='offline'?'No Signal':event.scenario==='critical'?'Idling':'Moving'}:v));
+            const notices=session.events.filter(e=>e.atMs<=position&&(e.scenario==='critical'||e.scenario==='offline')).map(e=>({id:`recorded-${e.atMs}`,timestamp:'Recorded demo',vehicleId:'veh-1',vehiclePlate:'DEMO TRUCK',alertType:e.scenario==='critical'?'Drowsiness Detected' as const:'Source Health' as const,message:`SYNTHETIC REPLAY: ${e.caption}`,severity:'high' as const,status:'New' as const}));
+            setAlertHistory([...notices.reverse(),...INITIAL_ALERT_EVENTS]);
+          }}/>}
+          {PRESENTATION_DEMO&&!demoPlaybackActive&&<PresentationGuide tab={activeTab} onNavigate={setActiveTab} onScenario={handleDemoScenario}/>}
           {activeTab === 'dashboard' && (
             <OverviewDashboard
               vehicles={vehicles}

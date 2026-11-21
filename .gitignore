@@ -48,3 +48,7 @@ devices/pi/prototype/tools/
 **/relay-status.json
 **/gps_internet/pairing*
 **/config.js
+
+# Real face footage and local calibration/capture artifacts stay on the laptop
+**/fatigue-camera-demo*
+**/fatigue-capture/

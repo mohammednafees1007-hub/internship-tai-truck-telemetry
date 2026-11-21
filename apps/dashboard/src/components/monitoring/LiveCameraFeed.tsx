@@ -1,4 +1,5 @@
-import { PI_LIVE } from '../../services/api';
+import { PI_LIVE, PRESENTATION_DEMO } from '../../services/api';
+import {SyntheticCamera} from '../PresentationGuide';
 import { PiCameraPreview } from './PiCameraPreview';
 import { fmt } from '../../services/api';
 import React, { useRef, useEffect, useState, useCallback } from 'react';
@@ -10,7 +11,7 @@ interface LiveCameraFeedProps {
   data: DriverMonitoringData;
 }
 
-export const LiveCameraFeed: React.FC<LiveCameraFeedProps> = ({data}) => PI_LIVE ? <PiCameraPreview /> : <OriginalCameraFeed data={data} />;
+export const LiveCameraFeed: React.FC<LiveCameraFeedProps> = ({data}) => PRESENTATION_DEMO ? <SyntheticCamera data={data}/> : PI_LIVE ? <PiCameraPreview /> : <OriginalCameraFeed data={data} />;
 const OriginalCameraFeed: React.FC<LiveCameraFeedProps> = ({ data }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);

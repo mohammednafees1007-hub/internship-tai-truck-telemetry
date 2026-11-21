@@ -1,3 +1,5 @@
+> Current implementation addendum 21 November 2026: local Node backend on port 3000, independent demo/replay on port 3001, Truck-Tracking.bat guided startup, and hardware/fuel-calibration 500 mL tank design. Hosting deployment is removed from the active tree. The original contract below is historical; current limits are in docs/CURRENT_SYSTEM.md.
+
 # Single-Vehicle Prototype — System Definition
 
 Last updated: 2026-10-17

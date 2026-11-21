@@ -1,7 +1,0 @@
-Options -Indexes
-DirectoryIndex index.php
-RewriteEngine On
-RewriteRule ^(?!index\.php$) index.php [L,QSA]
-<FilesMatch "^(?:\.|config|.*\.(?:map|log|sqlite|json|cjs|ts)$)">
-  Require all denied
-</FilesMatch>

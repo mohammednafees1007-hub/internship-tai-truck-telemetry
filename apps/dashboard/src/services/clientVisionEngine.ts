@@ -1,4 +1,4 @@
-import { PI_LIVE } from './api';
+import { PI_LIVE, PRESENTATION_DEMO } from './api';
 import { apiUrl } from './api';
 // High-Precision Real-Time Browser Computer Vision & Driver Fatigue Detection Engine
 // Runs ONNX Neural Models (UltraFace 320 + PFLD 98-Point Landmarks) via onnxruntime-web in WebAssembly
@@ -119,7 +119,7 @@ class ClientVisionEngine {
   private mouthCtx: CanvasRenderingContext2D | null = null;
 
   constructor() {
-    if(!PI_LIVE) this.initOnnxModels();
+    if(!PI_LIVE && !PRESENTATION_DEMO) this.initOnnxModels();
   }
 
   private async initOnnxModels() {
@@ -177,7 +177,7 @@ class ClientVisionEngine {
         console.warn('[ClientVisionEngine] Frame ONNX inference error:', err);
       }
     } else if (!this.isModelLoading && !this.modelsLoaded) {
-      if(!PI_LIVE) this.initOnnxModels();
+      if(!PI_LIVE && !PRESENTATION_DEMO) this.initOnnxModels();
     }
 
     // 2. PHOTOMETRIC HEURISTIC VISION FALLBACK

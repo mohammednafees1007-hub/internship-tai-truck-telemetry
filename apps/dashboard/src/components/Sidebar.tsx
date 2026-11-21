@@ -1,4 +1,4 @@
-import { PI_LIVE } from '../services/api';
+import { PI_LIVE, PRESENTATION_DEMO } from '../services/api';
 import { esp32SensorService } from '../services/esp32SensorService';
 import React from 'react';
 import {
@@ -117,7 +117,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <div className="flex items-center gap-1.5">
                 <span className="font-bold tracking-tight text-white text-base">FleetLogix</span>
                 <span className="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                  LIVE
+                  {PRESENTATION_DEMO?'DEMO':'LIVE'}
                 </span>
               </div>
               <p className="text-xs text-slate-400">Enterprise Fleet Ops</p>

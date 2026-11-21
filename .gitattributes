@@ -10,3 +10,7 @@
 *.png binary
 *.jpg binary
 *.ttf binary
+
+*.webm binary
+*.step binary
+*.stp binary

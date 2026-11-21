@@ -1,4 +1,5 @@
-import { PI_LIVE } from './api';
+import { PI_LIVE, PRESENTATION_DEMO } from './api';
+import {demoSnapshot} from './presentationDemo';
 import { piStandard } from './piTelemetry';
 import { observePiSnapshot } from './piFreshness';
 import { apiUrl } from './api';
@@ -319,6 +320,16 @@ class Esp32SensorService {
   }
 
   private startBackgroundSync() {
+    if(PRESENTATION_DEMO) {
+      const tick=()=>{
+        const p=demoSnapshot();this.piPacket=observePiSnapshot(p);
+        Object.assign(this.state,{mode:'LABELED_DEMO',connectionState:p.transport_status,lastReceivedMs:Date.now(),lastReceivedIso:p.received_at,isStale:p.transport_status!=='connected',packetsReceived:p.sequence_id,deviceId:p.device_id,vehicleId:p.vehicle_id,ipAddress:'Synthetic fixture — no hardware'});
+        this.piAck={pi_last_ack_seq:p.sequence_id};this.piRelay={synthetic:true};
+        this.state.liveChartBuffer=[...this.state.liveChartBuffer.slice(-239),{timeLabel:new Date().toLocaleTimeString(),timestampMs:Date.now(),isoTimestamp:p.timestamp,...p.imu,...p.fuel,accel_x:null,accel_y:null,accel_z:null,level_percent:null,volume_litres:null,driving_state:'normal',is_simulated:true} as ImuChartPoint];
+        this.notify();
+      };
+      tick();this.pollTimer=setInterval(tick,250);return;
+    }
     // 1. Connect SSE stream for low-latency live updates when local server is running
     if (!PI_LIVE) this.connectSseStream();
 

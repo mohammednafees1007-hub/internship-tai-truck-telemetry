@@ -1,4 +1,4 @@
-import { PI_LIVE } from '../services/api';
+import { PI_LIVE, PRESENTATION_DEMO } from '../services/api';
 import React from 'react';
 import {
   Menu,
@@ -109,7 +109,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           id="global-hardware-connect-btn"
           onClick={onToggleHardware}
-          disabled={PI_LIVE || isHardwareConnecting}
+          disabled={PI_LIVE || PRESENTATION_DEMO || isHardwareConnecting}
           title={PI_LIVE ? "Pi bridge status — diagnostics in Advanced Settings" : isHardwareConnected ? "Disconnect SPDuino Hardware" : "Connect SPDuino Hardware (RFID + IMU)"}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all border shadow-lg active:scale-95 ${
             isHardwareConnected
@@ -121,7 +121,7 @@ export const Header: React.FC<HeaderProps> = ({
         >
           <Usb className={`w-3.5 h-3.5 ${isHardwareConnected ? 'text-emerald-400' : 'text-white'}`} />
           <span>
-            {isHardwareConnecting ? 'Connecting...' : isHardwareConnected ? (PI_LIVE ? 'Pi Bridge Online' : 'SPDuino Active') : PI_LIVE ? 'Pi Bridge Waiting' : 'Connect Hardware'}
+            {PRESENTATION_DEMO ? 'Synthetic only' : isHardwareConnecting ? 'Connecting...' : isHardwareConnected ? (PI_LIVE ? 'Pi Bridge Online' : 'SPDuino Active') : PI_LIVE ? 'Pi Bridge Waiting' : 'Connect Hardware'}
           </span>
         </button>
 

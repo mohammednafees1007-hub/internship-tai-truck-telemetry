@@ -1,4 +1,5 @@
-import { PI_LIVE } from './api';
+import { PI_LIVE, PRESENTATION_DEMO } from './api';
+import {demoSnapshot} from './presentationDemo';
 import { esp32SensorService } from './esp32SensorService';
 import { apiUrl } from './api';
 import { DriverMonitoringData, DriverMonitoringSettings } from '../types';
@@ -81,6 +82,7 @@ class DriverMonitoringService {
   }
 
   public async syncModelStatus(): Promise<void> {
+    if(PRESENTATION_DEMO) {this.syncPresentation();return;}
     if(PI_LIVE) { this.syncPi(); return; }
     try {
       const resp = await fetch(apiUrl('/api/model/status'));
@@ -109,6 +111,7 @@ class DriverMonitoringService {
   }
 
   public async toggleModel(enable?: boolean): Promise<boolean> {
+    if(PRESENTATION_DEMO) {this.syncPresentation();return this.data.isModelOnline;}
     if(PI_LIVE) { this.syncPi(); return this.data.isModelOnline; }
     const nextState = enable !== undefined ? enable : !this.data.isModelOnline;
     this.data.isModelOnline = nextState;
@@ -139,6 +142,11 @@ class DriverMonitoringService {
   }
 
   public start() {
+    if(PRESENTATION_DEMO) {
+      this.syncPresentation();
+      if(!this.intervalId)this.intervalId=setInterval(()=>this.syncPresentation(),250);
+      return;
+    }
     // Initial sync with backend
     this.syncModelStatus();
 
@@ -161,6 +169,7 @@ class DriverMonitoringService {
   }
 
   public setMode(mode: "DEMO" | "LAPTOP_WEBCAM" | "RASPBERRY_PI_LIVE") {
+    if(PRESENTATION_DEMO)return;
     if(PI_LIVE && mode!=='RASPBERRY_PI_LIVE') return;
     this.settings.mode = mode;
     this.data.inferenceMode = mode;
@@ -190,6 +199,12 @@ class DriverMonitoringService {
       this.data.perclos = 0;
     }
     
+    this.notify();
+  }
+
+  private syncPresentation() {
+    const p=demoSnapshot(),c=p.camera,v=c.results,online=p.transport_status==='connected';
+    Object.assign(this.data,{driverId:'DRV001',vehicleId:'veh-1',inferenceMode:'DEMO',isModelOnline:online,aiBackendStatus:online?'CONNECTED':'DISCONNECTED',cameraStatus:online?'CONNECTED':'DISCONNECTED',modelEngine:'SYNTHETIC EXPLANATION — NO AI INFERENCE',faceDetected:!!v,fatigueScore:v?.fatigue_score??null,fatigueState:v?.fatigue_state??'UNAVAILABLE',leftEye:v?.left_eye_status??'unknown',rightEye:v?.right_eye_status??'unknown',mouthState:v?.mouth_status??'unknown',yawnDetected:v?.mouth_status==='yawn',yawnDuration:null,yawnCount:v?.total_yawns??null,blinkRate:v?.blink_rate_bpm??null,perclos:null,headPose:v?.head_pose??{yaw:null,pitch:null,roll:null},timestamp:p.timestamp});
     this.notify();
   }
 

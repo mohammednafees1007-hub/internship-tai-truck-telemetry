@@ -1,31 +1,29 @@
-# One-click laptop demo
+# Guided local project startup
 
-On the configured laptop, double-click **Start-Truck-Tracking.bat on the Desktop**. The desktop file calls the installed runtime under `truck-laptop-setup/dashboard`; the repository copy of the same launcher is `apps/dashboard/Start-Truck-Tracking.bat`.
+On the configured Windows laptop, use the single Desktop file **Truck-Tracking.bat**. It starts the real dashboard on port 3000 and the independent demonstration on port 3001. Old Desktop Start/Stop variants were removed.
 
-1. Power the Pi with ESP32/IMU/ultrasonic/RFID and CSI camera connected as commissioned. Do not change wiring while powered.
-2. Turn on the hotspot/internet and join the laptop and Pi to the same reachable network for SSH setup. Galaxy is saved; its real connection is still pending an in-person test. The GPS phone may use its own mobile data.
-3. Wait for Pi boot, then double-click the Start batch file. It starts the laptop receiver and HTTPS tunnel, reconnects the pinned Pi host, starts/enables the four installed services, updates the bridge, and checks that real telemetry advances.
-4. Open the dashboard with the private password shown in `.private/ACCESS.md`. The launcher opens it and the private pairing page automatically.
-5. On the GPS phone scan the current QR, tap Pair, grant precise location/notifications, enable GPS, and press Start outdoors. Pairing does not start sharing. Stop sharing on the other phone; this is one GPS source.
+## Every presentation
 
-The temporary HTTPS address changes whenever the tunnel is restarted. Re-pair the phone each time it changes. Automatic remote phone permission/sharing is not available; the batch file cannot bypass Android controls. A verified stable hosted domain can remove repeated address changes later.
+1. With Pi power off, connect the camera ribbon. Connect the ESP32/sensors and power the Pi correctly.
+2. Turn on Galaxy or the same network used by the Pi. Connect the laptop and ensure internet works. A temporary HTTPS receiver is needed for mobile-data GPS and Pi upload.
+3. Double-click Truck-Tracking.bat. Read the startup guide and let it prepare the local servers/tunnel and Pi services.
+4. If Pi hostname discovery fails, enter its current address from the hotspot/router connected-device list. The known Pi SSH identity is verified; an unrelated host is refused.
+5. Put your face in the camera view, scan/remove/re-present the RFID card, and start Pi GPS Sender outdoors. If the tunnel changed, use the newly opened private pairing QR, Pair, then Start.
+6. Check each PASS/WAIT line. Select R to recheck. A reader being connected does not prove a card scan; camera JPEG does not prove a visible face; relay receipt is not a fresh Pi GPS measurement.
+7. The console closes when every check passes. If hardware is unavailable, choose D explicitly to use the independent demo; the launcher does not claim all checks passed.
 
-If hostname discovery fails after hotspot DHCP changes, the helper asks for the Pi address shown under hotspot Connected devices. Run `Start-Truck-Tracking.bat -PiHost 192.168.x.x` to specify the Pi address. The existing saved SSH host key must match; unknown Pi identities are rejected.
+Local sign-in information is in `.private/ACCESS.md`. Never include it in a screenshot or repository. The private pairing page contains a key; keep it private. Keep the laptop awake and connected during the presentation.
 
-The configured laptop uses a dedicated restricted SSH key in `.private/pi-demo-key`; it is protected locally and excluded from GitHub. The Pi user services are enabled and user lingering is enabled, so boot does not require opening a Pi desktop. A new laptop needs verified SSH trust and its own key/password setup; private files are deliberately not in the repository.
+## Stop
 
-The check prints sensor states, not location or private keys. It never substitutes fake readings. Hardware disconnected, initialization failure, GPS stale, or camera no-face/unavailable remain visible. The IMU has previously needed a full power cycle; no batch file can guarantee electrical reliability. Ultrasonic is uncalibrated distance, not fuel litres. “Sounds” was clarified by the user to mean the ultrasonic sensor; no buzzer was commissioned.
+Run the same file with `stop`, for example from a terminal: `Truck-Tracking.bat stop`. This stops the two laptop servers/tunnel and the four project Pi services, leaving Pi power on. Stop phone sharing through the app notification. Shut down the Pi OS separately before unplugging power.
 
-To stop: press Stop in the phone notification, then run **Stop-Truck-Tracking.bat**. It stops project services on the laptop and Pi but leaves the Pi powered on for the next start. See BATCH_LAUNCHERS.md. The task's final safe shutdown is recorded in FINAL_CHECK.md.
+## First time on another laptop
 
-## Launcher code
+Clone the private repository, install Node.js 24 and Python 3.11+, restore requirements, and run the scripts from `apps/dashboard`. `scripts/setup.ps1` restores Node dependencies, creates fresh local private keys only if .env is absent, builds the receiver and synthetic site, and obtains the tunnel binary. Set up the Pi SSH connection and verify its host fingerprint before saving a host key. The configured laptop's private SSH key/configs are not in GitHub. Install the bridge requirements in `.tools/demo-venv` and retain a correctly configured pinned Pi connection. The launcher deliberately reports missing prerequisites instead of weakening SSH verification.
 
-```bat
-@echo off
-setlocal
-cd /d "%~dp0"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\college-demo.ps1" %*
-pause
-```
+Private recorded face clips are restored locally, never from GitHub. The generic synthetic walkthrough is included at `releases/demo` and copied into local demo output as needed. The software does not automatically flash the ESP32 or install the phone APK.
 
-The complete work is in the committed `college-demo.ps1`, `pi_connection.py`, `sync-pi-demo.py`, and `check-demo.py` beside the launcher. No source dependency is only a link to another repository.
+## Developer checks
+
+From apps/dashboard run `npm test`, `npm run lint`, `npm run build` and `npm run build:synthetic`. For a read-only real hardware report use `powershell -File scripts/guided-start.ps1 -CheckOnly -NonInteractive -NoBrowser`. Exit 2 means pending checks, not success. No fake packets are injected to make acceptance pass.

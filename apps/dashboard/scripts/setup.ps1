@@ -27,4 +27,6 @@ if (-not (Test-Path .tools/cloudflared.exe)) {
     if ($actual -ne $asset.digest.Substring(7)) { throw 'Tunnel binary checksum mismatch' }
   }
 }
-Write-Host 'Setup complete. Run scripts/run.ps1. Private login details are in .private/ACCESS.md.'
+& node scripts/build-synthetic.mjs
+if ($LASTEXITCODE -ne 0) { throw 'Synthetic demonstration build failed.' }
+Write-Host 'Setup complete. Use Truck-Tracking.bat. Private login details are in .private/ACCESS.md.'

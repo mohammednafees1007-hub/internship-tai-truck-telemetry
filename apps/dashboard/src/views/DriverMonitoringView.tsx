@@ -1,4 +1,4 @@
-import { PI_LIVE } from '../services/api';
+import { PI_LIVE, PRESENTATION_DEMO } from '../services/api';
 import { fmt } from '../services/api';
 import React, { useState, useEffect, useCallback } from 'react';
 import { 
@@ -129,7 +129,7 @@ export const DriverMonitoringView: React.FC<DriverMonitoringViewProps> = ({
 
     return () => {
       unsubscribe();
-      driverMonitoringService.stop();
+      if(!PRESENTATION_DEMO)driverMonitoringService.stop();
     };
   }, [drivers, vehicles, onTriggerAlert]);
 
@@ -232,6 +232,7 @@ export const DriverMonitoringView: React.FC<DriverMonitoringViewProps> = ({
              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Inference Mode</span>
              <select 
                value={monitoringData.inferenceMode}
+               disabled={PRESENTATION_DEMO}
                onChange={(e) => handleModeChange(e.target.value as any)}
                className="bg-slate-800 border border-slate-700 text-white text-xs font-bold rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
              >
@@ -248,7 +249,7 @@ export const DriverMonitoringView: React.FC<DriverMonitoringViewProps> = ({
             <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{PI_LIVE ? 'Pi camera status' : 'Model Power'}</span>
             <button
               onClick={handleToggleModel}
-              disabled={PI_LIVE || isTogglingModel}
+              disabled={PI_LIVE || PRESENTATION_DEMO || isTogglingModel}
               className={`flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl border text-xs font-bold transition-all shadow-md group ${
                 isModelOnline
                   ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 shadow-emerald-950/30'
@@ -288,7 +289,7 @@ export const DriverMonitoringView: React.FC<DriverMonitoringViewProps> = ({
           </div>
           <button
             onClick={handleToggleModel}
-            disabled={PI_LIVE || isTogglingModel}
+            disabled={PI_LIVE || PRESENTATION_DEMO || isTogglingModel}
             className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-emerald-600/30 shrink-0"
           >
             <Power className="w-3.5 h-3.5" />
@@ -397,7 +398,7 @@ export const DriverMonitoringView: React.FC<DriverMonitoringViewProps> = ({
           </div>
 
           {/* Demo Simulation Controls */}
-          <div hidden={PI_LIVE} className="p-5 bg-slate-900/90 rounded-2xl border border-slate-800 shadow-xl space-y-4">
+          <div hidden={PI_LIVE || PRESENTATION_DEMO} className="p-5 bg-slate-900/90 rounded-2xl border border-slate-800 shadow-xl space-y-4">
              <div className="flex items-center justify-between">
                 <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
                   <Zap className="w-4 h-4 text-blue-400" />

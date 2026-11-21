@@ -1,0 +1,117 @@
+{
+  "01_Tank_500mL": {
+    "size_mm": [
+      108.0,
+      109.65,
+      67.5
+    ],
+    "watertight_mesh": true,
+    "winding_consistent": true,
+    "components": 1,
+    "volume_mm3": 167357.76,
+    "a1_fits": true
+  },
+  "02_Lower_Mast": {
+    "size_mm": [
+      16.0,
+      210.0,
+      10.0
+    ],
+    "watertight_mesh": true,
+    "winding_consistent": true,
+    "components": 1,
+    "volume_mm3": 30648.089,
+    "a1_fits": true
+  },
+  "03_Upper_Mast": {
+    "size_mm": [
+      16.0,
+      220.0,
+      10.0
+    ],
+    "watertight_mesh": true,
+    "winding_consistent": true,
+    "components": 1,
+    "volume_mm3": 31785.381,
+    "a1_fits": true
+  },
+  "04_Adjustable_Probe_Holder": {
+    "size_mm": [
+      60.0,
+      47.0,
+      71.0
+    ],
+    "watertight_mesh": true,
+    "winding_consistent": true,
+    "components": 1,
+    "volume_mm3": 37202.752,
+    "a1_fits": true
+  },
+  "05_Socket_Fit_Test": {
+    "size_mm": [
+      26.0,
+      20.0,
+      18.0
+    ],
+    "watertight_mesh": true,
+    "winding_consistent": true,
+    "components": 1,
+    "volume_mm3": 6720.6,
+    "a1_fits": true
+  },
+  "06_Mast_Fit_Test": {
+    "size_mm": [
+      16.0,
+      10.0,
+      25.0
+    ],
+    "watertight_mesh": true,
+    "winding_consistent": true,
+    "components": 1,
+    "volume_mm3": 4000.0,
+    "a1_fits": true
+  },
+  "assembly_clearances": {
+    "liquid_cavity_solid_intrusion_mm3": 0.0,
+    "pair_interference_mm3": {
+      "tank_lower": 0.0,
+      "tank_upper": 0.0,
+      "tank_holder": 0.0,
+      "lower_upper": 0.0,
+      "lower_holder": 0.0,
+      "upper_holder": 0.0
+    }
+  },
+  "design": {
+    "units": "mm",
+    "outer_tank_body_mm": [
+      108,
+      88,
+      67.5
+    ],
+    "cavity_mm": [
+      100,
+      80,
+      62.5
+    ],
+    "brim_capacity_mL": 500,
+    "recommended_working_fill_mL": 400,
+    "wall_mm": 4,
+    "floor_mm": 5,
+    "graduations_mL": [
+      100,
+      200,
+      300,
+      400
+    ],
+    "nominal_probe_face_z_mm": 389,
+    "nominal_full_water_z_mm": 67.5,
+    "nominal_full_clearance_mm": 321.5,
+    "probe_diameter_assumption_mm": [
+      15,
+      30
+    ],
+    "physical_fit_verified": false,
+    "printed_leak_test_passed": false
+  }
+}

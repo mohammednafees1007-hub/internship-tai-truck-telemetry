@@ -10,7 +10,7 @@ for n in sorted(files):
  index.append(f'| [{n}](../{n.replace(" ","%20")}) | {group} |')
 index.append('| [docs/SOURCE_MANIFEST.json](SOURCE_MANIFEST.json) | Package checksums (excludes itself) |')
 (repo/'docs/FILE_INDEX.md').write_text('\n'.join(index)+'\n',encoding='utf-8')
-binary={'.apk','.onnx','.pth','.rknn','.png','.jpg','.jpeg','.ttf','.stl','.zip','.gif','.ico','.pdf'}
+binary={'.apk','.onnx','.pth','.rknn','.png','.jpg','.jpeg','.ttf','.stl','.zip','.gif','.ico','.pdf','.webm','.step','.stp'}
 manifest={}
 for n in files:
  p=repo/n;data=p.read_bytes();manifest[n]=hashlib.sha256(data if p.suffix.lower() in binary else data.replace(b'\r\n',b'\n')).hexdigest()

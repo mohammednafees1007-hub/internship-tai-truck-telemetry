@@ -1,6 +1,6 @@
 # TAI internship equipment-health implementation plan
 
-Start with a typed source contract and an executable test fixture for one vehicle. The [requirements and source audit](INTERNSHIP_REQUIREMENTS.md) defines the inputs, reporting behaviour and acceptance criteria. Everything below is proposed for implementation after the setup and audit.
+The equipment-health evaluator and ten-vehicle fleet are available in the isolated synthetic dashboard. See the [requirements and source audit](INTERNSHIP_REQUIREMENTS.md) for the inputs, reporting behaviour and acceptance criteria.
 
 ## 1. Define the input and policy contract
 
@@ -20,7 +20,7 @@ Proposed starting values for a reproducible demonstration. These are adjustable 
 | Example GPS diagnostic freshness | A diagnostic collected within the last 2 min, while the tracker is reachable. For one demo rule, fewer than 4 satellites used supports investigating reception if positions are stale. |
 | Gap trend | Compare two adjacent 60 min windows with at least 45 eligible reporting minutes each. Flag at least 3 new-window episodes, an increase of at least 2 episodes per eligible hour and at least twice the baseline rate when the baseline is nonzero. |
 
-**First implementation step.** Add the TypeScript observation types and policy validation, then define V01 with timestamped healthy tracker/GPS/CAN/sensor observations. Add an automated contract test proving that an absent observation for an unconfigured source stays distinct from a missing configured source, and that source and receipt times survive validation separately. Finish that step before expanding the fixtures or adding dashboard UI.
+**Step 1 implementation.** The [TypeScript contract](../apps/dashboard/src/services/equipmentHealth/contract.ts) and [version 1 demo policy and V01 fixture](../apps/dashboard/src/services/equipmentHealth/demoFixture.ts) keep measurement time and receipt time separate. The demo tracker uses its active cadence during ignition-off until sleep is observed. When the vehicle mode is unknown, the tracker uses the slower cadence and downstream reporting expectations are unobservable. The RFID reader has a periodic readiness signal and emits card scans only when a card is presented. Run `npm test` in `apps/dashboard` to check the fixture, policy validation and freshness boundaries.
 
 ## 2. Expand the deterministic test fleet
 
@@ -66,5 +66,28 @@ Expose the same results in a synthetic Equipment Health view in the existing Rea
 
 ## 6. Verify the worked example
 
-- Test every vehicle's expected overall and per-source states, cause/evidence behaviour and early-warning results. Cover threshold equality, missing vs stale, mode transitions and wake grace, unconfigured sources, required-source uncertainty, old or duplicate arrivals, tracker dependency, several simultaneous faults, zero-baseline gaps, cross-window gaps and insufficient trend coverage.
-- Run the dashboard tests, type check and both builds. Check the synthetic view with the fixed scenario clock. Record actual versus expected outputs and give the reproducible local demo command. Keep current live routes and dashboard operation covered by the existing regression tests.
+From `apps/dashboard` with the locked dependencies installed:
+
+```powershell
+npm test
+npm run lint
+npm run build:synthetic
+node scripts/synthetic-server.cjs
+```
+
+Open [Equipment Health](http://localhost:3001/truck-tracking/?view=equipment-health), or choose Equipment Health in the synthetic dashboard navigation. The report evaluates the fixtures at **08 Dec 2026, 09:00:00 UTC**. Select a vehicle to see its most recent valid source reports and expand findings for evidence and technician checks. The `[baseline, recent]` trend windows are half-open. Gap onset uses the source's stale limit, and a report arriving exactly at the limit prevents a zero-length gap episode. After supported tracker recovery or a wake grace period, the downstream source gets a fresh eligible reporting window. The report uses the last validated source timestamp for measurements and the collector timestamp for tracker heartbeats.
+
+| Vehicle | Expected overall | Actual and observed focus |
+| --- | --- | --- |
+| V01 | Healthy | Healthy. All installed sources current. Camera unconfigured. |
+| V02 | Critical | Critical. One tracker incident. Dependent channels unobservable with retained last reports. |
+| V03 | Needs Attention | Needs Attention. Tracker and CAN current. GPS stale with two satellites supporting a possible reception issue. |
+| V04 | Needs Attention | Needs Attention. CAN missing while GPS and tracker are current. Cause unknown. |
+| V05 | Needs Attention | Needs Attention. Probe error supported by three separate echo timeouts. Other sources current. |
+| V06 | Needs Attention | Needs Attention. Probe current. Gap episodes increased from one to four over equal eligible hours. |
+| V07 | Critical | Critical. Tracker current. GPS stale and required CAN past its critical threshold. |
+| V08 | Needs Attention | Needs Attention. GPS missing. Cause unknown. |
+| V09 | Healthy | Healthy. Sleeping tracker still current. The other configured sources are expected to be quiet. |
+| V10 | Needs Attention | Needs Attention. Probe readings of 90, 94 and 98 cm exceed the demo limit. Cause unknown. |
+
+The [evaluator tests](../apps/dashboard/tests/equipmentHealth.test.ts) check all ten vehicle results, the exact critical boundary, wake grace, a tracker outage, a buffered duplicate, a report received after the evaluation, invalid readings, stale diagnostics, zero-baseline gaps, cross-window episodes and insufficient coverage. The build keeps the equipment-health page in the synthetic frontend and the existing receiver tests cover the live service. Thresholds are configurable test assumptions and await validation on actual equipment.

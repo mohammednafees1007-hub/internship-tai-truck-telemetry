@@ -7,6 +7,7 @@ Every included source, guide and release artifact is linked below. See the root 
 | [.gitattributes](../.gitattributes) | Repository documentation/configuration |
 | [.github/workflows/checks.yml](../.github/workflows/checks.yml) | .github/workflows |
 | [.gitignore](../.gitignore) | Repository documentation/configuration |
+| [INTERNSHIP_PLAN.md](../INTERNSHIP_PLAN.md) | Repository documentation/configuration |
 | [README.md](../README.md) | Repository documentation/configuration |
 | [SYSTEM_DEFINITION.md](../SYSTEM_DEFINITION.md) | Repository documentation/configuration |
 | [Start-Integrated-Truck-Telemetry.bat](../Start-Integrated-Truck-Telemetry.bat) | Repository documentation/configuration |
@@ -86,6 +87,10 @@ Every included source, guide and release artifact is linked below. See the root 
 | [apps/dashboard/src/services/clientVisionEngine.ts](../apps/dashboard/src/services/clientVisionEngine.ts) | apps/dashboard |
 | [apps/dashboard/src/services/demoRecording.ts](../apps/dashboard/src/services/demoRecording.ts) | apps/dashboard |
 | [apps/dashboard/src/services/driverMonitoring.ts](../apps/dashboard/src/services/driverMonitoring.ts) | apps/dashboard |
+| [apps/dashboard/src/services/equipmentHealth/contract.ts](../apps/dashboard/src/services/equipmentHealth/contract.ts) | apps/dashboard |
+| [apps/dashboard/src/services/equipmentHealth/demoFixture.ts](../apps/dashboard/src/services/equipmentHealth/demoFixture.ts) | apps/dashboard |
+| [apps/dashboard/src/services/equipmentHealth/evaluate.ts](../apps/dashboard/src/services/equipmentHealth/evaluate.ts) | apps/dashboard |
+| [apps/dashboard/src/services/equipmentHealth/timeline.ts](../apps/dashboard/src/services/equipmentHealth/timeline.ts) | apps/dashboard |
 | [apps/dashboard/src/services/esp32SensorService.ts](../apps/dashboard/src/services/esp32SensorService.ts) | apps/dashboard |
 | [apps/dashboard/src/services/imuSpeedController.ts](../apps/dashboard/src/services/imuSpeedController.ts) | apps/dashboard |
 | [apps/dashboard/src/services/liveProcessing.ts](../apps/dashboard/src/services/liveProcessing.ts) | apps/dashboard |
@@ -100,6 +105,7 @@ Every included source, guide and release artifact is linked below. See the root 
 | [apps/dashboard/src/views/AdvancedSettingsView.tsx](../apps/dashboard/src/views/AdvancedSettingsView.tsx) | apps/dashboard |
 | [apps/dashboard/src/views/DriverMonitoringView.tsx](../apps/dashboard/src/views/DriverMonitoringView.tsx) | apps/dashboard |
 | [apps/dashboard/src/views/DriversView.tsx](../apps/dashboard/src/views/DriversView.tsx) | apps/dashboard |
+| [apps/dashboard/src/views/EquipmentHealthView.tsx](../apps/dashboard/src/views/EquipmentHealthView.tsx) | apps/dashboard |
 | [apps/dashboard/src/views/FleetView.tsx](../apps/dashboard/src/views/FleetView.tsx) | apps/dashboard |
 | [apps/dashboard/src/views/FuelView.tsx](../apps/dashboard/src/views/FuelView.tsx) | apps/dashboard |
 | [apps/dashboard/src/views/GeofencingView.tsx](../apps/dashboard/src/views/GeofencingView.tsx) | apps/dashboard |
@@ -113,6 +119,8 @@ Every included source, guide and release artifact is linked below. See the root 
 | [apps/dashboard/src/views/VehicleSensorsView.tsx](../apps/dashboard/src/views/VehicleSensorsView.tsx) | apps/dashboard |
 | [apps/dashboard/src/vite-env.d.ts](../apps/dashboard/src/vite-env.d.ts) | apps/dashboard |
 | [apps/dashboard/tests/demoRecording.test.ts](../apps/dashboard/tests/demoRecording.test.ts) | apps/dashboard |
+| [apps/dashboard/tests/equipmentHealth.test.ts](../apps/dashboard/tests/equipmentHealth.test.ts) | apps/dashboard |
+| [apps/dashboard/tests/equipmentHealthContract.test.ts](../apps/dashboard/tests/equipmentHealthContract.test.ts) | apps/dashboard |
 | [apps/dashboard/tests/fixtures.ts](../apps/dashboard/tests/fixtures.ts) | apps/dashboard |
 | [apps/dashboard/tests/orientation.test.ts](../apps/dashboard/tests/orientation.test.ts) | apps/dashboard |
 | [apps/dashboard/tests/piFreshness.test.ts](../apps/dashboard/tests/piFreshness.test.ts) | apps/dashboard |
@@ -388,6 +396,8 @@ Every included source, guide and release artifact is linked below. See the root 
 | [docs/FILE_INDEX.md](../docs/FILE_INDEX.md) | docs/FILE_INDEX.md |
 | [docs/FINAL_CHECK.md](../docs/FINAL_CHECK.md) | docs/FINAL_CHECK.md |
 | [docs/FINAL_SOURCE_AUDIT.json](../docs/FINAL_SOURCE_AUDIT.json) | docs/FINAL_SOURCE_AUDIT.json |
+| [docs/IMPLEMENTATION_PLAN.md](../docs/IMPLEMENTATION_PLAN.md) | docs/IMPLEMENTATION_PLAN.md |
+| [docs/INTERNSHIP_REQUIREMENTS.md](../docs/INTERNSHIP_REQUIREMENTS.md) | docs/INTERNSHIP_REQUIREMENTS.md |
 | [docs/PI_AGENT_HANDOFF.md](../docs/PI_AGENT_HANDOFF.md) | docs/PI_AGENT_HANDOFF.md |
 | [docs/PI_CHATGPT_UPDATE_PROMPT.md](../docs/PI_CHATGPT_UPDATE_PROMPT.md) | docs/PI_CHATGPT_UPDATE_PROMPT.md |
 | [docs/PI_REFRESH_PROMPT.md](../docs/PI_REFRESH_PROMPT.md) | docs/PI_REFRESH_PROMPT.md |

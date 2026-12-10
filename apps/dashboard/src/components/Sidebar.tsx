@@ -190,6 +190,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </button>
             );
           })}
+          {PRESENTATION_DEMO && <a href={`${import.meta.env.BASE_URL}?view=equipment-health`}
+            className="flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white">
+            <ShieldCheck aria-hidden="true" className="w-4.5 h-4.5 text-slate-400" /> Equipment Health
+          </a>}
         </div>
 
         {/* Fleet health status card in footer */}

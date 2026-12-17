@@ -1,81 +1,10 @@
-# TAI internship equipment-health implementation plan
+# Equipment health implementation and validation
 
-The equipment-health evaluator and ten-vehicle fleet are available in the isolated synthetic dashboard. See the [requirements and source audit](INTERNSHIP_REQUIREMENTS.md) for the inputs, reporting behaviour and acceptance criteria.
+[Run the demo](../README.md) · [Assignment and source audit](INTERNSHIP_REQUIREMENTS.md) · [Project brief](Equipment-Health-Brief.pdf)
 
-## 1. Define the input and policy contract
+## Scenario results
 
-- Use TypeScript in the dashboard app. Define vehicle and source IDs, source kind, installation status, reporting policy and dependency on a tracker or another observation path. Model `ignition on`, `ignition off`, `sleeping` and `unknown` as explicit context, with timestamped mode changes, wake grace and per-mode expectations. Support periodic measurements and event-driven devices with their own readiness signal.
-- Separate tracker heartbeat, source measurement, device-health/diagnostic and operating-mode observations. Give each observation a timestamp, receipt time, optional boot/sequence identity, typed value, units and provenance. Distinguish absent observations, bad measurements and explicit device errors. Use stable fake identifiers and an injected UTC evaluation clock.
-- Keep policy in one versioned test configuration. Validate units, ranges, cadence, eligible operating modes, age-limit ordering, coverage and missing required settings. Preserve provenance in computed evidence and demo output.
-
-Proposed starting values for a reproducible demonstration. These are adjustable test settings and require calibration before field use.
-
-| Setting | Proposed demo value |
-| --- | --- |
-| Expected periodic reporting while active | Every 60 s unless a source or mode overrides it. |
-| Stale or missing threshold | At `>= 3 min` of expected silence. Stale has a previously valid sample. Missing has none since tracking was enabled, and starts after the first expected reporting period and any grace. |
-| Wake grace and sleeping tracker | 2 min grace on wake. A sleeping tracker in the sample policy still sends a heartbeat every 5 min, with stale at 15 min and Critical at 30 min. Other policies may explicitly permit silence in sleep. |
-| Critical loss | At `>= 10 min` of active-mode loss on the required tracker or a source individually configured as critical on prolonged loss. Confirmed configured-off periods stop or reset the relevant expectation timer according to the policy. |
-| Example abnormal value | Three consecutive distinct fresh probe samples outside a fixture range of `5–80 cm`. Endpoints are included in range. An explicit source error follows its own rule. |
-| Example GPS diagnostic freshness | A diagnostic collected within the last 2 min, while the tracker is reachable. For one demo rule, fewer than 4 satellites used supports investigating reception if positions are stale. |
-| Gap trend | Compare two adjacent 60 min windows with at least 45 eligible reporting minutes each. Flag at least 3 new-window episodes, an increase of at least 2 episodes per eligible hour and at least twice the baseline rate when the baseline is nonzero. |
-
-**Step 1 implementation.** The [TypeScript contract](../apps/dashboard/src/services/equipmentHealth/contract.ts) and [version 1 demo policy and V01 fixture](../apps/dashboard/src/services/equipmentHealth/demoFixture.ts) keep measurement time and receipt time separate. The demo tracker uses its active cadence during ignition-off until sleep is observed. When the vehicle mode is unknown, the tracker uses the slower cadence and downstream reporting expectations are unobservable. The RFID reader has a periodic readiness signal and emits card scans only when a card is presented. Run `npm test` in `apps/dashboard` to check the fixture, policy validation and freshness boundaries.
-
-## 2. Expand the deterministic test fleet
-
-Keep the first eight scenarios in the [original plan](../INTERNSHIP_PLAN.md) and add dedicated sleep and abnormal-value cases. Document expected states and sample evidence for all ten. Evaluate a fixed as-of timestamp so results reproduce across machines.
-
-| Vehicle | Fixture coverage | Expected overall status |
-| --- | --- | --- |
-| V01 | All expected data current, optional RFID or camera unconfigured. | Healthy |
-| V02 | Tracker overdue past its critical limit. GPS, CAN and a probe use that path. Their current conditions are unobservable, with their last observations still visible. | Critical |
-| V03 | Tracker and CAN current, GPS position stale, recent satellite diagnostic below threshold. | Needs Attention |
-| V04 | Tracker and GPS current. Configured CAN has never reported during eligible active time and is beyond the missing threshold. | Needs Attention |
-| V05 | One configured probe reports an explicit error. IMU, GPS and CAN remain healthy. | Needs Attention |
-| V06 | A sensor is reporting normally at the evaluation time. Comparable earlier windows contain 1 and 4 separate gaps. | Needs Attention |
-| V07 | Tracker is online while GPS and a required CAN source have a prolonged outage. CAN is configured to escalate. | Critical |
-| V08 | GPS missing while expected. No usable diagnostic points to a cause. Show **Cause unknown**. | Needs Attention |
-| V09 | Fresh sleeping-mode tracker heartbeat; expected CAN and probe silence, event-driven RFID without recent scans. | Healthy |
-| V10 | Fresh probe samples repeatedly exceed the fixture range without an explicit error; other sources remain healthy. | Needs Attention |
-
-## 3. Implement source evaluation and severity
-
-- Evaluate the tracker from its heartbeat first. Evaluate installed sources against their own current expectations and observation paths. Expose `OK`, `Stale`, `Missing`, `Error`, `Abnormal`, `Expected silence`, `Unobservable` and `Not configured`, with any uncertainty in the explanation. An undelivered observation after a shared outage is unobservable through that path. Preserve independently received information and time-stamp prior incidents without treating them as new failures.
-- Use source time for measurement freshness and collector receipt time for connectivity. Ignore duplicates and avoid regressing the latest valid measurement when older data arrives. Freeze the applicable clock at the deterministic as-of time. In unknown mode, apply the explicit fallback reporting policy or show unobservable when the policy cannot establish an expectation. Loss of observability for a required source needs attention unless subsumed by a parent outage.
-- Compute overall status by taking the highest active severity. Use **Critical** for a configured critical rule such as prolonged loss of the required tracker or required CAN. Use **Needs Attention** for actionable stale/missing data, errors, abnormal values, required observability gaps or early warnings without a critical condition. Use **Healthy** when all currently observable, expected sources are clear and remaining sources are legitimately quiet or unconfigured. Severity describes monitoring priority.
-
-## 4. Attach evidence and technician checks
-
-Return structured findings with source, status, severity, problem, evidence timestamp/value/unit, possible cause, suggested next check and provenance. Examples for acceptance:
-
-| Problem and evidence | Possible cause | Technician's next check |
-| --- | --- | --- |
-| Tracker current, GPS fix stale and only 2 satellites used in a recent independent diagnostic | Poor sky view or a GNSS antenna-path problem | Try an open-sky fix and verify the receiver or antenna mounting. Inspect cable/connector if this unit has an external antenna. |
-| Probe gives three explicit echo-timeout errors and the tracker and IMU remain current | Problem localized to the probe installation or its connection | Check physical probe placement, power and connector, then test echo against a known target. |
-| No CAN frames while expected and the tracker is current, with no other CAN diagnostics | Cause unknown | Verify CAN assignment and ignition context, then check for frames and adapter errors at the tracker. |
-| Tracker heartbeat missing beyond its active limit, with no independent power or network observation | Cause unknown | Check tracker power, then connectivity and local logs. |
-
-For missing GPS without quality measurements and out-of-range readings without corroboration, show **Cause unknown** with the specific diagnostic check most likely to resolve the uncertainty. Avoid inferring a sensor or wiring fault solely from a threshold breach. Record the evidence for the symptom even where no cause is suggested.
-
-## 5. Add and display early warnings
-
-Start a gap episode when eligible silence first reaches the configured gap duration. End it on the next distinct, timely measurement or when the expectation stops. Count each episode once in the half-open UTC window containing its onset. Do not count an ongoing episode again in the next window. Compare episode rates per eligible hour, excluding planned silence, startup grace, downstream tracker-outage time and intervals with unknown expectations. Require minimum coverage and report counts, eligible observation time, threshold and boundaries. This warning can stay visible after a source recovers. Its evidence supports worsening continuity. A proposed cause still requires additional diagnostics.
-
-Expose the same results in a synthetic Equipment Health view in the existing React demo. Display overall vehicle status and one row per configured source, with expandable findings for evidence and technician checks. Make the simulation label visible at the fleet and evidence level. Preserve the isolated synthetic server and keep fixture traffic away from the live receiver. Build from the committed fixtures so the example needs no hardware, tunnel, new backend service or external telemetry source. [Existing demo entry point](../apps/dashboard/LOCAL_DEMOS.md)
-
-## 6. Verify the worked example
-
-From `apps/dashboard` with the locked dependencies installed:
-
-```powershell
-npm test
-npm run lint
-npm run build:synthetic
-node scripts/synthetic-server.cjs
-```
-
-Open [Equipment Health](http://localhost:3001/truck-tracking/?view=equipment-health), or choose Equipment Health in the synthetic dashboard navigation. The report evaluates the fixtures at **08 Dec 2026, 09:00:00 UTC**. Select a vehicle to see its most recent valid source reports and expand findings for evidence and technician checks. The `[baseline, recent]` trend windows are half-open. Gap onset uses the source's stale limit, and a report arriving exactly at the limit prevents a zero-length gap episode. After supported tracker recovery or a wake grace period, the downstream source gets a fresh eligible reporting window. The report uses the last validated source timestamp for measurements and the collector timestamp for tracker heartbeats.
+The same ten histories run in the offline report and the synthetic dashboard. The clock stays at **8 December 2026, 09:00:00 UTC**. The scenario test checks each overall result and every source state. All ten cases matched, giving **2 Healthy, 6 Needs Attention and 2 Critical**.
 
 | Vehicle | Expected overall | Actual and observed focus |
 | --- | --- | --- |
@@ -90,4 +19,68 @@ Open [Equipment Health](http://localhost:3001/truck-tracking/?view=equipment-hea
 | V09 | Healthy | Healthy. Sleeping tracker still current. The other configured sources are expected to be quiet. |
 | V10 | Needs Attention | Needs Attention. Probe readings of 90, 94 and 98 cm exceed the demo limit. Cause unknown. |
 
-The [evaluator tests](../apps/dashboard/tests/equipmentHealth.test.ts) check all ten vehicle results, the exact critical boundary, wake grace, a tracker outage, a buffered duplicate, a report received after the evaluation, invalid readings, stale diagnostics, zero-baseline gaps, cross-window episodes and insufficient coverage. The build keeps the equipment-health page in the synthetic frontend and the existing receiver tests cover the live service. Thresholds are configurable test assumptions and await validation on actual equipment.
+## From readings to a decision
+
+| Step | What the code does | Implementation |
+| --- | --- | --- |
+| 1. Define the inputs | Each test vehicle has an equipment list, a reporting policy, operating modes and timestamped observations. Every observation records its origin. | [Demo data](../apps/dashboard/src/services/equipmentHealth/demoFixture.ts) |
+| 2. Validate | Check source types, installation, tracker dependencies, units, ranges and timing limits. | [Contract](../apps/dashboard/src/services/equipmentHealth/contract.ts) |
+| 3. Calculate eligible time | Ignore duplicates and observations unavailable at the evaluation time. Account for sleep, wake grace and the availability of the parent tracker. | [Timeline](../apps/dashboard/src/services/equipmentHealth/timeline.ts) |
+| 4. Evaluate | Check the tracker first, then each source. Attach evidence, a possible cause when supported, and a technician check. The most severe finding sets the vehicle status. | [Evaluator](../apps/dashboard/src/services/equipmentHealth/evaluate.ts) |
+| 5. Present | Filter vehicles and expand a finding to inspect evidence, timestamps, units and last valid reports. | [React view](../apps/dashboard/src/views/EquipmentHealthView.tsx) |
+
+**V03 illustrates why two clocks matter.** The last tracker heartbeat arrived at 08:59:50 UTC. The GPS receiver measured its last position at 08:54:58. A late upload cannot make that position current. A separate diagnostic at 08:59:34 reported two satellites. The suggested check is to try an open-sky fix and inspect the antenna connection. V08 has no comparable diagnostic, so the report says **Cause unknown**.
+
+**V02 and V07 illustrate the role of the tracker.** V02 lost its shared connection. Five downstream devices become unobservable and retain their last valid reports. V07 still has a working tracker, so prolonged CAN loss and stale GPS generate separate findings. The CAN rule sets the overall priority to Critical.
+
+## Reporting policy
+
+These are adjustable test settings. The live prototype has separate timing rules. The fleet thresholds require validation against real reporting schedules before field use.
+
+| Setting | Demo value |
+| --- | --- |
+| Expected periodic reporting while active | Every 60 s unless a source or mode overrides it. |
+| Stale or missing threshold | At `>= 3 min` of expected silence. Stale has a previously valid sample. Missing means no valid report since monitoring began. The timer starts after any grace period. |
+| Wake grace and sleeping tracker | 2 min grace on wake. A sleeping tracker in the sample policy still sends a heartbeat every 5 min, with stale at 15 min and Critical at 30 min. Other policies may explicitly permit silence in sleep. |
+| Critical loss | At `>= 10 min` of active-mode loss on the required tracker or a source individually configured as critical on prolonged loss. A new reporting window starts after expected silence ends. |
+| Example abnormal value | Three consecutive distinct fresh probe samples outside a fixture range of `5–80 cm`. Endpoints are included in range. An explicit source error follows its own rule. |
+| Example GPS diagnostic freshness | A diagnostic collected within the last 2 min, while the tracker is reachable. For one demo rule, fewer than 4 satellites used supports investigating reception if positions are stale. |
+| Gap trend | Compare two adjacent 60 min windows with at least 45 eligible reporting minutes each. Flag at least 3 new-window episodes, an increase of at least 2 episodes per eligible hour and at least twice the baseline rate when the baseline is nonzero. |
+
+The active tracker continues at the same rate with ignition off until sleep is observed. When mode is unknown, the tracker uses the slower schedule and downstream expectations are unobservable. During confirmed sleep the demo permits silent downstream devices. A card reader reports readiness independently of card scans. An uninstalled camera is **Not configured**.
+
+**Healthy** means there are no active findings. **Needs Attention** covers an incident or early warning without a critical finding. **Critical** requires an explicit escalation rule. These labels describe monitoring priority. They cannot establish vehicle safety or confirm a failed component.
+
+## Counting gaps
+
+One episode starts when an expected report is overdue. A valid report arriving exactly at the deadline prevents a zero-duration gap. Count the start once, even when a gap continues into the next window. Only include time when reporting was expected and observable. Divide the episode count by eligible hours before comparing rates.
+
+| V06 window in UTC | Eligible minutes | Starts in UTC | Gaps per eligible hour |
+| --- | ---: | --- | ---: |
+| 07:00 to 08:00 | 60 | 07:20:58 | 1 |
+| 08:00 to 09:00 | 60 | 08:08:58, 08:20:58, 08:32:58, 08:44:58 | 4 |
+
+Each interval includes its start and excludes its end. V06 passes all warning thresholds. Its latest distance reading is just 14 seconds old, so the probe is **OK** while the vehicle still **Needs Attention**. The next step is to compare probe and tracker logs at those five times.
+
+## Verification
+
+From `apps/dashboard` with Node.js 24 and npm, run the following checks.
+
+```sh
+npm ci
+npm run test:health
+npm run lint
+npm run build:review
+```
+
+Open `output/Equipment-Health.html`. The 15 focused tests cover [vehicle results and gap calculations](../apps/dashboard/tests/equipmentHealth.test.ts) and [policy and input validation](../apps/dashboard/tests/equipmentHealthContract.test.ts). They include buffered data, duplicate identities, the exact critical boundary, insufficient history, sleep and wake grace.
+
+The [full workflow](../.github/workflows/checks.yml) also runs the rest of the dashboard suite, builds both dashboard modes, checks the separate Pi dashboard and runs Python tests. Local verification covered 34 dashboard tests including the 15 above, 10 bridge tests and 5 startup tests. The larger dashboard builds emit bundle-size warnings. This verification uses simulated or test inputs. No vehicle, phone or Pi needs to be connected.
+
+## Rebuild the review ZIP
+
+From the repository root, run `python scripts/package-review.py` with Python 3.11+, Node.js 24, npm and internet access. The [packaging script](../scripts/package-review.py) copies an explicit set of source files into a temporary folder, retains the dashboard’s locked dependencies, runs the focused tests and type check, and builds the offline report. It writes [Equipment-Health-Review.zip](../releases/Equipment-Health-Review.zip?raw=true) after these checks pass.
+
+Extract the ZIP into a fresh folder. Open `Equipment-Health.html` offline and compare V02, V03 and V06 with the results above. To reproduce the build, run `npm ci`, `npm test` and `npm run build:review` in the extracted `source` folder.
+
+When updating a release, check the brief and screenshot against the current scenarios. Stage the intended files, run `python scripts/update-package-manifest.py`, stage the regenerated index and manifest, then run `python scripts/verify-package.py`.

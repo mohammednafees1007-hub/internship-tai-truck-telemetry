@@ -1,4 +1,8 @@
-# Two local project demonstrations
+# Local project demonstrations
+
+## TAI equipment health monitor
+
+[Open the offline review package or build it from source](../../README.md). For the integrated synthetic view, run `npm ci`, `npm run build:synthetic` and `node scripts/synthetic-server.cjs` from `apps/dashboard`, then open [Equipment Health](http://127.0.0.1:3001/truck-tracking/?view=equipment-health). The ten simulated vehicles use a fixed evaluation time. The replay controls and video below belong to the earlier prototype.
 
 ## Real hardware dashboard
 

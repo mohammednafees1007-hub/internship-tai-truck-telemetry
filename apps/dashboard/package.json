@@ -1,5 +1,5 @@
 {
-  "name": "react-example",
+  "name": "tai-truck-telemetry",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -10,6 +10,8 @@
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
+    "test:health": "tsx --test tests/equipmentHealth.test.ts tests/equipmentHealthContract.test.ts",
+    "build:review": "node review/build.mjs",
     "build:synthetic": "node scripts/build-synthetic.mjs"
   },
   "dependencies": {

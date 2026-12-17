@@ -1,5 +1,7 @@
 # Reproducing Integrated Truck Telemetry
 
+> These instructions commission the original hardware system. To run the internship report, follow the [short equipment health setup](../README.md#run-from-source).
+
 This guide describes the existing source and its commissioning assumptions. The guided launcher is designed around a Windows laptop and an already configured Pi account called `nafees`. It deliberately does not weaken SSH host verification or silently flash hardware. A complete fresh-machine installation was not re-tested during the portfolio/documentation cleanup.
 
 ## 1. Laptop dependencies and application setup
@@ -7,8 +9,8 @@ This guide describes the existing source and its commissioning assumptions. The 
 Install Git, Node.js 24 LTS and Python 3.11+ with pip/venv. Then:
 
 ```powershell
-git clone https://github.com/mohammednafees1007-hub/integrated-truck-telemetry.git
-cd integrated-truck-telemetry/apps/dashboard
+git clone https://github.com/mohammednafees1007-hub/internship-tai-truck-telemetry.git
+cd internship-tai-truck-telemetry/apps/dashboard
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup.ps1
 python -m venv .tools/demo-venv
 .tools/demo-venv/Scripts/python.exe -m pip install -r scripts/demo-requirements.txt

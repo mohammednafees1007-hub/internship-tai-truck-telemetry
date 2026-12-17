@@ -16,3 +16,5 @@
 *.stp binary
 
 *.3mf binary
+*.pdf binary
+*.zip binary

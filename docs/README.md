@@ -1,9 +1,23 @@
 # Documentation map
 
+## TAI internship
+
+| Review task | Document |
+| --- | --- |
+| Run the demo or inspect the source | [Start here](../README.md) |
+| Read the project summary and all ten results | [Two-page brief](Equipment-Health-Brief.pdf) |
+| Check the assignment against the prototype inputs | [Requirements and source audit](INTERNSHIP_REQUIREMENTS.md) |
+| Trace a decision, review the limits or repeat the checks | [Implementation and validation](IMPLEMENTATION_PLAN.md) |
+| See the original pre-implementation checklist | [Archived planning notes](reference/ORIGINAL_INTERNSHIP_PLAN.md) |
+
+## Original team prototype
+
+The reports, presentation, hardware and setup guides below describe **Integrated Truck Telemetry**. Use the internship section above for the simulated ten-vehicle study.
+
 | Read this | Purpose |
 |---|---|
 | [Final report and presentation](portfolio/README.md) | Finished project narrative, calculations, results, cost and learning outcomes |
-| [Root README](../README.md) | End-to-end architecture, requirements, setup and operation |
+| [Prototype guide](../PROTOTYPE.md) | End-to-end architecture, requirements, setup and operation |
 | [Reproduction guide](REPRODUCING_THE_PROJECT.md) | First setup on another Windows laptop and Pi |
 | [Guided presentation startup](START_HERE_DEMO.md) | Reuse the commissioned demo laptop and devices |
 | [Current implementation](CURRENT_SYSTEM.md) | Local-only runtime boundaries |

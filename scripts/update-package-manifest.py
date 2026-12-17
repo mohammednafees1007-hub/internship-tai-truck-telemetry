@@ -4,7 +4,7 @@ import subprocess,json,hashlib,re
 repo=Path(__file__).resolve().parents[1]
 files=[x for x in subprocess.check_output(['git','ls-files','-z'],cwd=repo).decode('utf-8').split('\0') if x]
 files=[n for n in files if n!='docs/SOURCE_MANIFEST.json']
-index=['# Complete file index','','Every included source, guide and release artifact is linked below. See the root README key-file table for detailed roles; folder labels identify each fileâ€™s component. Private configs, recordings and installed dependencies are excluded.','','| File | Component |','|---|---|']
+index=['# Complete file index','','See the [internship overview](../README.md) and [prototype guide](../PROTOTYPE.md) for the roles of the files below. Private configuration, personal recordings and installed dependencies are excluded.','','| File | Component |','|---|---|']
 for n in sorted(files):
  group='/'.join(n.split('/')[:2]) if '/' in n else 'Repository documentation/configuration'
  index.append(f'| [{n}](../{n.replace(" ","%20")}) | {group} |')

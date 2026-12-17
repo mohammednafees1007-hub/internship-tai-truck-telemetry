@@ -29,7 +29,7 @@ function ReportTime({ source }: { source: SourceResult }) {
   return <><Time ms={source.lastValidAtMs} /><span className="block text-xs text-slate-500">{age} · {source.lastValidProvenance}</span></>;
 }
 
-export default function EquipmentHealthView() {
+export default function EquipmentHealthView({ standalone = false }: { standalone?: boolean }) {
   const [filter, setFilter] = useState<VehicleStatus | 'All vehicles'>('All vehicles');
   const [selectedId, setSelectedId] = useState('V03');
   const visible = filter === 'All vehicles' ? fleet : fleet.filter(vehicle => vehicle.status === filter);
@@ -47,9 +47,13 @@ export default function EquipmentHealthView() {
     <div className="min-h-screen bg-slate-100 text-slate-950 selection:bg-teal-200">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-8">
-          <a href={import.meta.env.BASE_URL} className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-teal-800">
-            <ArrowLeft aria-hidden="true" className="size-4" /> Truck telemetry demo
-          </a>
+          {standalone ? (
+            <span className="text-sm font-semibold text-slate-700">TAI internship · Mohammed Nafees H</span>
+          ) : (
+            <a href={import.meta.env.BASE_URL} className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-teal-800">
+              <ArrowLeft aria-hidden="true" className="size-4" /> Truck telemetry demo
+            </a>
+          )}
           <span className="rounded-md border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-900">Simulated data</span>
         </div>
       </header>

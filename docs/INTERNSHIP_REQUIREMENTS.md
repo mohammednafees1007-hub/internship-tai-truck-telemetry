@@ -1,6 +1,8 @@
 # TAI internship equipment-health requirements
 
-This document captures the assignment from the 7 December 2026 discussion and audits the application at upstream commit `c1d8eb9da9e8cded772790e48bb893f87cd1ee37`. The first delivery covers repository setup and this audit. The fleet monitor is planned in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). The [original internship notes](../INTERNSHIP_PLAN.md) are preserved as received, including their initial setup checklist. The supplied screenshot illustrates the report format. Its example vehicles, counts, layout and “Degraded” label are illustrative.
+The 7 December 2026 assignment was to assess equipment on 5–10 test vehicles and give a technician enough evidence to choose a next check. The [completed implementation](IMPLEMENTATION_PLAN.md) covers ten simulated vehicles. [Open the demo](../README.md) or review the [original planning notes](reference/ORIGINAL_INTERNSHIP_PLAN.md). The initial checklist is preserved as a historical record.
+
+The audit below describes the existing single-vehicle prototype at commit `c1d8eb9da9e8cded772790e48bb893f87cd1ee37`. The reference screenshot supplied with the assignment was illustrative. The report uses the three required statuses.
 
 ## Functional requirements
 
@@ -13,7 +15,7 @@ This document captures the assignment from the 7 December 2026 discussion and au
 | R5 | For each incident or early warning show the problem, possible cause, supporting evidence with timestamps and units or counts, and the technician's next check. Present causes as hypotheses. If the evidence supports only the symptom, display **Cause unknown** and give a check that could narrow it down. |
 | R6 | Make cadence, age and escalation limits, expected behaviour by operating mode, value limits and gap-trend parameters configurable and documented. Use confirmed ignition/sleep context when applying reporting exceptions. Keep unknown operating mode explicit. |
 
-## Current application audit
+## Original prototype audit
 
 The active prototype has one logical live vehicle. ESP32 readings go over USB serial to the Pi gateway. The Pi bridge uploads a canonical snapshot to the laptop's Node/Express receiver. The Android phone uploads its GPS fix to a separate relay route on that receiver, and the Pi pulls the latest fix and acknowledges the matching stream/sequence. React shows transport and several source states. The historical Pi handoff and PHP contract describe earlier work and should be read with the current implementation record. [Current implementation](CURRENT_SYSTEM.md), [system definition](../SYSTEM_DEFINITION.md), [receiver](../apps/dashboard/server.ts#L16), [bridge](../devices/pi/bridge/bridge.py#L130)
 
@@ -35,8 +37,10 @@ Audit evidence by input. [Android sender](../apps/android-gps/src/com/prototype/
 
 Reuse the existing separation of source measurement time, receipt time and transport age. For example, the current laptop adapter expires transport at 3 s, IMU and camera at 2 s, ultrasonic at 3 s and GPS at 10 s. These are prototype display limits. Define separate, configurable fleet-demo policies. Read raw source statuses when adapting live telemetry later. The current display adapter collapses some raw states into stale or disconnected and does not preserve enough distinctions for diagnosis on its own. [Adapter source](../apps/dashboard/backend/pi.ts#L37), [browser freshness](../apps/dashboard/src/services/piFreshness.ts#L9)
 
-Run the new fleet example in the isolated synthetic dashboard. Existing source-driven hardware behaviour and receiver contracts remain the baseline for regression checks. The audit establishes which data the checked-in system can collect and which artifacts are illustrative. Current hardware availability and field accuracy were outside this audit. [Synthetic entry point](../apps/dashboard/scripts/synthetic-server.cjs), [baseline adapter tests](../apps/dashboard/tests/relay.test.ts#L34)
+The fleet example runs in the isolated synthetic dashboard and the offline review file. Existing source-driven hardware behaviour and receiver contracts remain the baseline for regression checks. The audit establishes which data the checked-in system can collect and which artifacts are illustrative. Current hardware availability and field accuracy were outside this audit. [Synthetic entry point](../apps/dashboard/scripts/synthetic-server.cjs), [baseline adapter tests](../apps/dashboard/tests/relay.test.ts#L34)
 
-## Baseline verification
+## Baseline verification before the internship changes
+
+For the current checks, see [verification instructions](IMPLEMENTATION_PLAN.md#verification).
 
 The 19 dashboard, 10 Pi bridge and 5 startup-status tests passed locally. The dashboard type check and both live and synthetic builds passed. The package verifier matched all 565 manifest entries and the included Android APK checksum. Both builds emitted Vite chunk-size warnings. Dependency installation reported four npm advisories in the inherited dependency tree, two moderate and two high. Dependency changes were outside the setup and audit scope.

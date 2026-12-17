@@ -1,13 +1,13 @@
 # Complete file index
 
-Every included source, guide and release artifact is linked below. See the root README key-file table for detailed roles; folder labels identify each fileâ€™s component. Private configs, recordings and installed dependencies are excluded.
+See the [internship overview](../README.md) and [prototype guide](../PROTOTYPE.md) for the roles of the files below. Private configuration, personal recordings and installed dependencies are excluded.
 
 | File | Component |
 |---|---|
 | [.gitattributes](../.gitattributes) | Repository documentation/configuration |
 | [.github/workflows/checks.yml](../.github/workflows/checks.yml) | .github/workflows |
 | [.gitignore](../.gitignore) | Repository documentation/configuration |
-| [INTERNSHIP_PLAN.md](../INTERNSHIP_PLAN.md) | Repository documentation/configuration |
+| [PROTOTYPE.md](../PROTOTYPE.md) | Repository documentation/configuration |
 | [README.md](../README.md) | Repository documentation/configuration |
 | [SYSTEM_DEFINITION.md](../SYSTEM_DEFINITION.md) | Repository documentation/configuration |
 | [Start-Integrated-Truck-Telemetry.bat](../Start-Integrated-Truck-Telemetry.bat) | Repository documentation/configuration |
@@ -37,6 +37,10 @@ Every included source, guide and release artifact is linked below. See the root 
 | [apps/dashboard/public/models/eye_model.onnx](../apps/dashboard/public/models/eye_model.onnx) | apps/dashboard |
 | [apps/dashboard/public/models/mouth_model.onnx](../apps/dashboard/public/models/mouth_model.onnx) | apps/dashboard |
 | [apps/dashboard/public/models/version-slim-320.onnx](../apps/dashboard/public/models/version-slim-320.onnx) | apps/dashboard |
+| [apps/dashboard/review/README.md](../apps/dashboard/review/README.md) | apps/dashboard |
+| [apps/dashboard/review/build.mjs](../apps/dashboard/review/build.mjs) | apps/dashboard |
+| [apps/dashboard/review/main.tsx](../apps/dashboard/review/main.tsx) | apps/dashboard |
+| [apps/dashboard/review/style.css](../apps/dashboard/review/style.css) | apps/dashboard |
 | [apps/dashboard/scripts/build-synthetic.mjs](../apps/dashboard/scripts/build-synthetic.mjs) | apps/dashboard |
 | [apps/dashboard/scripts/check-demo.py](../apps/dashboard/scripts/check-demo.py) | apps/dashboard |
 | [apps/dashboard/scripts/demo-requirements.txt](../apps/dashboard/scripts/demo-requirements.txt) | apps/dashboard |
@@ -393,6 +397,7 @@ Every included source, guide and release artifact is linked below. See the root 
 | [docs/COLLEGE_DEMO.md](../docs/COLLEGE_DEMO.md) | docs/COLLEGE_DEMO.md |
 | [docs/CURRENT_SYSTEM.md](../docs/CURRENT_SYSTEM.md) | docs/CURRENT_SYSTEM.md |
 | [docs/DEPENDENCIES.md](../docs/DEPENDENCIES.md) | docs/DEPENDENCIES.md |
+| [docs/Equipment-Health-Brief.pdf](../docs/Equipment-Health-Brief.pdf) | docs/Equipment-Health-Brief.pdf |
 | [docs/FILE_INDEX.md](../docs/FILE_INDEX.md) | docs/FILE_INDEX.md |
 | [docs/FINAL_CHECK.md](../docs/FINAL_CHECK.md) | docs/FINAL_CHECK.md |
 | [docs/FINAL_SOURCE_AUDIT.json](../docs/FINAL_SOURCE_AUDIT.json) | docs/FINAL_SOURCE_AUDIT.json |
@@ -413,6 +418,7 @@ Every included source, guide and release artifact is linked below. See the root 
 | [docs/VERIFICATION.md](../docs/VERIFICATION.md) | docs/VERIFICATION.md |
 | [docs/architecture/API_CONTRACT.md](../docs/architecture/API_CONTRACT.md) | docs/architecture |
 | [docs/architecture/SOURCE_IMPORT.md](../docs/architecture/SOURCE_IMPORT.md) | docs/architecture |
+| [docs/assets/equipment-health.png](../docs/assets/equipment-health.png) | docs/assets |
 | [docs/assets/portfolio/advanced-settings.png](../docs/assets/portfolio/advanced-settings.png) | docs/assets |
 | [docs/assets/portfolio/dashboard.png](../docs/assets/portfolio/dashboard.png) | docs/assets |
 | [docs/assets/portfolio/driver-monitoring.png](../docs/assets/portfolio/driver-monitoring.png) | docs/assets |
@@ -431,6 +437,7 @@ Every included source, guide and release artifact is linked below. See the root 
 | [docs/portfolio/README.md](../docs/portfolio/README.md) | docs/portfolio |
 | [docs/portfolio/SHA256SUMS](../docs/portfolio/SHA256SUMS) | docs/portfolio |
 | [docs/reference/LAPTOP_CODEX_HANDOFF.md](../docs/reference/LAPTOP_CODEX_HANDOFF.md) | docs/reference |
+| [docs/reference/ORIGINAL_INTERNSHIP_PLAN.md](../docs/reference/ORIGINAL_INTERNSHIP_PLAN.md) | docs/reference |
 | [docs/reference/pi-SYSTEM_DEFINITION.md](../docs/reference/pi-SYSTEM_DEFINITION.md) | docs/reference |
 | [hardware/README.md](../hardware/README.md) | hardware/README.md |
 | [hardware/fuel-calibration/Fuel_Calibration_Tank_A1.3mf](../hardware/fuel-calibration/Fuel_Calibration_Tank_A1.3mf) | hardware/fuel-calibration |
@@ -539,11 +546,13 @@ Every included source, guide and release artifact is linked below. See the root 
 | [legacy/pi-dashboard-upstream/js/simulation.js](../legacy/pi-dashboard-upstream/js/simulation.js) | legacy/pi-dashboard-upstream |
 | [legacy/pi-dashboard-upstream/package.json](../legacy/pi-dashboard-upstream/package.json) | legacy/pi-dashboard-upstream |
 | [legacy/pi-dashboard-upstream/start_server.bat](../legacy/pi-dashboard-upstream/start_server.bat) | legacy/pi-dashboard-upstream |
+| [releases/Equipment-Health-Review.zip](../releases/Equipment-Health-Review.zip) | releases/Equipment-Health-Review.zip |
 | [releases/README.md](../releases/README.md) | releases/README.md |
 | [releases/android/PiGPS.apk](../releases/android/PiGPS.apk) | releases/android |
 | [releases/android/PiGPS.apk.sha256](../releases/android/PiGPS.apk.sha256) | releases/android |
 | [releases/android/original-build-metadata.json](../releases/android/original-build-metadata.json) | releases/android |
 | [releases/demo/project-walkthrough.webm](../releases/demo/project-walkthrough.webm) | releases/demo |
+| [scripts/package-review.py](../scripts/package-review.py) | scripts/package-review.py |
 | [scripts/update-package-manifest.py](../scripts/update-package-manifest.py) | scripts/update-package-manifest.py |
 | [scripts/verify-package.py](../scripts/verify-package.py) | scripts/verify-package.py |
 | [third_party/fatigue-engine/.gitignore](../third_party/fatigue-engine/.gitignore) | third_party/fatigue-engine |
